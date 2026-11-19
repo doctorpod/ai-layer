@@ -568,8 +568,67 @@ class JournalVault(Vault):
             "- 2026-11-11 · journal/2026-11-11.md · new"])
 
 
+MIXED_ENTRY = ('    inputs:\n      - "journal/YYYY-MM-DD.md"\n      - "gig/reports/YYYY-MM-DD*.md"\n'
+               '    cutoff: 2026-11-10\n    steps: [propagate]\n')
+REPORT = "gig/reports/2026-11-20.md"
+SECOND_REPORT = "gig/reports/2026-11-20-2.md"
+
+
+class ListOfInputs(Vault):
+    """Several patterns in one entry: a note is an input if any of them matches it."""
+
+    entry = MIXED_ENTRY
+
+    def setUp(self):
+        super().setUp()
+        self.write_note(REPORT, "Report.\n")
+        self.write_note(SECOND_REPORT, "Second report the same day.\n")
+        self.commit("add reports")
+
+    def test_notes_matching_any_pattern_are_listed(self):
+        self.assertEqual(self.section(self.output(now="2026-11-20"), "To process"), [
+            "- 2026-11-10 · journal/2026-11-10.md · new",
+            "- 2026-11-11 · journal/2026-11-11.md · new",
+            "- 2026-11-12 · journal/2026-11-12.md · new",
+            "- 2026-11-20 · gig/reports/2026-11-20-2.md · new",
+            "- 2026-11-20 · gig/reports/2026-11-20.md · new"])
+
+    def test_the_daily_rule_belongs_to_each_pattern(self):
+        # Today's journal note waits for its day to pass; today's report doesn't.
+        self.write_note("journal/2026-11-20.md", "Today.\n")
+        listed = self.listed(self.output(now="2026-11-20"))
+        self.assertNotIn("journal/2026-11-20.md", listed)
+        self.assertIn(REPORT, listed)
+
+    def test_mark_accepts_a_note_matched_by_a_later_pattern(self):
+        self.assertIn(REPORT, self.mark(REPORT))
+        self.assertNotIn(REPORT, self.listed(self.output(now="2026-11-20")))
+
+    def test_a_bad_pattern_in_the_list_is_named(self):
+        self.write_config('    inputs:\n      - "YYYY-MM-DD *.md"\n      - "reports/*.md"\n'
+                          '    cutoff: 2026-11-10\n    steps: [propagate]\n')
+        r = self.run_script()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("reports/*.md", r.stderr)
+        self.assertIn("YYYY-MM-DD", r.stderr)
+
+    def test_an_empty_list_is_refused(self):
+        self.write_config('    inputs: []\n    cutoff: 2026-11-10\n    steps: [propagate]\n')
+        r = self.run_script()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("inputs", r.stderr)
+
+
 class IsInput(unittest.TestCase):
     entry = {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10"}
+
+    def test_a_list_matches_any_of_its_patterns(self):
+        root = Path("/v")
+        entry = {"inputs": ["YYYY-MM-DD *.md", "a/jira/YYYY-MM-DD*.md"], "cutoff": "2026-11-10"}
+        self.assertTrue(heartbeat.is_input(root, root / "b/2026-11-10 call.md", entry))
+        self.assertTrue(heartbeat.is_input(root, root / "a/jira/2026-11-10.md", entry))
+        self.assertTrue(heartbeat.is_input(root, root / "a/jira/2026-11-10-2.md", entry))
+        self.assertFalse(heartbeat.is_input(root, root / "b/jira/2026-11-10.md", entry))
 
     def test_matches(self):
         root = Path("/v")

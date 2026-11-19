@@ -21,6 +21,14 @@ shared/config.yml, keyed by its root folder:
 A step is `propagate` (heartbeat's own) or the name of a vault workflow. It
 can't be `minute`: that's a shortcut that runs heartbeat on one note.
 
+`inputs` is one pattern or a list of them. A note is an input if any pattern
+matches it, so a vault can take in more than one shape of note, such as log
+notes and a script's dated reports:
+
+        inputs:
+          - "YYYY-MM-DD *.md"
+          - "gigs/*/delivery/jira/YYYY-MM-DD*.md"
+
 Inputs pattern
   YYYY-MM-DD stands for a date, * for any run of characters within a name and
   ? for one character. With no "/", the pattern matches a filename anywhere in
@@ -28,6 +36,8 @@ Inputs pattern
   comes from its filename, and a note dated before `cutoff` is never an input.
   When the pattern's filename is only the date (YYYY-MM-DD.md), the inputs are
   daily notes: one is listed only once its day has passed, so today's never is.
+  That rule belongs to the pattern that matched, so YYYY-MM-DD*.md (which also
+  matches 2026-11-11-2.md) lists today's note at once.
 
 Skipped folders
   wiki/, _AI/, .obsidian/ and templates/ at any depth (and .git/ and .trash/).
@@ -113,15 +123,26 @@ HOME_MARKERS = ("radar", "_wayfinder")
 
 
 # ---- which notes are inputs ----------------------------------------------------
+def patterns_of(entry):
+    """The entry's inputs as a list of pattern strings: one pattern, or a list of them."""
+    raw = entry.get("inputs")
+    items = raw if isinstance(raw, list) else [raw]
+    return [str(p or "").strip() for p in items]
+
+
 def entry_problem(entry):
     """What's wrong with a config entry, or None if it's usable."""
     if not isinstance(entry, dict):
         return "the entry isn't a mapping of inputs, cutoff and steps"
-    inputs = str(entry.get("inputs") or "").strip()
-    if DATE_TOKEN not in inputs:
-        return "inputs must be a filename or path pattern containing %s" % DATE_TOKEN
-    if not inputs.endswith(".md"):
-        return "inputs must end in .md"
+    patterns = patterns_of(entry)
+    if not patterns:
+        return "inputs must be a pattern, or a list of patterns, containing %s" % DATE_TOKEN
+    for pattern in patterns:
+        named = "inputs pattern %r" % pattern if len(patterns) > 1 else "inputs"
+        if DATE_TOKEN not in pattern:
+            return "%s must be a filename or path pattern containing %s" % (named, DATE_TOKEN)
+        if not pattern.endswith(".md"):
+            return "%s must end in .md" % named
     try:
         dt.date.fromisoformat(str(entry.get("cutoff") or "")[:10])
     except ValueError:
@@ -129,32 +150,51 @@ def entry_problem(entry):
     return None
 
 
-class Inputs:
-    """A config entry, compiled."""
+class Pattern:
+    """One inputs pattern, compiled."""
 
-    def __init__(self, entry):
-        problem = entry_problem(entry)
-        if problem:
-            raise ValueError(problem)
-        pattern = str(entry["inputs"]).strip().lstrip("/")
+    def __init__(self, pattern):
+        pattern = pattern.lstrip("/")
         self.by_path = "/" in pattern
         self.daily = pattern.rsplit("/", 1)[-1] == DATE_TOKEN + ".md"
-        self.cutoff = str(entry["cutoff"])[:10]
         self.regex = compile_pattern(pattern)
 
     def date_of(self, rel):
-        """The note's date if the path (relative to the vault root) is an input, else None."""
-        parts = rel.split("/")
-        if any(d in SKIP_DIRS for d in parts[:-1]):
-            return None
-        m = self.regex.match(rel if self.by_path else parts[-1])
+        """The date in the path if this pattern matches it and the date is real, else None."""
+        m = self.regex.match(rel if self.by_path else rel.rsplit("/", 1)[-1])
         if not m:
             return None
         try:
             dt.date.fromisoformat(m.group(1))
         except ValueError:
             return None
-        return m.group(1) if m.group(1) >= self.cutoff else None
+        return m.group(1)
+
+
+class Inputs:
+    """A config entry, compiled: a note is an input if any of its patterns matches."""
+
+    def __init__(self, entry):
+        problem = entry_problem(entry)
+        if problem:
+            raise ValueError(problem)
+        self.patterns = [Pattern(p) for p in patterns_of(entry)]
+        self.cutoff = str(entry["cutoff"])[:10]
+
+    def match(self, rel):
+        """(date, pattern) for the first pattern that makes the path an input, or None."""
+        if any(d in SKIP_DIRS for d in rel.split("/")[:-1]):
+            return None
+        for pattern in self.patterns:
+            date = pattern.date_of(rel)
+            if date is not None:
+                return (date, pattern) if date >= self.cutoff else None
+        return None
+
+    def date_of(self, rel):
+        """The note's date if the path (relative to the vault root) is an input, else None."""
+        found = self.match(rel)
+        return found[0] if found else None
 
 
 def compile_pattern(pattern):
@@ -320,8 +360,11 @@ class Note:
 def input_notes(root, inputs, today, files):
     notes = []
     for rel in files:
-        date = inputs.date_of(rel)
-        if date is None or (inputs.daily and date >= today):
+        found = inputs.match(rel)
+        if found is None:
+            continue
+        date, pattern = found
+        if pattern.daily and date >= today:
             continue
         p = root / rel
         try:

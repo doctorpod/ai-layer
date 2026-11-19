@@ -24,7 +24,9 @@ frontier:
 #           date, * for any run of characters. With no "/" it matches a filename
 #           anywhere in the vault; with a "/" it matches a path from the vault
 #           root. A filename that is only the date (YYYY-MM-DD.md) marks daily
-#           notes, which wait until their day has passed.
+#           notes, which wait until their day has passed. Give a list to take in
+#           more than one shape of note: a note is an input if any pattern
+#           matches it, and the daily rule applies only to the pattern that matched.
 #   cutoff  notes dated before this are never swept.
 #   steps   what runs on each note, in order: `propagate` (heartbeat's own step,
 #           which updates the tracking surfaces) or a vault workflow's exact name.
@@ -32,7 +34,9 @@ frontier:
 #
 # heartbeat:
 #   ~/path/to/log-vault:
-#     inputs: "YYYY-MM-DD *.md"
+#     inputs:
+#       - "YYYY-MM-DD *.md"
+#       - "reports/YYYY-MM-DD*.md"
 #     cutoff: 2026-11-10
 #     steps: [propagate, sweep-tasks]
 #   ~/path/to/journal-vault:
