@@ -50,7 +50,7 @@ tags:
 - [ ] **[title]** — HITL/AFK. [one-line question this waypoint needs to answer]. Blocked by: none
 
 ### Blocked
-- [ ] **[title]** — HITL/AFK. [one-line question]. Blocked by: [waypoint title]
+- **[title]** — HITL/AFK. [one-line question]. Blocked by: [waypoint title]
 
 ### Parked
 - [ ] **[title]** — HITL/AFK. [one-line question]. Parked: [why, and what would bring it back]
@@ -64,6 +64,8 @@ tags:
 **Parked** — deliberately set aside: not dropped, not blocked, just not being pursued now (e.g. a route that was mothballed). Parked waypoints are never part of the frontier.
 
 **Which section.** A waypoint's section follows its `Blocked by:`. **Open** holds only waypoints with `Blocked by: none`. One whose blocker is unresolved (another waypoint not yet in Resolved, or something outside the map such as a person or another team) goes under **Blocked**. **Parked** overrides both. This applies to anything that writes a map, including other workflows adding waypoints during propagation.
+
+**Blocked waypoints are plain bullets, not tasks.** Write a Blocked waypoint as `- **[title]** …`, with no `[ ]` checkbox, so the Tasks plugin's task lists don't show work that can't start yet. When a waypoint moves to Blocked, drop its checkbox; when it's unblocked and moves to Open, put the `- [ ]` back.
 
 **Keep waypoints short.** A waypoint line says where it stands now and what's next, in a sentence or two, plus its `Started` date and `Blocked by:`. It is not a progress log. Detail (findings, figures, dated progress) goes in a companion note next to the map (an inventory, a research note, a log note) and the waypoint links to it. When a waypoint grows past a few lines, move the detail out and leave a link. The same applies to entries under Resolved: the outcome in a line or two, with a link for the detail. Long waypoints are where superseded facts hide.
 
@@ -97,7 +99,7 @@ Use when a `map.md` already exists and the user wants to keep moving (triggers: 
 2. Take one waypoint at a time, in conversation. When work on an Open waypoint begins (this session or outside it), add `Started YYYY-MM-DD` to its line if it isn't already there; the frontier page uses it to tell started from could-start:
    - **HITL** — grill it out (`grill-me` rules) until it's actually resolved, not just discussed. Don't manufacture a decision on the user's behalf.
    - **AFK** — offer to research it now (WebSearch, past notes) or flag it for later; do the research and report findings.
-3. **On resolution** — move the waypoint to Resolved with the outcome and date, append a line to "Decisions so far", update the `updated:` frontmatter, and check whether any Blocked waypoint is now unblocked (move it to Open if so).
+3. **On resolution** — move the waypoint to Resolved with the outcome and date, append a line to "Decisions so far", update the `updated:` frontmatter, and check whether any Blocked waypoint is now unblocked (move it to Open if so, restoring its `- [ ]`).
 4. **Refresh before finishing.** Before ending the session, reread every waypoint touched this session (and any whose facts it changed, such as a size, price or plan reused elsewhere in the map), plus the Destination and any Decisions that mention the same facts:
    - Rewrite each as it stands now: current state and next step. Delete text that's been overtaken (an old plan, a superseded figure, "still to do" items now done) rather than appending a correction after it. Dated history belongs in "Decisions so far" or a companion note, not in the waypoint.
    - Apply **Keep waypoints short**: move detail out to a companion note and link it.
