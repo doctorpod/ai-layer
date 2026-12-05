@@ -10,7 +10,6 @@ Triggered by: "wayfinder this", "map this out", "help me find a way forward", "c
 Adapted from Matt Pocock's wayfinder skill (https://github.com/mattpocock/skills) for vault use. For a project that's too woolly or too large to just start doing — you don't know the order, there are several unresolved decisions, and it'll span more than one session — wayfinder builds a **map**: a destination statement plus a list of small decisions (**waypoints**) to resolve one at a time.
 
 Don't confuse this with:
-- `radar` — a situation to watch, no action implied.
 - `greenhouse` — an idea you already understand, deliberately parked.
 - `post-mortem` — investigates something that already went wrong.
 
@@ -96,7 +95,7 @@ If the job turns out woolly while doing this, switch to Chart mode.
 Use when a `map.md` already exists and the user wants to keep moving (triggers: "next waypoint", "work the wayfinder", "wayfinder this" naming an existing project).
 
 1. Read the map. List the frontier — open, unblocked waypoints. If any Open waypoint names an unresolved blocker, move it to Blocked first and say so.
-2. Take one waypoint at a time, in conversation. When work on an Open waypoint begins (this session or outside it), add `Started YYYY-MM-DD` to its line if it isn't already there; the frontier page uses it to tell started from could-start:
+2. Take one waypoint at a time, in conversation. When work on an Open waypoint begins (this session or outside it), add `Started YYYY-MM-DD` to its line if it isn't already there, to tell started from could-start:
    - **HITL** — grill it out (`grill-me` rules) until it's actually resolved, not just discussed. Don't manufacture a decision on the user's behalf.
    - **AFK** — offer to research it now (WebSearch, past notes) or flag it for later; do the research and report findings.
 3. **On resolution** — move the waypoint to Resolved with the outcome and date, append a line to "Decisions so far", update the `updated:` frontmatter, and check whether any Blocked waypoint is now unblocked (move it to Open if so, restoring its `- [ ]`).

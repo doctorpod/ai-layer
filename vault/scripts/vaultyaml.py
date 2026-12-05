@@ -78,28 +78,6 @@ def _plain_or_quoted(s):
     return s
 
 
-# ---- radar items ---------------------------------------------------------------
-RADAR_CLOSED = ("resolved", "not-mine")
-
-
-def radar_item(path):
-    """{status, opened, updated, latest} from a radar note's frontmatter (each "" if unset), or None if it has none."""
-    raw, _ = split_frontmatter(Path(path).read_text(encoding="utf-8", errors="replace"))
-    if raw is None:
-        return None
-
-    def field(key):
-        m = re.search(r"^%s:\s*(.+)$" % key, raw, re.MULTILINE)
-        return m.group(1).strip().strip('"').strip("'") if m else ""
-
-    return {k: field(k) for k in ("status", "opened", "updated", "latest")}
-
-
-def radar_open(item):
-    """True for a radar item that's still being watched in some way (not resolved or not-mine)."""
-    return item is not None and item["status"].lower() not in RADAR_CLOSED
-
-
 def load_config(path):
     """The config file as a mapping, or None if there's no file."""
     path = Path(path)

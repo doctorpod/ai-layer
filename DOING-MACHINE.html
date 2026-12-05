@@ -130,7 +130,7 @@ aside#info blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid
 <main>
 <section class="panel" id="map">
   <h2>The nouns and how they fit <span class="n">work/doing-machine · destination paragraph</span></h2>
-  <p class="cap">Across the top, the spine: one door in (a log note), one engine (heartbeat), one place to look (NEXT.md). Below it, everything you act on is an item, inside a thread, inside a home. The numbered badges are the paragraph lines each noun comes from. Click a noun, or a line below.</p>
+  <p class="cap">Across the top, the spine: one door in (a log note), one engine (heartbeat), one place to look (Tasks queries). Below it, everything you act on is a task, inside a thread, inside a home. The numbered badges are the paragraph lines each noun comes from. Click a noun, or a line below.</p>
   <div class="scroll"><svg id="d-dm"></svg></div>
 </section>
 <section class="panel" id="para">
@@ -138,7 +138,7 @@ aside#info blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid
   <ol class="para" id="lines"></ol>
   <p class="cap" style="margin-top:10px">The nouns to hold: <span id="nounlist"></span></p>
 </section>
-<footer>Drawn from work/doing-machine/init.md and DECISIONS.md, 2026-11-11.</footer>
+<footer>Drawn from work/doing-machine/init.md and DECISIONS.md, 2026-11-11. Radar and NEXT.md retired 2026-12-05.</footer>
 </main>
 <aside id="info" aria-live="polite"><button class="x" type="button" aria-label="Close">×</button><div id="info-body"></div></aside>
 
@@ -148,14 +148,13 @@ const N = (id, k, x, y, w, h, l, s, ln) => ({ id, k, x, y, w, h, l, s, ln });
 const LINES = [
   'Everything that happens becomes a dated **log note**, written by me or by Claude. That\'s the only way in.',
   '**Heartbeat** applies each new log note everywhere it matters, tasks included, then stamps it swept. "**Minute this**" means write it and run heartbeat on it now.',
-  'A log note can change two kinds of **item**: a **task** or a **watch**. Every item belongs to a **thread**.',
+  'A log note can change an **item**, and the only kind is a **task**. Every item belongs to a **thread**.',
   'Every thread I chart is a **map**. It starts as my own **seed** (in the greenhouse) or as someone else\'s **ask** (a ticket, a client want). Charting it means refining it until what done means is agreed: by me for a seed, by them for an ask. A **single ticket** comes with its own thread, its work folder or checklist, and needs no map.',
   'Threads live in a **home**: a gig or a project folder.',
-  '**NEXT.md** is the one place I look to know what to do. It\'s rebuilt from the threads every time and never edited by hand.',
-  'Watches stay out of sight until they go quiet for two weeks. Then NEXT.md asks me to glance at them.',
-  'If a log note changes what\'s true about a subject, heartbeat flags it for a **debrief**. Debrief is the only way into the **wiki**. Its open questions are tasks, and its flag shows on NEXT.md until it\'s done.',
+  '**Tasks queries** in Obsidian are the one place I look to know what to do. They read the task lines straight from the notes, waypoints and checklists included, so there\'s no list to rebuild.',
+  'If a log note changes what\'s true about a subject, heartbeat flags it for a **debrief**. Debrief is the only way into the **wiki**. Its open questions are tasks, and its flag opens every heartbeat run until it\'s done.',
 ];
-const NOUNS = ['log', 'heartbeat', 'task', 'watch', 'map', 'seed', 'ask', 'home', 'next', 'debrief'];
+const NOUNS = ['log', 'heartbeat', 'task', 'map', 'seed', 'ask', 'home', 'next', 'debrief'];
 const KIND = { you: 'who', file: 'noun', vault: 'workflow', script: 'derived', shared: 'origin', docs: 'thread', ext: 'outside' };
 const W = (k, p, d) => ({ k, p, d });
 const INFO = {
@@ -169,14 +168,13 @@ const INFO = {
   ticket: W('docs', 'work folder, or the ticket\'s checklist', 'A single ticket is its own thread and needs no map. A map is charted for an ask only when it\'s bigger than one ticket or still woolly; then the tickets hang off it.'),
   seed: W('shared', '<home>/_greenhouse/', 'Your own idea. Greenhouse entries are seed threads not yet started. Done is agreed by you; the compass check is the sign-off.'),
   ask: W('shared', 'a ticket, a client want', 'Someone else\'s want. Done is agreed by them. Refining a ticket and interviewing a client are the same activity.'),
-  item: W('file', 'something a log note can change', 'Exactly two kinds: a task or a watch. Questions are not a third kind: chasing one is a task.'),
+  item: W('file', 'something a log note can change', 'Only one kind: a task. Questions are not another kind: chasing one is a task. (Watches were a second kind until radar was retired, 2026-12.)'),
   task: W('file', '- [ ] a task line', 'Something to do. Belongs to a thread through its link (a task with none is dangling). A pending question\'s chase ("Ask Stephen who Anne is") is a task too.'),
-  watch: W('file', '<home>/radar/', 'Something to keep an eye on, no action implied. Out of sight until its updated: is over 14 days old, then it shows in "Worth a glance". Touching it takes it off.'),
-  next: W('script', '<folder>/NEXT.md', 'The one place to look. Rebuilt by frontier.py from the threads every time; never edited by hand. Shows: steps from threads, stale watches, the debrief pile.'),
+  next: W('script', 'Tasks plugin queries', 'The one place to look. Obsidian\'s Tasks plugin reads every - [ ] line live: tasks in notes, open waypoints in maps, ticket and slice checklists. Nothing is generated. (Replaced NEXT.md and frontier.py, 2026-12.)'),
   debrief: W('vault', 'vault/workflows/debrief.md', 'The gate for truth. Takes flagged log notes as sources, writes the wiki, and clears the flag. Its open questions become chase tasks.'),
   wiki: W('ext', '<kb>/wiki/  ·  questions/', 'The knowing machine, out of scope here. It meets the doing machine at exactly two points: debrief going in, and its questions coming back as tasks.'),
 };
-const LN = { who: [1], minute: [2], log: [1, 2, 3, 8], heartbeat: [2, 8], item: [3], task: [3, 8], watch: [3, 7], thread: [3, 4, 5, 6], map: [4], seed: [4], ask: [4], ticket: [4], home: [5], next: [6, 7, 8], debrief: [8], wiki: [8] };
+const LN = { who: [1], minute: [2], log: [1, 2, 3, 7], heartbeat: [2, 7], item: [3], task: [3, 6, 7], thread: [3, 4, 5, 6], map: [4, 6], seed: [4], ask: [4], ticket: [4, 6], home: [5], next: [6], debrief: [7], wiki: [7] };
 
 const SPEC = {
   w: 1200, h: 680,
@@ -184,16 +182,15 @@ const SPEC = {
     { x: 20, y: 88, w: 1165, h: 128, l: 'THE SPINE  ·  one door in, one engine, one place to look', c: 'spine', lr: true },
     { id: 'home', x: 345, y: 250, w: 840, h: 385, l: 'HOME  ·  a gig or a project folder', c: 'home' },
     { id: 'thread', x: 360, y: 285, w: 810, h: 215, l: 'THREAD  ·  every item belongs to one', c: 'thread' },
-    { id: 'item', x: 375, y: 325, w: 290, h: 160, l: 'ITEMS  ·  only two kinds', c: 'items' },
+    { id: 'item', x: 375, y: 325, w: 290, h: 160, l: 'ITEMS  ·  only one kind', c: 'items' },
   ],
   nodes: [
     N('who', 'you', 40, 18, 160, 52, 'me or Claude', 'whoever writes it'),
     N('minute', 'vault', 230, 18, 175, 52, '"minute this"', 'write it, heartbeat it now'),
     N('log', 'file', 40, 112, 250, 90, 'log note', 'dated · the only way in'),
     N('heartbeat', 'vault', 400, 112, 260, 90, 'heartbeat', 'applies each new note everywhere, then stamps it swept'),
-    N('next', 'script', 930, 112, 240, 90, 'NEXT.md', 'the one place I look · never edited by hand'),
-    N('task', 'file', 390, 385, 125, 64, 'task', 'something to do'),
-    N('watch', 'file', 525, 385, 125, 64, 'watch', 'keep an eye on'),
+    N('next', 'script', 930, 112, 240, 90, 'Tasks queries', 'the one place I look · read live, never built'),
+    N('task', 'file', 455, 385, 125, 64, 'task', 'something to do'),
     N('map', 'docs', 700, 330, 200, 76, 'map', 'charted thread · _wayfinder/<slug>/'),
     N('ticket', 'docs', 935, 330, 215, 76, 'single ticket', 'its own thread: work folder or checklist · no map'),
     N('seed', 'shared', 700, 545, 200, 66, 'seed', 'my own idea · in the greenhouse'),
@@ -206,15 +203,12 @@ const SPEC = {
     { a: 'minute', b: 'log', as: 'b', bs: 't', bo: [60, 0] },
     { a: 'minute', b: 'heartbeat', as: 'r', bs: 't', dash: true, l: 'runs it now' },
     { a: 'log', b: 'heartbeat', k: 'vault', l: 'each new one' },
-    { a: 'heartbeat', b: 'next', k: 'script', l: 'rebuilds it at the end' },
-    { a: 'heartbeat', b: 'task', as: 'b', bs: 't', ao: [-78, 0], via: [[452, 300]], k: 'vault' },
-    { a: 'heartbeat', b: 'watch', as: 'b', bs: 't', ao: [57, 0], k: 'vault', l: 'changes a task or a watch', lo: [0, -60] },
+    { a: 'heartbeat', b: 'task', as: 'b', bs: 't', ao: [-12, 0], via: [[518, 300]], k: 'vault', l: 'changes a task', lo: [0, -60] },
     { a: 'heartbeat', b: 'debrief', as: 'b', bs: 't', ao: [-110, 0], via: [[420, 236], [155, 236]], k: 'vault', l: 'flags it if it changes what\'s true' },
     { a: 'debrief', b: 'wiki', l: 'the only way in' },
     { a: 'debrief', b: 'task', as: 'r', bs: 'l', ao: [0, -12], bo: [0, 6], k: 'vault', l: 'questions → tasks', lo: [0, -14] },
-    { a: 'debrief', b: 'next', as: 'r', bs: 'r', ao: [0, 22], via: [[305, 417], [305, 655], [1192, 655], [1192, 157]], dash: true, k: 'script', l: 'its flag shows until done' },
-    { a: 'watch', b: 'next', as: 'r', bs: 'b', bo: [-85, 0], via: [[680, 417], [680, 226], [970, 226]], dash: true, k: 'script', l: 'after 2 weeks quiet' },
-    { a: 'map', b: 'next', as: 't', bs: 'b', bo: [-30, 0], via: [[800, 242], [1020, 242]], dash: true, k: 'script', l: 'rebuilt from threads' },
+    { a: 'task', b: 'next', as: 'r', bs: 'b', bo: [-85, 0], via: [[680, 417], [680, 226], [970, 226]], dash: true, k: 'script', l: 'read live' },
+    { a: 'map', b: 'next', as: 't', bs: 'b', bo: [-30, 0], via: [[800, 242], [1020, 242]], dash: true, k: 'script', l: 'open waypoints are tasks' },
     { a: 'ticket', b: 'next', as: 't', bs: 'b', ao: [0, 0], bo: [-8, 0], via: [[1042, 330]], dash: true, k: 'script' },
     { a: 'seed', b: 'map', as: 't', bs: 'b', k: 'shared', l: 'charted: done agreed by me' },
     { a: 'ask', b: 'ticket', as: 't', bs: 'b', ao: [40, 0], bo: [40, 0], k: 'shared', l: 'one ticket', lo: [8, 0] },

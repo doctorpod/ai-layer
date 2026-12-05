@@ -15,7 +15,7 @@ Grouped by what you're trying to do, this is your map of the AI workflows availa
 | **Debrief** | You have first-hand material — a site visit, a conversation, a memory, a thought you've worked out. Accuracy is paramount; the source is you. |
 | **Ingest** | You've dropped something external into the vault-root `inbox/` — an article, transcript, YouTube video, book extract, or web-stub. Ingest routes it to the right KB. |
 | **Capture log note** | You just want something logged to today's dated note — no wiki processing, no classification, just written down. |
-| **Heartbeat** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to radar, questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, rebuilds `NEXT.md` so you can see what to do next, and commits only what the run touched. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `heartbeat:` in `_AI/shared/config.yml`. |
+| **Heartbeat** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, and commits only what the run touched. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `heartbeat:` in `_AI/shared/config.yml`. |
 | **Minute** | A logistics or status change — "John moved the meeting to Wednesday" — that you want applied now. A shortcut: captures a log note, then runs heartbeat on just that note. |
 
 Debrief vs. capture-log-note is a judgment call: first-hand material you want fully processed into wiki pages goes through debrief; a quick note-to-self goes through capture-log-note. `minute` captures through capture-log-note, then has heartbeat propagate the change across the tracking surfaces — which stops at the wiki, which stays debrief-only.
@@ -51,11 +51,9 @@ Full docs — the lifecycle of a piece, a page per workflow, and the concepts th
 
 | Workflow | Use when |
 |---|---|
-| **Add to radar** | A situation worth watching — no action implied, just awareness. |
 | **Greenhouse** | A concrete idea you like and want to do — deliberately not now. |
-| **Wayfinder** | A project too woolly or too big to just start — unknown order, several open decisions, more than one session. Maps it into a destination plus small decisions (waypoints) you resolve one at a time. Distinct from radar (watch, no action), greenhouse (understood, parked), and post-mortem (already went wrong). |
+| **Wayfinder** | A project too woolly or too big to just start — unknown order, several open decisions, more than one session. Maps it into a destination plus small decisions (waypoints) you resolve one at a time. Distinct from greenhouse (understood, parked), and post-mortem (already went wrong). |
 | **Compass** | Is this idea, offer or commitment *towards* or *away* from my vocation? Checks it line by line against my compass (in the personal vault) and names which part of it is mine. Greenhouse and wayfinder run a one-line version automatically. |
-| **Frontier** | See what's yours to do now across a folder's threads (wayfinder maps, work folders, tickets, and tasks in meeting notes), what owes a debrief, what's waiting on others, which watches have gone quiet, and what needs a look. Not a workflow: `python3 _AI/local/scripts/frontier.py <folder>` writes `<folder>/NEXT.md`, the one place to look for what to do next. `NEXT.md` is rebuilt at the end of `debrief`, `sweep-tasks` and `heartbeat` (for the folders listed under `frontier: folders:` in `_AI/shared/config.yml` inside the vault), or whenever you run the script. How notes are written for it: `_AI/local/FRONTIER.md`. |
 | **Sweep tasks** | A meeting note left tasks with no thread. Proposes a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅) for each in one table, and writes only what you confirm. Heartbeat runs it as part of processing a note. |
 | **Post-mortem** | Something went wrong; investigate why and propose a specific fix. (Greenhouse is one *possible outcome* of a post-mortem, not a substitute for it.) |
 
@@ -65,7 +63,7 @@ Full docs — the lifecycle of a piece, a page per workflow, and the concepts th
 
 | Workflow | Use when |
 |---|---|
-| **Reflect** | Review a scope of notes (last N days, since the last reflection, etc.) and surface patterns, momentum, surprises, and open loops as a chat response. Diagnostic by default — can capture as a reflection note or feed open loops into `add-to-radar` on request. |
+| **Reflect** | Review a scope of notes (last N days, since the last reflection, etc.) and surface patterns, momentum, surprises, and open loops as a chat response. Diagnostic by default — can capture as a reflection note on request. |
 | **Gratitude** | You want to write gratitude entries. Prompts come from your recent journal notes; each entry gets feedback and a light polish (never rephrased), and approved entries are appended to today's daily note, which is created from your daily template if it doesn't exist. |
 
 ---

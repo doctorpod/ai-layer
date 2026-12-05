@@ -7,7 +7,7 @@ description: Park early-stage ideas you like but don't want to act on now, for l
 
 Triggered by: "greenhouse this", "park this in the greenhouse", "add to greenhouse", "review greenhouse"
 
-A greenhouse item is an idea worth keeping but not acting on right now: a **seed**, the owner's own thread that hasn't started yet. It differs from a radar item: radar says *"here's a situation worth being mindful of, no action implied"*; greenhouse says *"here's a concrete thing I'd like to do, deliberately not now."* Don't put situations-to-watch here, and don't put radar items here — they stay in `radar/`.
+A greenhouse item is an idea worth keeping but not acting on right now: a **seed**, the owner's own thread that hasn't started yet. Greenhouse says *"here's a concrete thing I'd like to do, deliberately not now."* Don't put situations-to-watch here.
 
 ## Scope
 

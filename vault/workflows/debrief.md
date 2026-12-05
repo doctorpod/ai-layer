@@ -79,7 +79,3 @@ If a note debriefed here has `status: needs-debrief`, remove its `status:` field
 ## Step 10: Learnings
 
 Follow `_AI/shared/snippets/learnings.md`, substituting `DEBRIEF` for `[WORKFLOW]`.
-
-## Step 11: Rebuild NEXT.md
-
-If this run changed any task line or tracking surface, run `python3 _AI/local/scripts/frontier.py --vault .` from the vault root, so the vault's `NEXT.md` files reflect it. Don't show its output. When the vault has no config or no `frontier: folders:` inside it, the script says so and does nothing; skip it silently.

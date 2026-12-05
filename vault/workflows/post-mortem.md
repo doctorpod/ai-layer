@@ -9,7 +9,7 @@ Triggered by: "post-mortem this", "run a post-mortem", "post-mortem on [thing]",
 
 Either of us can flag something as a post-mortem candidate — a mistake, a near-miss, a recurring friction, anything that went worse than it should have. This is not a queue: run it live, at the point it's raised, against whatever conversation or work produced the incident.
 
-Don't confuse this with `radar` (a situation worth watching, no fix implied) or `greenhouse` (an idea already known and wanted, just not now). Post-mortem investigates *why something went wrong* and produces *a specific proposed fix*. Greenhouse is one of its possible outcomes, not its purpose.
+Don't confuse this with `greenhouse` (an idea already known and wanted, just not now). Post-mortem investigates *why something went wrong* and produces *a specific proposed fix*. Greenhouse is one of its possible outcomes, not its purpose.
 
 ## Before starting
 

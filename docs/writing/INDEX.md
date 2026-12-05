@@ -10,7 +10,7 @@ sources:
   - vault/workflows/gap-check.md
   - vault/workflows/diploma-ready.md
   - shared/snippets/piece-folder.md
-checked: 2026-11-16
+checked: 2026-12-05
 ---
 
 # Writing workflows: index

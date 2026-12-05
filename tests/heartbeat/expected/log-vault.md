@@ -64,12 +64,11 @@ Linked:
 
 Home: gig
 Linked:
+- wayfinder · gig/_wayfinder/launch/vendor quote.md
 - question · gig/kb/questions/who signs off.md
-- radar · gig/radar/vendor quote.md
 
   The [[vendor quote]] came back at £4k. Raises [[gig/kb/questions/who signs off|who signs off]].
 
 ## Home: gig
 
-- radar · gig/radar/vendor quote.md · Quote due Friday
 - wayfinder · gig/_wayfinder/launch/map.md

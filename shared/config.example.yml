@@ -12,13 +12,6 @@ compass:
   # Full path to the owner's vocation compass note.
   file: ~/path/to/Compass.md
 
-# The frontier script.
-frontier:
-  # Folders that each get their own NEXT.md. frontier.py rebuilds all of them
-  # when run with no folder argument, or the ones inside one vault with --vault.
-  folders:
-    - ~/path/to/vault/some-folder
-
 # The heartbeat workflow: one entry per vault it sweeps, keyed by the vault's root.
 #   inputs  which notes are the vault's input notes. YYYY-MM-DD stands for the
 #           date, * for any run of characters. With no "/" it matches a filename
@@ -30,7 +23,6 @@ frontier:
 #   cutoff  notes dated before this are never swept.
 #   steps   what runs on each note, in order: `propagate` (heartbeat's own step,
 #           which updates the tracking surfaces) or a vault workflow's exact name.
-# Every vault listed here needs a frontier: folders: entry inside it.
 #
 # heartbeat:
 #   ~/path/to/log-vault:
