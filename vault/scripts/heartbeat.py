@@ -69,13 +69,13 @@ Listing output
   checkbox, otherwise `content`, or `edited` when no swept version can be found.
   A note over 80 lines shows only its changes, with 3 lines around each (or
   its first 40 lines when there's nothing to compare with).
-  Each note also gets its home (the nearest folder above it holding radar/ or
-  _wayfinder/) and its linked surfaces: radar items, _wayfinder/ notes,
-  _greenhouse/ entries and questions/ notes it links to or that link to it.
+  Each note also gets its home (the nearest folder above it holding
+  _wayfinder/) and its linked surfaces: _wayfinder/ notes, _greenhouse/
+  entries and questions/ notes it links to or that link to it.
   Links resolve by path suffix, preferring the match nearest the linking note.
-  Then each home once: its open radar items (with `latest:`) and wayfinder maps.
+  Then each home once: its wayfinder maps.
   Notes and surfaces with uncommitted changes are flagged `uncommitted`, and
-  every other uncommitted file in the vault (bar NEXT.md) is listed at the end.
+  every other uncommitted file in the vault is listed at the end.
   Sorted by date, then path, with no timestamps, so a run with nothing changed
   prints the same. Outside a git repo the change marks are left out and the
   output says so.
@@ -89,27 +89,24 @@ migrate
   kept) or `unprocessed` (status removed); --apply makes the changes.
 
 finish
-  Stamps the --swept notes, rebuilds NEXT.md with frontier.py (next to this
-  script), then, in a git repo, stages by name the --swept notes, the --files
-  and every NEXT.md inside the vault that's now changed, and commits only those
-  as "heartbeat: N notes, M files". Hooks run; if one blocks the commit, the
+  Stamps the --swept notes, then, in a git repo, stages by name the --swept
+  notes and the --files, and commits only those as "heartbeat: N notes, M files". Hooks run; if one blocks the commit, the
   files are left staged and the exit status is 1. With nothing to commit, there
   is no commit.
 
 --check-config prints one line per problem in the config's `heartbeat:`
-entries (an unusable entry, a step that isn't `propagate` or a vault workflow,
-a vault with no `frontier: folders:` entry inside it) and always exits 0.
+entries (an unusable entry, or a step that isn't `propagate` or a vault
+workflow) and always exits 0.
 """
 import argparse, datetime as dt, difflib, hashlib, os, re, subprocess, sys
 from pathlib import Path
 from urllib.parse import unquote
 
-from vaultyaml import load_config, radar_item, radar_open, read_note, set_field, split_frontmatter
+from vaultyaml import load_config, read_note, set_field, split_frontmatter
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_CONFIG = HERE.parent.parent / "shared" / "config.yml"
 WORKFLOWS = HERE.parent / "workflows"
-FRONTIER = HERE / "frontier.py"
 SKIP_DIRS = {"wiki", "_AI", ".obsidian", "templates", ".git", ".trash"}
 DATE_TOKEN = "YYYY-MM-DD"
 COMMIT_PREFIX = "heartbeat:"
@@ -118,8 +115,8 @@ SHORTCUT = "minute"  # runs heartbeat on one note, so it can't be one of heartbe
 STAMP, DEBRIEF = "swept", "needs-debrief"
 LONG, CONTEXT, HEAD = 80, 3, 40  # a note over LONG lines shows only its changes
 HISTORY_DEPTH = 100  # commits of a note searched for its swept version
-SURFACES = {"radar": "radar", "_wayfinder": "wayfinder", "_greenhouse": "greenhouse", "questions": "question"}
-HOME_MARKERS = ("radar", "_wayfinder")
+SURFACES = {"_wayfinder": "wayfinder", "_greenhouse": "greenhouse", "questions": "question"}
+HOME_MARKERS = ("_wayfinder",)
 
 
 # ---- which notes are inputs ----------------------------------------------------
@@ -467,7 +464,7 @@ class Links:
 
 
 def home_of(root, rel):
-    """The nearest folder above the note holding radar/ or _wayfinder/, as a path from the root ("" for the root)."""
+    """The nearest folder above the note holding _wayfinder/, as a path from the root ("" for the root)."""
     parts = rel.split("/")[:-1]
     for k in range(len(parts), -1, -1):
         d = root.joinpath(*parts[:k])
@@ -503,15 +500,11 @@ def linked_surfaces(root, notes, files):
 
 
 def home_surfaces(root, home):
-    """(kind, rel, latest) for the home's open radar items and its wayfinder maps."""
+    """(kind, rel) for the home's wayfinder maps."""
     base = root / home if home else root
     out = []
-    for p in sorted((base / "radar").glob("*.md")):
-        item = radar_item(p)
-        if radar_open(item):
-            out.append(("radar", p.relative_to(root).as_posix(), item["latest"]))
     for p in sorted((base / "_wayfinder").glob("*/map.md")):
-        out.append(("wayfinder", p.relative_to(root).as_posix(), None))
+        out.append(("wayfinder", p.relative_to(root).as_posix()))
     return out
 
 
@@ -582,11 +575,10 @@ def render(root, entry, problems, notes, git, dirty, files):
     for home in sorted(homes):
         out += ["## Home: " + (home or "(vault root)"), ""]
         items = home_surfaces(root, home)
-        out += ["- %s · %s%s%s" % (kind, rel, (" · " + latest) if latest else "", flag(rel))
-                for kind, rel, latest in items] or ["No open radar items or wayfinder maps."]
+        out += ["- %s · %s%s" % (kind, rel, flag(rel)) for kind, rel in items] or ["No wayfinder maps."]
         out.append("")
     elsewhere = sorted(r for r in (relative(root, p) for p in dirty)
-                       if r and r not in flagged and last_segment(r) != "NEXT.md")
+                       if r and r not in flagged)
     if elsewhere:
         out += ["## Uncommitted elsewhere", ""] + ["- " + r for r in elsewhere]
     return "\n".join(out).rstrip("\n") + "\n"
@@ -601,9 +593,6 @@ def config_problems(config, workflows=WORKFLOWS, vault=None):
     if not isinstance(section, dict):
         return ["heartbeat: should map each vault's root to its entry"]
     known = {p.stem for p in Path(workflows).glob("*.md")} - {SHORTCUT} | {OWN_STEP}
-    frontier = (config or {}).get("frontier")
-    folders = frontier.get("folders") if isinstance(frontier, dict) else None
-    folders = [Path(str(f)).expanduser().resolve() for f in (folders if isinstance(folders, list) else [folders] if folders else [])]
     out = []
     for key in sorted(section, key=str):
         entry = section[key] if section[key] is not None else {}
@@ -621,8 +610,6 @@ def config_problems(config, workflows=WORKFLOWS, vault=None):
                                "heartbeat's steps (use %s)" % (key, step, OWN_STEP))
                 elif str(step) not in known:
                     out.append("heartbeat: %s: step '%s' isn't a vault workflow" % (key, step))
-        if not any(f == root or root in f.parents for f in folders):
-            out.append("heartbeat: %s: no frontier: folders: entry inside this vault, so its tasks reach no NEXT.md" % key)
     return out
 
 
@@ -705,7 +692,7 @@ def plural(n, word):
     return "%d %s%s" % (n, word, "" if n == 1 else "s")
 
 
-def finish(root, entry, config_path, swept, files):
+def finish(root, entry, swept, files):
     notes = input_paths(root, entry, swept)
     others = []
     for name in files:
@@ -717,22 +704,17 @@ def finish(root, entry, config_path, swept, files):
         others.append(p)
     for p in notes:
         print("- %s · swept: %s" % (relative(root, p), stamp(p)))
-    r = subprocess.run([sys.executable, str(FRONTIER), "--vault", str(root), "--config", str(config_path)],
-                       capture_output=True, text=True, encoding="utf-8")
-    ok = r.returncode == 0
-    print("NEXT.md rebuilt." if ok else "frontier.py failed:\n" + r.stderr.strip())
     git = Git(root)
     if not git.top:
         print("Not a git repo, so no commit.")
-        return 0 if ok else 1
-    nexts = sorted(p for p in git.dirty() if p.name == "NEXT.md" and relative(root, p) is not None)
+        return 0
     paths = []
-    for p in notes + others + nexts:
+    for p in notes + others:
         if p not in paths and (p.exists() or git.run("ls-files", "--", str(p)).stdout.strip()):
             paths.append(p)
     if not paths:
         print("Nothing to commit.")
-        return 0 if ok else 1
+        return 0
     names = [str(p) for p in paths]
     add = git.run("add", "--", *names, check=False)
     if add.returncode:
@@ -741,14 +723,14 @@ def finish(root, entry, config_path, swept, files):
     staged = [n for n in git.run("diff", "--cached", "--name-only", "-z", "--", *names).stdout.split("\0") if n]
     if not staged:
         print("Nothing to commit.")
-        return 0 if ok else 1
+        return 0
     message = "%s %s, %s" % (COMMIT_PREFIX, plural(len(notes), "note"), plural(len(staged), "file"))
     c = git.run("commit", "-q", "-m", message, "--", *names, check=False)
     if c.returncode:
         print("The commit was blocked, so the files are left staged:\n" + (c.stderr + c.stdout).strip())
         return 1
     print("Committed: " + message)
-    return 0 if ok else 1
+    return 0
 
 
 # ---- main ----------------------------------------------------------------------
@@ -790,7 +772,7 @@ def main(argv=None):
         elif argv[0] == "migrate":
             migrate(root, entry, a.apply)
         else:
-            sys.exit(finish(root, entry, a.config, a.swept, a.files))
+            sys.exit(finish(root, entry, a.swept, a.files))
         return
     ap = argparse.ArgumentParser(description=summary)
     ap.add_argument("vault", nargs="?", help="the vault's root folder")

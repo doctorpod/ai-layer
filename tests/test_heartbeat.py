@@ -56,8 +56,8 @@ class Vault(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def write_config(self, entry, extra=""):
-        self.config.write_text("frontier:\n  folders:\n    - %s\nheartbeat:\n  %s:\n%s%s"
-                               % (self.vault, self.vault, entry, extra), encoding="utf-8")
+        self.config.write_text("heartbeat:\n  %s:\n%s%s"
+                               % (self.vault, entry, extra), encoding="utf-8")
 
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.vault), *args], env=GIT_ENV,
@@ -305,17 +305,15 @@ class LogVault(Vault):
     def test_uncommitted_notes_and_surfaces_are_flagged(self):
         self.assertNotIn("uncommitted", self.output())
         self.append(KICKOFF, "Edited.\n")
-        self.append("gig/radar/vendor quote.md", "- 2026-11-16: chased.\n")
+        self.append("gig/_wayfinder/launch/vendor quote.md", "- 2026-11-16: chased.\n")
         out = self.output()
         self.assertIn("- 2026-11-10 · %s · new · uncommitted" % KICKOFF, self.section(out, "To process"))
-        self.assertIn("- radar · gig/radar/vendor quote.md · Quote due Friday · uncommitted", out)
-        self.assertIn("- radar · gig/radar/vendor quote.md · uncommitted\n", out)  # as a linked surface
+        self.assertIn("- wayfinder · gig/_wayfinder/launch/vendor quote.md · uncommitted\n", out)  # as a linked surface
 
     def test_other_uncommitted_files_are_listed_once_at_the_end(self):
         self.assertNotIn("## Uncommitted elsewhere", self.output())
         self.append(KICKOFF, "Edited.\n")
         self.write_note("gig/tickets/T-1 ticket.md", "Owner's edit.\n")
-        self.write_note("gig/NEXT.md", "Generated.\n")
         out = self.output()
         self.assertTrue(out.endswith("## Uncommitted elsewhere\n\n- gig/tickets/T-1 ticket.md\n"), out)
 
@@ -327,21 +325,18 @@ class Surfaces(Vault):
     def test_linked_surfaces_both_ways(self):
         out = self.output()
         self.assertIn("2026-11-16 quote back.md · new\n\nHome: gig\nLinked:\n"
-                      "- question · gig/kb/questions/who signs off.md\n- radar · gig/radar/vendor quote.md\n", out)
+                      "- wayfinder · gig/_wayfinder/launch/vendor quote.md\n- question · gig/kb/questions/who signs off.md\n", out)
         self.assertIn("2026-11-16 launch update.md · new\n\nHome: gig\nLinked:\n"
                       "- wayfinder · gig/_wayfinder/launch/map.md\n", out)
 
-    def test_home_listed_once_with_open_radar_items_and_maps(self):
+    def test_home_listed_once_with_its_maps(self):
         out = self.output()
         self.assertEqual(out.count("## Home: gig"), 1)
         home = out.split("## Home: gig\n", 1)[1]
-        self.assertEqual(home, "\n- radar · gig/radar/vendor quote.md · Quote due Friday\n"
-                               "- wayfinder · gig/_wayfinder/launch/map.md\n")
+        self.assertEqual(home, "\n- wayfinder · gig/_wayfinder/launch/map.md\n")
 
-    def test_closed_radar_items_and_unlinked_questions_are_left_out(self):
-        out = self.output()
-        self.assertNotIn("old permit", out)
-        self.assertNotIn("unlinked question", out)
+    def test_unlinked_questions_are_left_out(self):
+        self.assertNotIn("unlinked question", self.output())
 
     def test_a_note_with_no_home(self):
         self.assertIn("### 2026-11-10 · journal/2026-11-10 not daily.md · new\n\n  Not a daily-note name.\n",
@@ -354,7 +349,7 @@ class Surfaces(Vault):
         self.assertEqual(links.resolve("launch/map.md", "other/lib/x.md"), "other/_wayfinder/launch/map.md")
         self.assertEqual(links.resolve("map", "gig/lib/x.md"), "gig/_wayfinder/launch/map.md")
         self.assertIsNone(links.resolve("launch/map", "x.md"))  # ambiguous
-        self.assertEqual(links.resolve("../lib/note.md", "gig/radar/x.md"), "gig/lib/note.md")
+        self.assertEqual(links.resolve("../lib/note.md", "gig/kb/x.md"), "gig/lib/note.md")
         self.assertIsNone(links.resolve("nothing", "x.md"))
 
     def test_map_link_from_a_note_is_linked(self):
@@ -453,7 +448,7 @@ class Migrate(Vault):
     def test_the_four_stuck_shapes_stay_off_once_migrated(self):
         notes = {
             "move": ("gig/lib/2026/2026-11-17 move.md", "See [[gig/_wayfinder/launch/map|launch]].\n"),
-            "links": ("gig/lib/2026/2026-11-17 links.md", "See [[gig/radar/vendor quote]].\n"),
+            "links": ("gig/lib/2026/2026-11-17 links.md", "See [[gig/_wayfinder/launch/vendor quote]].\n"),
             "ticks": ("gig/lib/2026/2026-11-17 ticks.md", "- [ ] One\n- [ ] Two\n"),
             "added": ("gig/lib/2026/2026-11-17 added.md", "Backup plan.\n"),
         }
@@ -462,7 +457,7 @@ class Migrate(Vault):
         self.commit("heartbeat: 4 notes, 4 files")
         self.git("mv", notes["move"][0], "gig/curated/2026-11-17 move.md")
         self.replace("gig/curated/2026-11-17 move.md", "[[gig/_wayfinder/launch/map|", "[[_wayfinder/launch/map|")
-        self.replace(notes["links"][0], "[[gig/radar/vendor quote]]", "[[radar/vendor quote]]")
+        self.replace(notes["links"][0], "[[gig/_wayfinder/launch/vendor quote]]", "[[launch/vendor quote]]")
         self.replace(notes["ticks"][0], "- [ ] One\n- [ ] Two", "- [x] One\n- [x] Two")
         self.append(notes["added"][0], "Re-copy steps.\n")
         self.commit("save: tidy")
@@ -482,17 +477,16 @@ class Finish(Vault):
     def committed(self, ref="HEAD"):
         return [l for l in self.git("show", "--name-only", "--format=%s", ref).splitlines() if l]
 
-    def test_stamps_rebuilds_and_commits_only_named_files_last(self):
-        self.append("gig/radar/vendor quote.md", "- 2026-11-16: came back at £4k.\n")
+    def test_stamps_and_commits_only_named_files(self):
+        self.append("gig/_wayfinder/launch/vendor quote.md", "- 2026-11-16: came back at £4k.\n")
         self.append("gig/lib/Undated note.md", "The owner's own edit.\n")
-        r = self.finish("--swept", KICKOFF, "--files", "gig/radar/vendor quote.md")
+        r = self.finish("--swept", KICKOFF, "--files", "gig/_wayfinder/launch/vendor quote.md")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(self.committed(), ["heartbeat: 1 note, 3 files", "NEXT.md", KICKOFF,
-                                            "gig/radar/vendor quote.md"])
+        self.assertEqual(self.committed(), ["heartbeat: 1 note, 2 files", "gig/_wayfinder/launch/vendor quote.md",
+                                            KICKOFF])
         self.assertIn("swept:", self.git("show", "HEAD:" + KICKOFF))
-        self.assertIn("Send the agenda", self.git("show", "HEAD:NEXT.md"))
         status = self.git("status", "--porcelain")
-        self.assertEqual(status, " M \"gig/lib/Undated note.md\"\n")  # NEXT.md was rebuilt before the commit
+        self.assertEqual(status, " M \"gig/lib/Undated note.md\"\n")
         self.assertNotIn(KICKOFF, self.output())
 
     def test_leaves_other_staged_files_out(self):
@@ -524,7 +518,7 @@ class Finish(Vault):
     def test_refuses_a_note_that_is_not_an_input(self):
         r = self.finish("--swept", "gig/lib/Undated note.md")
         self.assertNotEqual(r.returncode, 0)
-        self.assertFalse(self.note("NEXT.md").exists())
+        self.assertEqual(self.committed()[0], "add notes")
 
 
 # ---- without git ---------------------------------------------------------------
@@ -544,11 +538,10 @@ class NoGit(Vault):
         self.append(KICKOFF, "More.\n")
         self.assertIn("- 2026-11-10 · %s · edited" % KICKOFF, self.section(self.output(), "To process"))
 
-    def test_finish_stamps_and_rebuilds_without_committing(self):
+    def test_finish_stamps_without_committing(self):
         r = self.run_command("finish", "--swept", KICKOFF)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("Not a git repo, so no commit.", r.stdout)
-        self.assertTrue(self.note("NEXT.md").is_file())
         self.assertNotIn(KICKOFF, self.output())
 
 
@@ -646,33 +639,30 @@ class IsInput(unittest.TestCase):
 
 
 class CheckConfig(unittest.TestCase):
-    def test_reports_unknown_steps_and_missing_frontier_coverage(self):
-        config = {"frontier": {"folders": ["/v/gig"]},
-                  "heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
+    def test_reports_unknown_steps(self):
+        config = {"heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
                                        "steps": ["propagate", "sweep-tasks"]},
                                 "/w": {"inputs": "journal/YYYY-MM-DD.md", "cutoff": "2026-11-10",
                                        "steps": ["sweep_tasks"]}}}
         self.assertEqual(heartbeat.config_problems(config), [
-            "heartbeat: /w: step 'sweep_tasks' isn't a vault workflow",
-            "heartbeat: /w: no frontier: folders: entry inside this vault, so its tasks reach no NEXT.md"])
+            "heartbeat: /w: step 'sweep_tasks' isn't a vault workflow"])
         self.assertEqual(heartbeat.config_problems(config, vault=Path("/v")), [])
 
     def test_propagate_is_a_step_and_minute_is_not(self):
-        config = {"frontier": {"folders": ["/v"]},
-                  "heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
+        config = {"heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
                                        "steps": ["propagate", "minute"]}}}
         self.assertEqual(heartbeat.config_problems(config), [
             "heartbeat: /v: step 'minute' is a shortcut that runs heartbeat, so it can't be one of "
             "heartbeat's steps (use propagate)"])
 
     def test_reports_unusable_entry(self):
-        config = {"frontier": {"folders": ["/v"]}, "heartbeat": {"/v": {"inputs": "*.md"}}}
+        config = {"heartbeat": {"/v": {"inputs": "*.md"}}}
         problems = heartbeat.config_problems(config)
         self.assertEqual(len(problems), 1)
         self.assertIn("YYYY-MM-DD", problems[0])
 
     def test_no_heartbeat_section_is_fine(self):
-        self.assertEqual(heartbeat.config_problems({"frontier": {"folders": ["/v"]}}), [])
+        self.assertEqual(heartbeat.config_problems({"compass": {"file": "~/Compass.md"}}), [])
         self.assertEqual(heartbeat.config_problems(None), [])
 
     def test_command_line(self):
@@ -683,20 +673,19 @@ class CheckConfig(unittest.TestCase):
             r = subprocess.run([sys.executable, str(SCRIPT), "--check-config", "--config", str(cfg)],
                                capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.splitlines(),
-                         ["heartbeat: /w: no frontier: folders: entry inside this vault, so its tasks reach no NEXT.md"])
+        self.assertEqual(r.stdout, "")
 
 
 class FallbackYaml(unittest.TestCase):
     """The parser used when PyYAML isn't installed reads what PyYAML reads, for these files."""
 
     def test_config_shape(self):
-        raw = ("# comment\ncompass:\n  file: ~/Compass.md\nfrontier:\n  folders:\n    - ~/a\n    - ~/b\n"
+        raw = ("# comment\ncompass:\n  file: ~/Compass.md\nexample:\n  folders:\n    - ~/a\n    - ~/b\n"
                "heartbeat:\n  ~/vault:\n    inputs: \"YYYY-MM-DD *.md\"  \n    cutoff: 2026-11-10  # day one\n"
                "    steps: [propagate, sweep-tasks]\n")
         self.assertEqual(vaultyaml.parse_fallback(raw), {
             "compass": {"file": "~/Compass.md"},
-            "frontier": {"folders": ["~/a", "~/b"]},
+            "example": {"folders": ["~/a", "~/b"]},
             "heartbeat": {"~/vault": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
                                       "steps": ["propagate", "sweep-tasks"]}}})
 

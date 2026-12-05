@@ -26,7 +26,7 @@ Everything in scope, read in full.
 
 ## What it writes
 
-Nothing, by default. Findings come back in chat, or in the scribe block's comments. If you ask, it will record them as a log note or pass them to add-to-radar, but only on request.
+Nothing, by default. Findings come back in chat, or in the scribe block's comments. If you ask, it will record them as a log note, but only on request.
 
 ## What it never touches
 

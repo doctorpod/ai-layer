@@ -34,7 +34,6 @@ The `obsidian` CLI is available when the Obsidian app is running with this vault
 	- Any folder named `assets/`
 	- Any folder named `flows/` (dynamics notes written by the trace workflow)
 	- Any folder named `questions/` (see `_AI/shared/snippets/questions.md`)
-	- Any folder named `radar/`
 	- Any folder named `touchpoints/`
 	- Any file named `INDEX.md`
 	- Any note with `categories: ["[[Glossary]]"]` in its frontmatter (concept notes)
@@ -43,11 +42,10 @@ The `obsidian` CLI is available when the Obsidian app is running with this vault
 	- `triaged.md` and `timeline.md` in a piece-folder (see `_AI/shared/snippets/piece-folder.md`) — written only by the workflows that own them
 	- The **Beats** block in a piece-folder's `output.md`, written only by the beats workflow — never the prose around it
 	- Any file named `SPATIAL.md`
-	- Any file named `NEXT.md`, written only by running `_AI/local/scripts/frontier.py` — never edited directly
 	- Task lines (`- [ ]`, `- [/]`) in any note, edited only by `sweep-tasks` after the owner confirms its proposal table — and then only to append a thread link, `Expected by:`, `Waiting on:`, `Blocked by:` or a 📅 date, or to mark the task done (`[x]` with `✅ YYYY-MM-DD`) or dropped (`[-]`). Never the task's own words, never other lines
 	- The `status:` frontmatter field on the vault's heartbeat input notes (the notes matching its `heartbeat:` entry in `_AI/shared/config.yml`): only ever `needs-debrief`, set by `heartbeat` and removed by `debrief`, as defined in `_AI/local/workflows/heartbeat.md`. Never the note's body
 	- The `swept:` frontmatter field on those input notes, written only by `_AI/local/scripts/heartbeat.py` (`finish`, `mark` or `migrate`), never by hand
-	- A git commit at the end of a `heartbeat` run, made only by `heartbeat.py finish`: the files that run touched plus the rebuilt `NEXT.md` files, staged by name, never with `git add -A`
+	- A git commit at the end of a `heartbeat` run, made only by `heartbeat.py finish`: the files that run touched, staged by name, never with `git add -A`
 	- Any folder named `_greenhouse/`
 	- Any folder named `_wayfinder/`
 	- The vault-root `standards/` folder (assessment rubrics that workflows check against) — but only edit a rubric when the user has explicitly said to; never fold new material into one as a side effect of another workflow
@@ -72,7 +70,7 @@ Git holds text. Media lives in the vault but outside Git. Agreed 2026-11-14 and 
 
 - Any note carrying `ai-generated` in its frontmatter `tags` was authored by you (the assistant) in a past session — not by the vault owner.
 - This is expected and by design wherever the workflow's job *is* to build AI-authored content (knowledge-base `wiki/` pages, guides, etc.) — no special handling needed there.
-- The risk is specific to workflows that synthesize across the owner's *personal* notes (journal, reflections, radar, and similar) and report back what they contain. There, never surface `ai-generated` content as if it were the owner's own thinking, memory, or lived experience — either exclude it, or explicitly flag it as previously AI-generated when you draw on it.
+- The risk is specific to workflows that synthesize across the owner's *personal* notes (journal, reflections, and similar) and report back what they contain. There, never surface `ai-generated` content as if it were the owner's own thinking, memory, or lived experience — either exclude it, or explicitly flag it as previously AI-generated when you draw on it.
 
 ## Knowledge bases
 
@@ -137,12 +135,11 @@ When my request matches a trigger below, read and follow the corresponding workf
 | "fetch" | `_AI/local/workflows/fetch.md` *(optional workflow)* |
 | "capture log note", "capture as a log note", "log this" | `_AI/local/workflows/capture-log-note.md` |
 | "minute this", "minute that", "minute it" | `_AI/local/workflows/minute.md` — shortcut: capture a log note (or take the one pointed at), then run heartbeat on just that note |
-| "heartbeat", "run the heartbeat", "sweep the logs" | `_AI/local/workflows/heartbeat.md` — sweep every new input note in the vault (log notes, or journal notes): propagate it to the tracking surfaces, thread its tasks, stamp it swept, record any debrief it owes, then commit its own files after rebuilding `NEXT.md`. Holds every processing rule |
+| "heartbeat", "run the heartbeat", "sweep the logs" | `_AI/local/workflows/heartbeat.md` — sweep every new input note in the vault (log notes, or journal notes): propagate it to the tracking surfaces, thread its tasks, stamp it swept, record any debrief it owes, then commit its own files. Holds every processing rule |
 | "sweep tasks", "sweep this note", "tidy the tasks", "tag the tasks" | `_AI/local/workflows/sweep-tasks.md` — tidy a note's dangling tasks with a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅), writing only what you confirm; run by heartbeat as part of processing a note, or by hand |
 | "reflect" + scope | `_AI/local/workflows/reflect.md` |
 | "gratitude", "help me write gratitude entries", "gratitude prompts" | `_AI/local/workflows/gratitude.md` — prompts grounded in recent journal notes, polishes each entry, appends approved entries to today's daily note (creating it from the daily template if missing) |
-| "add-to-radar", "capture radar item", "update radar list", "review radar items" | `_AI/local/workflows/add-to-radar.md` |
-| "greenhouse this", "park in greenhouse", "add to greenhouse", "review greenhouse" | `_AI/shared/workflows/greenhouse.md` — park early-stage ideas for later, distinct from radar |
+| "greenhouse this", "park in greenhouse", "add to greenhouse", "review greenhouse" | `_AI/shared/workflows/greenhouse.md` — park early-stage ideas for later |
 | "wayfinder this", "map this out", "help me find a way forward", "chart a way forward" | `_AI/local/workflows/wayfinder.md` — map a woolly, multi-session project into a destination + waypoints resolved one at a time; quick chart for clear, linear jobs |
 | "compass check this", "compass check", "check this against my compass", "towards or away?" | `_AI/local/workflows/compass.md` — diagnostic: checks an idea, offer or commitment against the owner's vocation compass (towards or away, and which part is theirs); also run as a one-line quick check by greenhouse capture and wayfinder chart |
 | "post-mortem this", "run a post-mortem", "candidate for post-mortem?" | `_AI/local/workflows/post-mortem.md` — investigate what went wrong, propose a concrete tweak |

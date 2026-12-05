@@ -17,9 +17,8 @@ Known instances of this pattern: a gig's `INDEX.md` → its `README.md`; `_AI/lo
 A recurring shape for tracking something that changes state over time: give each instance its own file, tag it `categories: ["[[Thing]]"]`, and put a `status` enum in its frontmatter — rather than tracking many instances as rows or bullets in one shared ledger file. This makes each instance independently linkable (wikilink straight to it) and lets its state live on the object itself instead of a separate index that can drift out of sync.
 
 The listing mechanism depends on who the primary consumer is:
-- **Radar** (`radar/` folder, `_AI/local/workflows/add-to-radar.md`) is listed by a Python script (`list-radar.py`) — the AI agent is the primary consumer, sweeping for open items programmatically.
 - **Themes** (a guide's theme notes) are listed via an Obsidian Base — the human is the primary consumer, using it as a working to-do list while writing.
-- **Questions** (`questions/` folder, `_AI/shared/snippets/questions.md`) follow the Radar shape: script-listed (`list-questions.py`), since the AI agent is the primary sweeper (dedup checks, surmise resolution).
+- **Questions** (`questions/` folder, `_AI/shared/snippets/questions.md`) are listed by a Python script (`list-questions.py`), since the AI agent is the primary sweeper (dedup checks, surmise resolution).
 
 ## Question status enum
 
@@ -30,7 +29,3 @@ A Question's `status` frontmatter field is one of:
 3. **confirmed** — answered, matches what was assumed. Any paired surmise gets promoted to a normal cited claim.
 4. **rejected** — answered, contradicts what was assumed. Any paired surmise needs correcting or removing.
 5. **dismissed** — closed without ever getting an answer, because it stopped mattering. Kept distinct from `rejected`: they trigger different follow-up (rejected → go fix the surmise; dismissed → nothing to fix, it never mattered).
-
-## Frontier convention
-
-How threads, steps and tasks are recorded so the frontier page script can read them with no per-vault config: see `vault/FRONTIER.md`.

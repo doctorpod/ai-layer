@@ -41,11 +41,9 @@ Drop the `vault/` layer into any Obsidian vault and get:
 **Tracking and planning**
 - **Capture log note** — file content as a dated log note in the right gig log folder
 - **Minute** — log a change and run heartbeat on it straight away
-- **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, commit, and rebuild `NEXT.md`
-- **Add to radar** — capture, update, and review ongoing things worth tracking
+- **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, and commit
 - **Wayfinder** — map a too-big project into a destination and small decisions worked through across sessions
 - **Sweep tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
-- **Frontier** — a script that lists what's yours to do now, what's waiting on others and what needs a look, written to `<folder>/NEXT.md`
 
 **Reflection**
 - **Reflect** — surface patterns, observations, and open loops across a scope of notes
@@ -149,7 +147,7 @@ Some workflows need values specific to this machine, such as paths to notes outs
 cp ~/Dev/ai-layer/shared/config.example.yml ~/Dev/ai-layer/shared/config.yml
 ```
 
-`shared/config.yml` is git-ignored. Every install sees it at `_AI/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `frontier:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
+`shared/config.yml` is git-ignored. Every install sees it at `_AI/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
 
 ---
 

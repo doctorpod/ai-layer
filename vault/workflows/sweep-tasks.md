@@ -10,12 +10,22 @@ Triggered by: "sweep tasks", "sweep this note", "tidy the tasks", "sweep" + a no
 > [!warning] Must not
 > Never edit a note without the user's confirmation of the proposal table in this session. That holds when this workflow is run by another workflow: a change agreed there doesn't cover the edits proposed here.
 
-Tasks stay in the note where they were written. This workflow only appends plain-word fields to their lines, so the frontier list can put each one in its thread. The fields and what they mean are in `_AI/local/FRONTIER.md` under **Tasks in ordinary notes**. Read that section first.
+Tasks stay in the note where they were written. This workflow only appends plain-word fields to their lines, so each task names its thread and who it involves, and Tasks plugin queries can find it. Facts about a task are plain words, a colon and a link:
+
+| Part | Meaning |
+|---|---|
+| link to a thread note | the thread the task joins: a wayfinder map (by alias), or a ticket (by alias, such as `[[CVT-344]]`, joining its work folder). No thread link makes it a dangling task. |
+| `Expected by: [[person]]` | someone is expecting this from the owner, whether they asked or the owner offered. Only a link counts: "expected by Friday" is ordinary text. |
+| `Waiting on: [[person]]` | the task waits on someone else. |
+| `Blocked by: [[note]]` | the task can't start until that note's `status:` means done. Only notes can block a task. |
+| 📅 date | due by this date. |
+
+`- [/]` is started, `- [x]` with a ✅ date is done, and `- [-]` is dropped.
 
 ## Step 1: Find the dangling tasks
 
-- **Scope:** the note the user named. Read the note itself; don't run the frontier script.
-- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map or a ticket). Skip notes the convention skips (parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder). A heartbeat input note is never skipped for its `status:`, which there records what heartbeat still owes the note.
+- **Scope:** the note the user named. Read the note itself.
+- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map or a ticket). Skip notes whose tasks are out of play: a parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder (`delivery/work/`), whose checkboxes are internal. A heartbeat input note is never skipped for its `status:`, which there records what heartbeat still owes the note.
 - None found: say so in one line and stop.
 
 ## Step 2: Know the threads
@@ -47,7 +57,7 @@ The user confirms or corrects the whole table in one reply. Don't go task by tas
 - **Never change the task's own words,** and never move a task out of its note.
 - Append to the end of the description, before any Tasks plugin emoji fields: the thread link, then `Expected by: [[person]]`, `Waiting on: [[person]]`, `Blocked by: [[note]]`. The Tasks fields (⏫ 📅 🆔 ⛔ ✅) stay last, as the plugin needs; a new 📅 goes with them.
 - **Done:** change `[ ]` to `[x]` and add `✅ YYYY-MM-DD` (today).
-- **Dropped:** change `[ ]` to `[-]`. The list ignores dropped tasks.
+- **Dropped:** change `[ ]` to `[-]`.
 - A task kept as dangling with nothing to add is left as it is.
 
 Example:
@@ -60,7 +70,3 @@ Example:
 ## Step 5: Report
 
 One line per note: how many tasks got a thread or fields, how many were marked done, how many were dropped, and how many are still dangling.
-
-## Step 6: Rebuild NEXT.md
-
-If Step 4 changed any task line, run `python3 _AI/local/scripts/frontier.py --vault .` from the vault root, so the vault's `NEXT.md` files reflect it. Don't show its output. When the vault has no config or no `frontier: folders:` inside it, the script says so and does nothing; skip it silently.

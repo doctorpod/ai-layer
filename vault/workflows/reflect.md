@@ -48,11 +48,7 @@ Deliver findings as a chat response. Keep it dense and scannable — use short h
 
 Retain the findings in context: the user may follow up by asking to capture them (e.g. as a log note) or feed them into another workflow.
 
-## Step 6: Radar capture
-
-If the findings include open loops, offer to run the add-to-radar workflow (`_AI/local/workflows/add-to-radar.md`) in Capture mode for each one. Scan existing radar items first — only propose genuinely new items, not things already being tracked.
-
-## Step 7: Capture as a reflection note
+## Step 6: Capture as a reflection note
 
 If the user asks to capture the reflection (e.g. "capture this reflection", "log this"), use this frontmatter instead of the generic `capture-log-note.md` format — it carries the `[[Reflections]]` category and its schema (see `templates/reflection.md`):
 
