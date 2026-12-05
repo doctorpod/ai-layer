@@ -22,6 +22,8 @@ Tasks stay in the note where they were written. This workflow only appends plain
 
 `- [/]` is started, `- [x]` with a ✅ date is done, and `- [-]` is dropped.
 
+A note's `status:` means **parked** when it's `inactive`, `backlog`, `parked` or `paused`, and **done** when it's `done`, `closed` or `resolved`. For a Question (`categories:` including `[[Questions]]`), `pending` is live and every other status means done.
+
 ## Step 1: Find the dangling tasks
 
 - **Scope:** the note the user named. Read the note itself.

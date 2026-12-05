@@ -123,7 +123,7 @@ class BodyHash(unittest.TestCase):
     def test_link_targets_reduced_keeping_heading_and_alias(self):
         self.assertEqual(self.h("See [[a/b/c#h|x]]."), self.h("See [[c#h|x]]."))
         self.assertEqual(self.h("![[assets/2026/pic.png]]"), self.h("![[pic.png]]"))
-        self.assertEqual(self.h("[x](../radar/vendor%20quote.md#now)"), self.h("[x](vendor%20quote.md#now)"))
+        self.assertEqual(self.h("[x](../launch/vendor%20quote.md#now)"), self.h("[x](vendor%20quote.md#now)"))
         self.assertEqual(self.h("[x](<a/b c.md>)"), self.h("[x](<b c.md>)"))
         self.assertNotEqual(self.h("[[c#h|x]]"), self.h("[[c#g|x]]"))
         self.assertNotEqual(self.h("[[c#h|x]]"), self.h("[[c#h|y]]"))
@@ -220,11 +220,11 @@ class LogVault(Vault):
 
     def test_move_with_link_rewrites_does_not_relist(self):
         self.write_note("gig/lib/2026/2026-11-17 moved.md",
-                        "Feeds [[gig/radar/vendor quote|the quote]] and [map](../../_wayfinder/launch/map.md).\n")
+                        "Feeds [[gig/_wayfinder/launch/vendor quote|the quote]] and [map](../../_wayfinder/launch/map.md).\n")
         self.mark("gig/lib/2026/2026-11-17 moved.md")
         self.commit("heartbeat: 1 note, 1 file")
         self.git("mv", "gig/lib/2026/2026-11-17 moved.md", "gig/curated/2026-11-17 moved.md")
-        self.replace("gig/curated/2026-11-17 moved.md", "[[gig/radar/vendor quote|", "[[radar/vendor quote|")
+        self.replace("gig/curated/2026-11-17 moved.md", "[[gig/_wayfinder/launch/vendor quote|", "[[launch/vendor quote|")
         self.replace("gig/curated/2026-11-17 moved.md", "(../../_wayfinder", "(../_wayfinder")
         self.commit("save: file it")
         self.assertNotIn("2026-11-17", self.output())
