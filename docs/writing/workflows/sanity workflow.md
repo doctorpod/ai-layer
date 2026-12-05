@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/sanity.md
-checked: 2026-09-26
+checked: 2026-12-05
 ---
 
 # sanity workflow
