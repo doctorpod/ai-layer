@@ -43,9 +43,10 @@ If there's nothing to process, say so in one line (after the debrief line, if an
 
 Take the notes to process one at a time, oldest first. For each:
 
-1. Say nothing about the note unless you need the owner for it. When you do, name it, its date and why it's listed, and say if it's tagged `ai-generated` (written by a past session, not the owner).
+1. Say nothing about the note unless you need the owner for it. A note tagged `ai-generated` (written by a past session, not the owner) always needs the owner: before running its steps, say it's AI-generated and ask whether to go ahead, so nothing a past session wrote reaches the surfaces unseen. When you raise a note, name it, its date and why it's listed.
 2. Run the vault's steps on it in order. For an edited note, work from the marked changes; earlier propagation covers the rest.
-   - Run `sweep-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `sweep-tasks` defines them). Its proposal table is still shown and still needs the owner's answer; its own Step 5 report is left out, since Step 4 covers it.
+   - Run `sweep-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `sweep-tasks` defines them).
+   - Any workflow a step follows keeps its questions and confirmations (sweep-tasks' proposal table, greenhouse's offer to fold into a close match), but not its telling the owner what it wrote: sweep-tasks' Step 5 report, greenhouse Capture's compass line and filename-and-summary confirm (the compass line still goes in the entry). Step 4 covers what matters.
    - If `propagate` stops for a debrief, carry on with the remaining steps, but don't run the debrief.
 3. Record the outcome, changing no other frontmatter:
    - `propagate` stopped for a debrief: set `status: needs-debrief`, and the note is swept.
@@ -77,7 +78,7 @@ Work out where else the note belongs, and apply it there.
 
 Given one note ("minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4.
 
-If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `sweep-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed.
+If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `sweep-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
 
 ## Step 3: Finish
 
