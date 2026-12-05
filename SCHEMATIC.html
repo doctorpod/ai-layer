@@ -320,7 +320,7 @@ Object.assign(INFO, {
 });
 // workflows: vault
 Object.assign(INFO, {
-  'heartbeat': W('vault', 'vault/workflows/heartbeat.md', 'Sweeps every new or edited input note: opens with what\'s owed, runs the vault\'s steps on each note (propagate, sweep-tasks), then one finish call stamps the notes swept and commits its own files; reports. Holds every rule for processing a note; other workflows point here.'),
+  'heartbeat': W('vault', 'vault/workflows/heartbeat.md', 'Sweeps every new or edited input note: opens with what\'s owed, runs the vault\'s steps on each note (propagate, sweep-tasks), then one finish call stamps the notes swept and commits its own files. Quiet: reports only changes to next actions, or one line. Holds every rule for processing a note; other workflows point here.'),
   'capture-log-note': W('vault', 'vault/workflows/capture-log-note.md', 'Files content as a dated log note in the right gig log folder. No processing.'),
   'minute': W('vault', 'vault/workflows/minute.md', 'Shortcut for "log it and apply it now": capture a log note (or take the one pointed at), then heartbeat in single-note mode on just that note.'),
   'sweep-tasks': W('vault', 'vault/workflows/sweep-tasks.md', 'Proposes a thread link and plain-word fields for each dangling task in one table; writes only what you confirm. A heartbeat step, or by hand.'),
