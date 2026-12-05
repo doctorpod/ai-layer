@@ -11,6 +11,8 @@ Input notes are what makes things change in a vault: log notes, or journal notes
 
 Every rule for processing an input note lives here. Other workflows point here and keep no copy.
 
+**Quiet by default.** heartbeat does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
+
 heartbeat runs a vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `_AI/local/scripts/heartbeat.py`; spend effort only on judgement.
 
 ## States
@@ -33,24 +35,24 @@ Run `python3 _AI/local/scripts/heartbeat.py .` from the vault root. Its output i
 - Each note's body, its **Home** and its **Linked** surfaces; then each home's wayfinder maps. Don't re-read a note unless it's shown in part and you need the rest.
 - **`uncommitted`** flags, and **Uncommitted elsewhere** at the end: the owner's changes, which Step 3 asks about.
 
-Open with the debrief pile, one line per note, so parked work is the first thing seen on every run. Then give the count to process. Don't start on the debriefs: a debrief is the owner's call, run separately.
+If the debrief pile isn't empty, open with one line naming the notes in it, so parked work is seen on every run. Don't start on the debriefs: a debrief is the owner's call, run separately.
 
-If there's nothing to process, say so in one line and stop: no finish, no further report.
+If there's nothing to process, say so in one line (after the debrief line, if any) and stop: no finish, no further report.
 
 ## Step 2: Work through each note
 
 Take the notes to process one at a time, oldest first. For each:
 
-1. Name the note, its date and why it's listed, and say if it's tagged `ai-generated` (written by a past session, not the owner).
+1. Say nothing about the note unless you need the owner for it. When you do, name it, its date and why it's listed, and say if it's tagged `ai-generated` (written by a past session, not the owner).
 2. Run the vault's steps on it in order. For an edited note, work from the marked changes; earlier propagation covers the rest.
-   - Run `sweep-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `sweep-tasks` defines them).
+   - Run `sweep-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `sweep-tasks` defines them). Its proposal table is still shown and still needs the owner's answer; its own Step 5 report is left out, since Step 4 covers it.
    - If `propagate` stops for a debrief, carry on with the remaining steps, but don't run the debrief.
 3. Record the outcome, changing no other frontmatter:
    - `propagate` stopped for a debrief: set `status: needs-debrief`, and the note is swept.
    - every step ran to the end (for sweep-tasks, the owner answered its table, even if some tasks were kept dangling): the note is swept.
    - otherwise it isn't swept.
 
-The owner can answer any note with:
+Whenever the owner is asked about a note, they can answer with:
 
 - **"skip":** move to the next note; it isn't swept.
 - **"nothing needed":** the note is swept without running the steps.
@@ -66,7 +68,8 @@ Work out where else the note belongs, and apply it there.
    - `_wayfinder/` maps (per `_AI/local/workflows/wayfinder.md`) and `_greenhouse/` entries (per `_AI/shared/workflows/greenhouse.md`)
    - question notes in the `questions/` of the knowledge base the note's subject belongs to: answer, dismiss, or open one, per `_AI/shared/snippets/questions.md`. Only linked ones are listed, so look further only when the note bears on a knowledge base's open questions.
 2. Cross-link both ways: the note names the places it fed; those places cite the note.
-3. If the edits touch four or more files, confirm the plan with the owner before applying. Otherwise apply them.
+3. If the edits touch four or more files, confirm the plan with the owner before applying. Otherwise apply them without comment.
+4. Note, for Step 4, any change to what's next: a waypoint opened, resolved, or moved in or out of Blocked; a question opened or closed; a task added, ticked or dropped.
 
 **Boundary: propagate never touches the wiki.** No `wiki/` pages, no concept notes, no `INDEX.md`. It moves logistics and status, the small facts that live on the surfaces above ("John moved the meeting to Wednesday", "the quote came back at £4k"). If the note changes what's true about a subject (correcting a fact, adding a claim, not just moving a status), stop: keep the edits already made, and the note gets `needs-debrief` in Step 2.3. Debrief carries it into the wiki against a source. Don't run it.
 
@@ -82,12 +85,17 @@ If any file in either list was flagged `uncommitted` or listed under Uncommitted
 
 `python3 _AI/local/scripts/heartbeat.py finish . --swept <note> ... --files <file> ...`
 
-It stamps the swept notes, then commits only the named files. Run it whenever there was something to process, even if every note was skipped (no `--swept`). If the commit is blocked, report why; the files stay staged.
+It stamps the swept notes, then commits only the named files. Run it whenever there was something to process, even if every note was skipped (no `--swept`). Say nothing about a commit that went through. If the commit is blocked, say why in Step 4; the files stay staged.
 
 ## Step 4: Report
 
-Brief and structured:
+Report only changes to next actions, one line each, each with a link to where it lives:
 
-- One line per note handled: its name and what it reached (swept, owes a debrief, or skipped).
-- The files touched, and the commit (or why there wasn't one).
-- What's still owed: the debrief pile, and any notes skipped or stopped on.
+- tasks added, given a thread, ticked or dropped (from `sweep-tasks` and `propagate`)
+- waypoints opened, resolved, unblocked or newly blocked
+- questions opened, or closed with an answer
+- notes that now owe a debrief
+- notes skipped or stopped on, which stay owed
+- a blocked commit, and why
+
+If there are none, report one line: `Swept N notes; nothing changes what's next.` Never list the files touched or the notes swept one by one.
