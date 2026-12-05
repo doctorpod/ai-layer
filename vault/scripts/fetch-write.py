@@ -13,16 +13,16 @@ at the top of the response automatically. The response file then contains only
 the body. If --heading is omitted, the response must include the heading itself.
 
 Usage:
-    python3 _AI/local/scripts/fetch-write.py /path/to/response.md --heading "Claude Cowork (Sonnet 4.6)"
+    python3 _AI/local/scripts/fetch-write.py /path/to/response.md --heading "<tool> (<model>)"
     python3 _AI/local/scripts/fetch-write.py /path/to/response.md  # response includes heading
-    echo "body text" | python3 _AI/local/scripts/fetch-write.py --heading "Claude Cowork (Sonnet 4.6)"
+    echo "body text" | python3 _AI/local/scripts/fetch-write.py --heading "<tool> (<model>)"
 
 Example workflow (heading injected by script):
     cat > /tmp/response.md << 'RESPONSE'
     Your response body here...
     RESPONSE
 
-    python3 _AI/local/scripts/fetch-write.py /tmp/response.md --heading "Claude Cowork (Sonnet 4.6)"
+    python3 _AI/local/scripts/fetch-write.py /tmp/response.md --heading "<tool> (<model>)"
 """
 
 import os
@@ -95,7 +95,7 @@ def parse_args():
     p.add_argument('response_file', nargs='?', default=None,
                    help='Path to response file (reads stdin if omitted)')
     p.add_argument('--heading', default=None,
-                   help='AI heading text, e.g. "Claude Cowork (Sonnet 4.6)". '
+                   help='AI heading text: the tool and model actually in use, as "<tool> (<model>)". '
                         'If provided, heading and timestamp are injected automatically.')
     return p.parse_args()
 

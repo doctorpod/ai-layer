@@ -7,7 +7,7 @@ description: Retrieve your last chat message and respond with proper headings an
 
 1. Run `python3 _AI/local/scripts/fetch-read.py` — prints the user's last message from the active chat file.
 2. Act on the message.
-3. Write the response body to a temp file, then run `python3 _AI/local/scripts/fetch-write.py /tmp/response.md --heading "Claude Cowork (Sonnet 4.6)"` — injects the heading and timestamp, appends to the active chat file, or creates a new dated file if today is a new day.
+3. Write the response body to a temp file, then run `python3 _AI/local/scripts/fetch-write.py /tmp/response.md --heading "<tool> (<model>)"` — injects the heading and timestamp, appends to the active chat file, or creates a new dated file if today is a new day.
 
 Response format (body only — heading and timestamp are injected by `--heading`):
 ```
@@ -15,7 +15,7 @@ Response body here. Use [[wikilinks]] for vault files.
 Use [!question] callouts for questions.
 ```
 
-Pass the actual tool and model in `--heading`, e.g. `"Claude Cowork (Sonnet 4.6)"`, `"Claude Code (Opus 4)"`.
+Pass the tool and model actually in use in `--heading`, in the form `<tool> (<model>)`. Never copy a name from an example.
 
 Do not summarise what you did in the chat window — just say "Replied in the chat log." The appended response is the response.
 
