@@ -94,38 +94,19 @@ else
 fi
 check "Pre-commit sensitivity hook installed" "$r" "Run: cp _AI/local/scripts/pre-commit-sensitivity-check.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit"
 
-# RELATED.md files (optional)
-# Prints each "- Path:" value, trimmed, unquoted from backticks, with a leading ~ expanded.
-related_paths() {
-  local line p
-  while IFS= read -r line || [ -n "$line" ]; do
-    case "$line" in
-      "- Path:"*) ;;
-      *) continue ;;
-    esac
-    p="${line#- Path:}"
-    p="${p#"${p%%[![:space:]]*}"}"
-    p="${p%"${p##*[![:space:]]}"}"
-    p="${p#\`}"
-    p="${p%\`}"
-    case "$p" in
-      "~"|"~/"*) p="$HOME${p#\~}" ;;
-    esac
-    echo "$p"
-  done < "$1"
-}
+# _AI/preferences and places: (optional, from shared/config.yml)
+if [ -L "_AI/preferences" ] && [ ! -e "_AI/preferences" ]; then
+  check "_AI/preferences link resolves" "fail" "Fix preferences: in _AI/shared/config.yml, then re-run install-target.sh"
+else
+  [ -e "_AI/preferences" ] && r="ok" || r="missing"
+  warn "_AI/preferences linked" "$r" "Set preferences: in _AI/shared/config.yml, then re-run install-target.sh"
+fi
 
-while IFS= read -r f; do
-  [ -n "$f" ] || continue
-  while IFS= read -r p; do
-    [ -n "$p" ] || continue
-    [ -e "$p" ] || warn "RELATED.md path resolves — $f: $p" "missing" "Fix the Path: line in $f, or create the missing location"
-  done <<EOF
-$(related_paths "$f")
-EOF
-done <<EOF
-$(find . -name RELATED.md -not -path './_AI/*' -not -path './.git/*')
-EOF
+if [ -f "_AI/shared/config.yml" ]; then
+  here="${PWD/#"$HOME"/$(printf '~')}"
+  awk '/^places:/ { p = 1; next } p && !/^  / { p = 0 } p' "_AI/shared/config.yml" | grep -qF "  $here:" && r="ok" || r="missing"
+  warn "This target is listed in places:" "$r" "Add '  $here: <what it holds>' under places: in _AI/shared/config.yml"
+fi
 
 # heartbeat config (only when this machine has a config)
 if [ -f "_AI/shared/config.yml" ] && [ -f "_AI/local/scripts/heartbeat.py" ]; then

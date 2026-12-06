@@ -10,7 +10,7 @@ sources:
   - vault/workflows/gap-check.md
   - vault/workflows/diploma-ready.md
   - shared/snippets/piece-folder.md
-checked: 2026-12-05
+checked: 2026-12-06
 ---
 
 # Writing workflows
@@ -78,7 +78,7 @@ Then back to drafting, and round again.
 
 ## A toolbox, not a pipeline
 
-The stages above are a typical order, not a fixed one. The tools never call each other. They're linked only by the files in the piece folder, so you choose what to run next: sync-guide again halfway through the draft, beats on one section while another is finished, gap-check whenever you like. The reasoning behind this is in [[PATTERNS]] (Gatherer; Log inputs, derive the rest; Toolbox, not pipeline).
+The stages above are a typical order, not a fixed one. The tools never call each other. They're linked only by the files in the piece folder, so you choose what to run next: sync-guide again halfway through the draft, beats on one section while another is finished, gap-check whenever you like. The reasoning behind this is in [[RULES]] (Layer, don't widen; Derive, don't store).
 
 ## Which tool when
 

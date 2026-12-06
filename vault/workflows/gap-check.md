@@ -51,6 +51,8 @@ No verdict, no score. Don't fix anything. Don't write the gap list itself anywhe
 
 Every run: batch-write the Step 2 verdicts in one call — `python3 _AI/local/scripts/write-coverage.py <guide-folder> <theme-file>=<verdict> [<theme-file>=<verdict> ...]` — one `<theme-file>=<verdict>` pair per theme checked in Step 2. Don't include `rejected` themes in the call; the script also refuses to write `coverage` onto one if it slips through. Never touch `status` — that stays the writer's own call, exactly as `sync-guide.md` leaves it alone.
 
+`coverage` is a stored verdict, kept on purpose because rerunning the check just to fill a view costs too much. It goes stale when the draft changes; rerunning gap-check refreshes it.
+
 ## What this workflow doesn't do
 
 Doesn't fix anything, in target or reference. Doesn't judge whether the writer has a personal basis for a theme — that's the writer's own call via `status`. Doesn't touch `status`, ever. Doesn't manage `assets/` contents — only checks that what's already there is referenced.

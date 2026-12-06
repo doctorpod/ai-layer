@@ -4,8 +4,8 @@ sources:
   - vault/workflows/gap-check.md
   - vault/scripts/write-coverage.py
   - shared/snippets/piece-folder.md
-  - docs/PATTERNS.md
-checked: 2026-11-16
+  - docs/RULES.md
+checked: 2026-12-06
 ---
 
 # coverage verdict
@@ -44,4 +44,4 @@ A run scoped to one section writes verdicts only for notes in that section, so a
 
 - [[gap-check workflow]]
 - [[gathered note]]
-- [[PATTERNS]], where `coverage` is the named exception to "log inputs, derive the rest"
+- [[RULES]], where `coverage` is an accepted exception to "derive, don't store"

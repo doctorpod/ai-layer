@@ -1,6 +1,18 @@
+---
+sources:
+  - code/workflows
+  - vault/workflows
+  - shared/workflows
+  - scripts
+  - shared/config.example.yml
+checked: 2026-12-06
+---
+
 A portable AI workflow layer that installs into any project via symlink. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
 
 Inspired by [Matt Pocock](https://www.mattpocock.com) - Thanks Matt!.
+
+**Where a file goes.** Followed by the assistant while it works: `vault/`, `code/` or `shared/`. Read while designing the layer or learning it: `docs/`. Facts about one vault or repo stay in that target's own `_AI/`, and the owner's personal preferences live in a separate preferences repo, linked in as `_AI/preferences`.
 
 ---
 
@@ -66,11 +78,9 @@ Both contexts also include (from `shared/`):
 
 ---
 
-## Principles
+## Rules of construction
 
-`docs/PRINCIPLES.md` holds the invariants every workflow must obey — read-only means read-only, every wiki claim traces to a source, hand-owned files change only on an explicit say-so, and so on. It's checked against when a workflow is written or revised, not walked at runtime. Kept deliberately short (~ten).
-
-Design-time documentation for people writing workflows lives in [`docs/`](docs/): `PRINCIPLES.md` for what a workflow must never do, and `PATTERNS.md` for reusable shapes that tend to work (Rubric, Gatherer, Log inputs derive the rest, Toolbox not pipeline).
+`docs/RULES.md` holds the rules every workflow, script and surface must keep, and the patterns to reuse: simple and elegant first, the owner decides, everything written has a reader, derive rather than store, layer rather than widen, and so on. It's checked when something is designed or revised, not walked at runtime. It stays near ten rules, and `post-mortem` sharpens it when something goes wrong.
 
 ---
 
@@ -97,8 +107,6 @@ See `_AI/local/AI.md` for project context and available workflows.
 
 Create `_AI/OVERVIEW.md` — project description, architecture, key files, and anti-patterns.
 
-Optionally create `_AI/CODEX.md` — personal coding preferences and domain glossary for AI workflows.
-
 Create `_AI/VALIDATION.md` — the commands to run at each validation gate. Use this format:
 ```markdown
 ## Validation gates
@@ -107,10 +115,7 @@ Create `_AI/VALIDATION.md` — the commands to run at each validation gate. Use 
 3. `npm test` — full suite, must pass before done
 ```
 
-Optionally, if this repo belongs to a group of related repos with a sister vault, symlink the group's `RELATED.md` from the vault (format in `shared/snippets/related.md`):
-```bash
-ln -s <vault>/<group folder>/RELATED.md _AI/RELATED.md
-```
+Fill in this repo's line under `places:` in `shared/config.yml` (the install adds it with a TODO).
 
 ---
 
@@ -135,7 +140,7 @@ cp _AI/local/scripts/pre-commit-sensitivity-check.sh .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
-If the vault is the sister vault for a group of related repos, keep the group's `RELATED.md` in the vault folder for that group (see `shared/snippets/related.md`).
+Fill in this vault's line under `places:` in `shared/config.yml` (the install adds it with a TODO).
 
 ---
 
@@ -149,6 +154,10 @@ cp ~/Dev/ai-layer/shared/config.example.yml ~/Dev/ai-layer/shared/config.yml
 
 `shared/config.yml` is git-ignored. Every install sees it at `_AI/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
 
+Two keys serve every session:
+- `preferences:` is the path to the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` links it into each target as `_AI/preferences`.
+- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target.
+
 ---
 
 ## Claude Code users — native skills (optional)
@@ -159,7 +168,7 @@ Instead of relying on trigger phrase matching, install native slash commands tha
 bash ~/Dev/ai-layer/scripts/install-skills.sh
 ```
 
-This scans `code/workflows/`, `vault/workflows/`, and `shared/workflows/` and writes skill stubs into `~/.claude/skills/`. You get:
+This scans `code/workflows/`, `vault/workflows/`, and `shared/workflows/` and writes skill stubs into `~/.claude/skills/`. It also writes `~/.claude/CLAUDE.md` as a one-line stub that loads the owner's `READING.md` from the preferences repo, so the reading rules apply in every session. It never overwrites a `CLAUDE.md` it didn't write. You get:
 
 | Skill | Routes to |
 |-------|-----------|

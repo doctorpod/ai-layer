@@ -35,3 +35,18 @@ compass:
 #     inputs: "journal/YYYY-MM-DD.md"
 #     cutoff: 2026-11-10
 #     steps: [sweep-tasks]
+
+# The owner's preferences repo (reading rules, coding preferences, voice,
+# commandments). install-target.sh links it into each target as
+# _AI/preferences; install-skills.sh points the harness's global instruction
+# file at its READING.md.
+preferences: ~/path/to/ai-preferences
+
+# Every vault and repo on this machine, with one line on what each holds.
+# Sessions read it to know where to look beyond the current vault or repo
+# (read-only unless asked). install-target.sh adds a line when it installs the
+# layer into a new target; fill in the description. Remove a line when its
+# repo is archived. Quote each description, since most contain a colon.
+places:
+  ~/path/to/notes-vault: "Work notes: client history, tickets, career thread."
+  ~/path/to/api-repo: "Rails API for the client app; owns the DB. The merged code is the real contract."

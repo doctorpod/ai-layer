@@ -4,8 +4,8 @@ sources:
   - shared/snippets/piece-folder.md
   - vault/workflows/sync-guide.md
   - vault/workflows/interview.md
-  - docs/PATTERNS.md
-checked: 2026-11-16
+  - docs/RULES.md
+checked: 2026-12-06
 ---
 
 # gatherer
@@ -25,7 +25,7 @@ The readers are [[beats workflow|beats]], [[gap-check workflow|gap-check]] and t
 
 A part can use both gatherers. They share the [[triage log]], each reading only its own lines.
 
-For why the writing tools are shaped this way, see the Gatherer pattern in [[PATTERNS]].
+For why the writing tools are shaped this way, see the "layer, don't widen" pattern in [[RULES]].
 
 ## Related
 

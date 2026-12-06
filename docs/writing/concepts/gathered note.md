@@ -6,7 +6,7 @@ sources:
   - vault/workflows/interview.md
   - vault/workflows/gap-check.md
   - vault/workflows/beats.md
-checked: 2026-11-16
+checked: 2026-12-06
 ---
 
 # gathered note

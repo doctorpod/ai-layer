@@ -4,7 +4,7 @@ sources:
   - vault/workflows/gap-check.md
   - vault/scripts/write-coverage.py
   - vault/scripts/check-assets.py
-checked: 2026-09-26
+checked: 2026-12-06
 ---
 
 # gap-check workflow

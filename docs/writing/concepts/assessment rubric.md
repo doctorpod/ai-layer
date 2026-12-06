@@ -4,7 +4,7 @@ sources:
   - vault/workflows/diploma-ready.md
   - vault/workflows/interview.md
   - vault/workflows/gap-check.md
-checked: 2026-11-16
+checked: 2026-12-06
 ---
 
 # assessment rubric
@@ -26,4 +26,4 @@ Workflows find the parts they need by exact heading text. Rewording a heading is
 ## Related
 
 - [[diploma-ready workflow]]
-- [[PATTERNS]], for the Rubric pattern
+- [[RULES]], for the "say it once" pattern a rubric follows
