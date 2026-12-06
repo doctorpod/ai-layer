@@ -82,6 +82,8 @@ Both contexts also include (from `shared/`):
 
 `docs/RULES.md` holds the rules every workflow, script and surface must keep, and the patterns to reuse: simple and elegant first, the owner decides, everything written has a reader, derive rather than store, layer rather than widen, and so on. It's checked when something is designed or revised, not walked at runtime. It stays near ten rules, and `post-mortem` sharpens it when something goes wrong.
 
+`docs/workflow-spec.md` is the shape a workflow takes: an outcome, inputs, an output contract, must-nots, known gotchas and a done check, rather than a recipe of steps. Rules that several workflows share live in `shared/snippets/`: for example, `wiki-page.md` is the KB wiki page contract that `ingest`, `debrief` and `normalise` all follow.
+
 ---
 
 ## Install — coding repos
