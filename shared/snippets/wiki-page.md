@@ -65,7 +65,7 @@ sources come and go.
 Every factual claim traces to its source.
 
 - **One source:** the header `**Sources**:` field covers the page. No markers needed.
-- **A second source arrives:** switch to footnotes. First retrofit `[^1]` onto every existing sentence, pointing at the source the header names: the header was their only citation. Then footnote the new claims, define each footnote once at the bottom (`[^1]: [[source-page]]`), and reuse a number when a source is cited again. Drop the header field only when every sentence has a footnote.
+- **A second source arrives:** switch to footnotes. First retrofit: put `[^1]` after *every* sentence already on the page, Evidence bullets included, pointing at the source the header names. One marker per sentence, not one per paragraph: the header was each sentence's only citation, so a sentence left unmarked goes uncited when the header is dropped. Then footnote the new claims, define each footnote once at the bottom (`[^1]: [[source-page]]`), and reuse a number when a source is cited again. Drop the header field only when every sentence has a footnote.
 - **Never blend two sources into one sentence**, even if it reads better. A merged sentence can't be traced to either source.
 
 ### Flags
