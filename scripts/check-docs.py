@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-check-docs: Report drift in the user docs under docs/writing/. Never edits.
+check-docs: Report drift in the user docs under docs/writing/ and in the
+READMEs listed in README_PAGES. Never edits.
 
 Usage (from the repo root):
     python3 scripts/check-docs.py
@@ -26,9 +27,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = 'docs/writing'
 
-# Pages checked for broken links. The design-time docs beside them (PRINCIPLES,
-# PATTERNS, My AI commandments) link into the owner's vault, so they can't
-# resolve here.
+# READMEs held to "docs move with the change": each lists the folders it
+# describes in `sources:`, so a workflow or script change flags it as stale.
+README_PAGES = ['README.md', 'vault/README.md']
+
+# Pages checked for broken links. RULES.md beside them names files in the
+# owner's other repos, so it isn't checked.
 LINK_SCOPE = ['docs/README.md', DOCS_DIR]
 
 IN_SCOPE_WORKFLOWS = [
@@ -77,7 +81,8 @@ def _frontmatter(text):
 
 
 def _doc_pages():
-    return sorted((REPO_ROOT / DOCS_DIR).rglob('*.md'))
+    readmes = [REPO_ROOT / p for p in README_PAGES if (REPO_ROOT / p).exists()]
+    return readmes + sorted((REPO_ROOT / DOCS_DIR).rglob('*.md'))
 
 
 def _rel(path):

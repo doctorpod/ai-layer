@@ -4,8 +4,8 @@ sources:
   - shared/snippets/piece-folder.md
   - vault/workflows/sync-guide.md
   - vault/workflows/interview.md
-  - docs/PATTERNS.md
-checked: 2026-11-16
+  - docs/RULES.md
+checked: 2026-12-06
 ---
 
 # triage log
@@ -38,4 +38,4 @@ One line per thread, ever, written the first time it's closed or dropped. A reop
 
 - [[gatherer]]
 - [[interview thread]]
-- [[PATTERNS]], for the "log inputs, derive the rest" pattern behind this file
+- [[RULES]], for the "derive, don't store" pattern behind this file

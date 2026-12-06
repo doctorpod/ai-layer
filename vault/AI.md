@@ -13,7 +13,7 @@ These files live in `_AI/` and are created by the vault owner during setup. Read
 
 - `_AI/GOALS.md` — goals and focus areas for this vault
 - `_AI/CONVENTIONS.md` — vault-specific operating conventions not covered elsewhere *(optional)*
-- `_AI/local/CONVENTIONS.md` — operating conventions that apply to every vault built from this template, not just this one
+- `_AI/preferences/READING.md` — how to write for the owner (skip it if already loaded) *(optional: present when the preferences repo is installed)*
 
 If `_AI/GOALS.md` is missing, alert the user.
 
@@ -24,13 +24,13 @@ The `obsidian` CLI is available when the Obsidian app is running with this vault
 ## Read & write access
 
 - You may READ any file recursively in the vault
-- A `RELATED.md` inside a vault folder lists the repos and vaults linked to that area (format in `_AI/shared/snippets/related.md`). When working in or near that folder, read it; you may READ the locations it lists, even outside the vault. It grants no write access.
+- `places:` in `_AI/shared/config.yml` lists every vault and repo on this machine, with what each holds. You may READ any of them when the work needs it, even outside the vault. It grants no write access.
 - Your WRITE access is limited to:
 	- `_AI/chats/`
 	- `_AI/logs/`
 	- Any folder named `wiki/`
 	- Any folder named `delivery/work/` — not `delivery/tickets/` or `delivery/templates/`
-	- Any folder named `delivery/jira/`, written only by running `_AI/local/scripts/jira-snapshot.py ingest` — never edited directly, apart from its `README.md` and the `swept:` stamp that `heartbeat.py` writes on its dated change reports (they are heartbeat inputs). Jira facts (status, assignee, sprint, comments) come from its newest snapshot (`jira-snapshot.py current`), quoting the snapshot date, never from the ticket notes in `delivery/tickets/`
+	- Any folder named `delivery/jira/`, written only by running `_AI/local/scripts/jira-snapshot.py ingest` — never edited directly, apart from its `README.md` and the `swept:` stamp that `heartbeat.py` writes on its dated change reports (they are heartbeat inputs)
 	- Any folder named `assets/`
 	- Any folder named `flows/` (dynamics notes written by the trace workflow)
 	- Any folder named `questions/` (see `_AI/shared/snippets/questions.md`)
@@ -106,7 +106,7 @@ All directions are relative to the church building.
 
 ## Workflow principles
 
-When writing or revising a workflow, check it against `_AI/docs/PRINCIPLES.md` and `_AI/docs/ANTI-PATTERNS.md`, and reuse a shape from `_AI/docs/PATTERNS.md` where one fits.
+When writing or revising a workflow, script or surface, check it against `_AI/docs/RULES.md` and reuse one of its patterns where one fits.
 
 When revising a writing workflow (sync-guide, interview, beats, polish, scribe, sanity, gap-check, diploma-ready) — e.g. via post-mortem — update its matching page(s) in `_AI/docs/writing/` in the same pass and bump their `checked:` date.
 

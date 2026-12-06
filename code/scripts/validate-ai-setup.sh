@@ -67,10 +67,6 @@ fi
 [ -e "_AI/PRPs" ] && r="missing" || r="ok"
 warn "No legacy _AI/PRPs/" "$r" "Legacy _AI/PRPs/ found — move in-flight work into _AI/delivery/work/ and remove it"
 
-# CODEX.md (optional)
-[ -f "_AI/CODEX.md" ] && r="ok" || r="missing"
-warn "_AI/CODEX.md exists" "$r" "Create _AI/CODEX.md to provide a domain glossary for AI workflows"
-
 # OVERVIEW.md
 if [ ! -f "_AI/OVERVIEW.md" ]; then
   check "_AI/OVERVIEW.md exists" "fail" "Create _AI/OVERVIEW.md (see ai-layer README for required sections)"
@@ -94,38 +90,18 @@ else
   check "_AI/VALIDATION.md has ## Validation gates" "$r" "Add a '## Validation gates' heading to _AI/VALIDATION.md"
 fi
 
-# RELATED.md (optional)
-# Prints each "- Path:" value, trimmed, unquoted from backticks, with a leading ~ expanded.
-related_paths() {
-  local line p
-  while IFS= read -r line || [ -n "$line" ]; do
-    case "$line" in
-      "- Path:"*) ;;
-      *) continue ;;
-    esac
-    p="${line#- Path:}"
-    p="${p#"${p%%[![:space:]]*}"}"
-    p="${p%"${p##*[![:space:]]}"}"
-    p="${p#\`}"
-    p="${p%\`}"
-    case "$p" in
-      "~"|"~/"*) p="$HOME${p#\~}" ;;
-    esac
-    echo "$p"
-  done < "$1"
-}
+# _AI/preferences and places: (optional, from shared/config.yml)
+if [ -L "_AI/preferences" ] && [ ! -e "_AI/preferences" ]; then
+  check "_AI/preferences link resolves" "fail" "Fix preferences: in _AI/shared/config.yml, then re-run install-target.sh"
+else
+  [ -e "_AI/preferences" ] && r="ok" || r="missing"
+  warn "_AI/preferences linked" "$r" "Set preferences: in _AI/shared/config.yml, then re-run install-target.sh"
+fi
 
-if [ -L "_AI/RELATED.md" ] && [ ! -e "_AI/RELATED.md" ]; then
-  check "_AI/RELATED.md symlink resolves" "fail" "Re-point the symlink: ln -sf <vault>/<group folder>/RELATED.md _AI/RELATED.md"
-elif [ -f "_AI/RELATED.md" ]; then
-  check "_AI/RELATED.md readable" "ok" ""
-  while IFS= read -r p; do
-    [ -n "$p" ] || continue
-    [ -e "$p" ] && r="ok" || r="missing"
-    warn "_AI/RELATED.md path resolves: $p" "$r" "Fix the Path: line in RELATED.md, or create the missing location"
-  done <<EOF
-$(related_paths "_AI/RELATED.md")
-EOF
+if [ -f "_AI/shared/config.yml" ]; then
+  here="${PWD/#"$HOME"/$(printf '~')}"
+  awk '/^places:/ { p = 1; next } p && !/^  / { p = 0 } p' "_AI/shared/config.yml" | grep -qF "  $here:" && r="ok" || r="missing"
+  warn "This target is listed in places:" "$r" "Add '  $here: <what it holds>' under places: in _AI/shared/config.yml"
 fi
 
 # AI boot file

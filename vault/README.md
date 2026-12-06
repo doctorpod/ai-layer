@@ -1,3 +1,10 @@
+---
+sources:
+  - vault/workflows
+  - shared/workflows
+checked: 2026-12-06
+---
+
 # Vault Workflows
 
 Grouped by what you're trying to do, this is your map of the AI workflows available in this vault.

@@ -1,8 +1,8 @@
 Read `_AI/OVERVIEW.md` first. This will give you an overview of the project. If it's missing, alert the user.
 
-Also read `_AI/CODEX.md` if it exists — it defines coding conventions for this project. If absent, proceed without it.
+Also read `_AI/preferences/CODEX.md` (the owner's coding preferences) and `_AI/preferences/READING.md` (how to write for the owner; skip it if already loaded). If `_AI/preferences` is missing, proceed without them.
 
-Also read `_AI/RELATED.md` if it exists — it lists the related repos and sister vault for this project (format in `_AI/shared/snippets/related.md`). If absent, proceed without it. When an entry's "Look here when" applies, browse that location read-only.
+To look beyond this repo, see `places:` in `_AI/shared/config.yml`: every vault and repo on this machine, with what each holds. Browse them read-only unless asked.
 
 ## Never leak `_AI/` into shipped code
 
@@ -10,7 +10,7 @@ Also read `_AI/RELATED.md` if it exists — it lists the related repos and siste
 
 ## Workflow principles
 
-When writing or revising a workflow, check it against `_AI/docs/PRINCIPLES.md` and `_AI/docs/ANTI-PATTERNS.md`, and reuse a shape from `_AI/docs/PATTERNS.md` where one fits.
+When writing or revising a workflow, script or surface, check it against `_AI/docs/RULES.md` and reuse one of its patterns where one fits.
 
 ## Work folders
 
