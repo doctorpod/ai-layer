@@ -35,7 +35,7 @@ Follow `_AI/shared/snippets/questions.md` for creating and maintaining Questions
 
 **Closing pass (after wiki writing is complete):** follow the concept note rules in `_AI/local/workflows/ingest.md` Step 9. Do this as a named step — don't skip it.
 
-**SPATIAL pass:** if `SPATIAL.md` exists in this KB, check whether any location claims made during the debrief need adding or correcting. If `SPATIAL.md` doesn't exist but the debrief produced location claims about a physical site, offer to create it. Format: see `_AI/local/AI.md`.
+**SPATIAL pass:** if `SPATIAL.md` exists in this KB, check whether any location claims made during the debrief need adding or correcting. If `SPATIAL.md` doesn't exist but the debrief produced location claims about a physical site, offer to create it. Format: see `_AI/shared/snippets/spatial.md`.
 
 ## Step 3b: Cross-workflow check
 

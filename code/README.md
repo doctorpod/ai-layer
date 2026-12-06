@@ -2,7 +2,7 @@
 
 How a change moves from a ticket to merged PRs in a code repo, and which workflow does each step.
 
-- `AI.md` is the machine-facing trigger table and the rules Claude routes on — not meant for browsing.
+- `AI.md` is the machine-facing rules file, and says how requests route to workflows (by each workflow's `description:`). Not meant for browsing.
 - This file is the human-facing companion: the same process, laid out as the steps you follow.
 - Keep both in sync — if a workflow, path or rule changes, update this file and `AI.md` together.
 
