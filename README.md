@@ -162,7 +162,7 @@ Two keys serve every session:
 
 ## Claude Code users — native skills (optional)
 
-Instead of relying on trigger phrase matching, install native slash commands that delegate to the workflows:
+Instead of relying on request matching against each workflow's `description:`, install native slash commands that delegate to the workflows:
 
 ```bash
 bash ~/Dev/ai-layer/scripts/install-skills.sh

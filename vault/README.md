@@ -9,8 +9,8 @@ checked: 2026-12-06
 
 Grouped by what you're trying to do, this is your map of the AI workflows available in this vault.
 
-- `AI.md` is the machine-facing trigger table Claude routes on — not meant for browsing.
-- This file is the human-facing companion: the same workflows, organized by scenario instead of trigger phrase.
+- `AI.md` is the machine-facing rules file: write access, layout, and how requests route to workflows. Not meant for browsing.
+- This file is the human-facing companion: the workflows, organized by scenario.
 - Keep both in sync — if a workflow is added, renamed, or removed, update this file and `AI.md` together. For the writing workflows, also update the matching page(s) in `_AI/docs/writing/` and bump their `checked:` date.
 
 ---

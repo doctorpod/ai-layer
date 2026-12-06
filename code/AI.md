@@ -44,18 +44,6 @@ _AI/delivery/
 
 ## Workflows
 
-Workflows live in `_AI/local/workflows/` (code-specific) and `_AI/shared/workflows/` (shared). When the user's request matches a trigger below, read and follow the corresponding workflow file.
+Workflows live in `_AI/local/workflows/` and `_AI/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" _AI/local/workflows/*.md _AI/shared/workflows/*.md`.
 
-> **Fresh context warning:** before starting any workflow marked ⚠️, check whether this session already contains plan creation work or implementation work. If it does, stop and tell the user to start a new session before proceeding.
-
-| Trigger | Workflow |
-|---|---|
-| "create a plan", "plan [ticket]", "write a plan" | `_AI/local/workflows/create-plan.md` — synthesizes `plan.md` and its slices from captured decisions; no interview |
-| "execute plan", "implement slice", "execute slice" | `_AI/local/workflows/execute-plan.md` ⚠️ fresh context required — implements one slice |
-| "review", "post-execution review", "check the implementation" | `_AI/local/workflows/review.md` ⚠️ fresh context required — checks a slice's implementation before its PR |
-| "QA failure", "log a QA failure", "QA report", "this failed QA" | `_AI/local/workflows/qa-failure.md` ⚠️ fresh context required — log the failure in the work folder and deliver the fix as a new slice |
-| "grill me", "interview me", "question me about" | `_AI/shared/workflows/grill-me.md` — captures decisions into a durable ADR-style record |
-| "readback", "let me read this back to you", "check my understanding of" | `_AI/shared/workflows/readback.md` — you explain something in your own words; corrected against the real evidence until it's accurate |
-| "rubber duck this", "let's rubber duck", "talk this through with me" | `_AI/shared/workflows/rubber-duck.md` — honest, brief conversation with no file changes |
-| "greenhouse this", "park in greenhouse", "add to greenhouse", "review greenhouse" | `_AI/shared/workflows/greenhouse.md` — park early-stage ideas for later |
-| "validate AI setup", "check AI setup", "is the AI layer installed correctly" | `_AI/shared/workflows/validate-ai-setup.md` |
+A workflow that says it needs a **fresh context** (execute-plan, review, qa-failure): if this session already holds plan creation or implementation work, stop and tell the user to start a new session first.

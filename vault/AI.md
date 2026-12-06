@@ -5,7 +5,7 @@
 - Logs live in `_AI/logs/`
 - Scripts live in `_AI/local/scripts/`
 - Workflows live in `_AI/local/workflows/` (vault-specific) and `_AI/shared/workflows/` (shared)
-- `_AI/local/README.md` is the human-facing companion to this file — the same workflows, organized by scenario instead of trigger phrase. Point the vault owner there if they're looking for "what can I do" rather than naming a specific workflow.
+- `_AI/local/README.md` lists the workflows by scenario. Point the owner there if they ask "what can I do?".
 
 ## Setup files
 
@@ -25,42 +25,28 @@ The `obsidian` CLI is available when the Obsidian app is running with this vault
 
 - You may READ any file recursively in the vault
 - `places:` in `_AI/shared/config.yml` lists every vault and repo on this machine, with what each holds. You may READ any of them when the work needs it, even outside the vault. It grants no write access.
-- Your WRITE access is limited to:
-	- `_AI/chats/`
-	- `_AI/logs/`
-	- Any folder named `wiki/`
-	- Any folder named `delivery/work/` — not `delivery/tickets/` or `delivery/templates/`
-	- Any folder named `delivery/jira/`, written only by running `_AI/local/scripts/jira-snapshot.py ingest` — never edited directly, apart from its `README.md` and the `swept:` stamp that `heartbeat.py` writes on its dated change reports (they are heartbeat inputs)
-	- Any folder named `assets/`
-	- Any folder named `flows/` (dynamics notes written by the trace workflow)
-	- Any folder named `questions/` (see `_AI/shared/snippets/questions.md`)
-	- Any folder named `touchpoints/`
-	- Any file named `INDEX.md`
-	- Any note with `categories: ["[[Glossary]]"]` in its frontmatter (concept notes)
-	- Any folder named `guide/` — gathered notes (`categories: "[[Themes]]"`), written by a gatherer workflow (`sync-guide`, `interview`). A gatherer creates notes (with `status: pending`) and appends to them; the only other `status` change it makes is reverting `used` → `pending` when it adds new material to a note
-	- The `coverage` frontmatter field on gathered notes in `guide/`, *only* via the gap-check workflow's `write-coverage.py` — gap-check writes no other field, never `status`
-	- `triaged.md` and `timeline.md` in a piece-folder (see `_AI/shared/snippets/piece-folder.md`) — written only by the workflows that own them
-	- The **Beats** block in a piece-folder's `output.md`, written only by the beats workflow — never the prose around it
-	- Any file named `SPATIAL.md`
-	- Task lines (`- [ ]`, `- [/]`) in any note, edited only by `sweep-tasks` after the owner confirms its proposal table — and then only to append a thread link, `Expected by:`, `Waiting on:`, `Blocked by:` or a 📅 date, or to mark the task done (`[x]` with `✅ YYYY-MM-DD`) or dropped (`[-]`). Never the task's own words, never other lines. One exception: when a Question closes, the workflow closing it ticks its chase task (`[x]` with `✅ YYYY-MM-DD`), or marks it `[-]` if `dismissed`, as `_AI/shared/snippets/questions.md` defines
-	- The `status:` frontmatter field on the vault's heartbeat input notes (the notes matching its `heartbeat:` entry in `_AI/shared/config.yml`): only ever `needs-debrief`, set by `heartbeat` and removed by `debrief`, as defined in `_AI/local/workflows/heartbeat.md`. Never the note's body
-	- The `swept:` frontmatter field on those input notes, written only by `_AI/local/scripts/heartbeat.py` (`finish`, `mark` or `migrate`), never by hand
-	- A git commit at the end of a `heartbeat` run, made only by `heartbeat.py finish`: the files that run touched, staged by name, never with `git add -A`
-	- Any folder named `_greenhouse/`
-	- Any folder named `_wayfinder/`
-	- The vault-root `standards/` folder (assessment rubrics that workflows check against) — but only edit a rubric when the user has explicitly said to; never fold new material into one as a side effect of another workflow
-	- Any folder named `_AI/postmortems/`
-	- Any file named `_AI/learnings.md`
-	- The single `inbox/` at the vault root, but only to create web-stub files (`tags` includes `web-stub`) — not to write full ingest source content directly
-	- You may move files to any folder named `curated/`
+- Your WRITE access is limited to the places below. Where an entry names a workflow or script, only that one writes there, by the rules in its own file.
+	- `_AI/chats/`, `_AI/logs/`, `_AI/postmortems/`, `_AI/learnings.md`
+	- Any folder named `wiki/`, `assets/`, `questions/`, `touchpoints/`, `_greenhouse/` or `_wayfinder/`
+	- Any file named `INDEX.md` or `SPATIAL.md`, and any concept note (`categories: ["[[Glossary]]"]`)
+	- Any folder named `delivery/work/` (not `delivery/tickets/` or `delivery/templates/`)
+	- `delivery/jira/`: `jira-snapshot.py ingest` only (its `README.md` by hand)
+	- `flows/`: `trace` only
+	- `guide/`: the gatherers (`sync-guide`, `interview`); its `coverage` field: `gap-check` only
+	- In a piece-folder: `triaged.md` and `timeline.md` (their owning workflows), and the Beats block in `output.md` (`beats` only)
+	- Task lines in any note: `sweep-tasks` only, after the owner confirms; a Question's chase task: the workflow closing it
+	- Heartbeat input notes: their `status:` (`heartbeat` and `debrief`) and `swept:` (`heartbeat.py` only); the end-of-run commit (`heartbeat.py finish` only)
+	- The vault-root `standards/` folder: only when the owner explicitly asks (hand-owned rubrics)
+	- The vault-root `inbox/`: web-stub files only (`ingest`)
+	- Moving files into any folder named `curated/`
 - If you ever need to write anywhere else, ask my permission first.
 
 ## Media and attachments
 
-Git holds text. Media lives in the vault but outside Git. Agreed 2026-11-14 and meant for every vault. The wider plan is in the notes-work house data wayfinder, under the "Vault media" waypoint.
+Git holds text. Media lives in the vault but outside Git.
 
 - **Where:** attachments go in the vault's top-level `assets/` folder, set as Obsidian's attachment folder. Group a set of related files in a subfolder named after the topic (e.g. `assets/baby-tree-fern-wilting/`). Embed them by filename (`![[IMG_….jpg]]`).
-- **Git:** media never goes to GitHub. Check that the vault's `.gitignore` covers `assets/`. If it doesn't (notes-work, as of 2026-11-14), say so before committing anything there. If a photo or audio file turns up anywhere else in the vault, move it into `assets/`.
+- **Git:** media never goes to GitHub. Check that the vault's `.gitignore` covers `assets/`. If it doesn't, say so before committing anything there. If a photo or audio file turns up anywhere else in the vault, move it into `assets/`.
 - **Originals live elsewhere.** Phone photos are kept at full size in Google Photos, and later on the house data system's home store. The vault copy is a working copy, so it's fine to shrink it.
 - **Shrink photos when they arrive.** Use `sips -Z 1600 -s formatOptions 70 <file>` in place. That's a 1600 px long edge at JPEG quality 70, about 250–950 KB instead of 3–6 MB. To look at a photo, view the shrunk file. Don't make extra copies.
 - **Don't shrink paperwork.** Leave photos or scans of documents (letters, articles, contracts), PDFs and audio at full size, because they're kept for what they say. They belong in the Drive `Archive/` too.
@@ -86,23 +72,7 @@ Git holds text. Media lives in the vault but outside Git. Agreed 2026-11-14 and 
 	- `AI.md` — Optional: specific instructions for this knowledge base
 	- concept notes — any note with `categories: ["[[Glossary]]"]` frontmatter; queryable via Dataview
 	- `questions/` — Optional: atomic, status-tracked Question files (see `_AI/shared/snippets/questions.md`)
-	- `SPATIAL.md` — Optional: named-feature location index *(only for KBs with a physical site)*
-
-### SPATIAL.md format
-
-Flat alphabetical list. One-line header naming the reference point. Each entry:
-
-```
-**feature name** — [position relative to reference point]. One sentence of context.
-```
-
-Example:
-```
-All directions are relative to the church building.
-
-**Celtic cross** — southwest boundary, near the fence. A ~4m carved stone cross; a strong positive sight line.
-**vestry** — south flank of the church, eastern end. Shows signs of subsidence; a growing crack in the wall.
-```
+	- `SPATIAL.md` — Optional: named-feature location index *(only for KBs with a physical site; format in `_AI/shared/snippets/spatial.md`)*
 
 ## Workflow principles
 
@@ -112,41 +82,6 @@ When revising a writing workflow (sync-guide, interview, beats, polish, scribe, 
 
 ## Workflows
 
-When my request matches a trigger below, read and follow the corresponding workflow file.
+Workflows live in `_AI/local/workflows/` and `_AI/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" _AI/local/workflows/*.md _AI/shared/workflows/*.md`.
 
-| Trigger | Workflow |
-|---|---|
-| "validate AI setup", "check AI setup" | `_AI/shared/workflows/validate-ai-setup.md` |
-| "ingest" (optionally naming a knowledge base) | `_AI/local/workflows/ingest.md` |
-| "lint" or "audit" + knowledge base name | `_AI/local/workflows/lint.md` |
-| "normalise" or "sizing pass" + knowledge base name | `_AI/local/workflows/normalise.md` — periodic pass over a KB's `wiki/` for near-duplicate, over-broad, and source-shaped pages; propose-only |
-| "connect" or "find cross-knowledge base insights" | `_AI/local/workflows/connect.md` |
-| "update the summary in `<note>`", "update summary", "refresh the summary for `<note>`" | `_AI/local/workflows/create-summaries.md` — pulls mentions from linking notes into a target note's Summary section |
-| "sync guide", "sync the guide", "update the guide", "build the guide" | `_AI/local/workflows/sync-guide.md` — builds/maintains a piece's `guide/` folder from the brief and vault sources; never touches output.md |
-| "polish" | `_AI/local/workflows/polish.md` — light copy-edit of the user's own text, never rephrases |
-| a `% scribe <instruction>` or `%s <instruction>` marker found in a file | `_AI/local/workflows/scribe.md` — carries out an inline instruction left in a file marker, writes the response back into the same block |
-| "sanity" | `_AI/local/workflows/sanity.md` — flags contradictions/confusing writing, never edits |
-| "gap check `<file>`", "gap check `<file>` against `<reference>`", "does `<file>` cover `<reference>`" | `_AI/local/workflows/gap-check.md` — checks a draft against its `guide/` (or a named reference) and reports what's missing; never edits target or reference content, but does record a coverage verdict on each checked theme, every run |
-| "diploma ready", "is this diploma ready", "check against the diploma rubric" | `_AI/local/workflows/diploma-ready.md` — checks a design's `output.md` against the fixed Diploma assessment rubric, Yes/Nearly/Not Yet verdict, never edits |
-| "grill me" or "interview me" | `_AI/shared/workflows/grill-me.md` — captures decisions into a durable ADR-style record |
-| "readback", "let me read this back to you", "check my understanding of" | `_AI/shared/workflows/readback.md` — you explain something in your own words; corrected against the real evidence until it's accurate |
-| "rubber duck this", "let's rubber duck", "talk this through with me" | `_AI/shared/workflows/rubber-duck.md` — honest, brief conversation with no file changes |
-| "debrief" | `_AI/local/workflows/debrief.md` *(optional workflow)* |
-| "fetch" | `_AI/local/workflows/fetch.md` *(optional workflow)* |
-| "capture log note", "capture as a log note", "log this" | `_AI/local/workflows/capture-log-note.md` |
-| "minute this", "minute that", "minute it" | `_AI/local/workflows/minute.md` — shortcut: capture a log note (or take the one pointed at), then run heartbeat on just that note |
-| "heartbeat", "run the heartbeat", "sweep the logs" | `_AI/local/workflows/heartbeat.md` — sweep every new input note in the vault (log notes, or journal notes): propagate it to the tracking surfaces, thread its tasks, stamp it swept, record any debrief it owes, then commit its own files. Holds every processing rule |
-| "sweep tasks", "sweep this note", "tidy the tasks", "tag the tasks" | `_AI/local/workflows/sweep-tasks.md` — tidy a note's dangling tasks with a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅), writing only what you confirm; run by heartbeat as part of processing a note, or by hand |
-| "reflect" + scope | `_AI/local/workflows/reflect.md` |
-| "gratitude", "help me write gratitude entries", "gratitude prompts" | `_AI/local/workflows/gratitude.md` — prompts grounded in recent journal notes, polishes each entry, appends approved entries to today's daily note (creating it from the daily template if missing) |
-| "greenhouse this", "park in greenhouse", "add to greenhouse", "review greenhouse" | `_AI/shared/workflows/greenhouse.md` — park early-stage ideas for later |
-| "wayfinder this", "map this out", "help me find a way forward", "chart a way forward" | `_AI/local/workflows/wayfinder.md` — map a woolly, multi-session project into a destination + waypoints resolved one at a time; quick chart for clear, linear jobs |
-| "compass check this", "compass check", "check this against my compass", "towards or away?" | `_AI/local/workflows/compass.md` — diagnostic: checks an idea, offer or commitment against the owner's vocation compass (towards or away, and which part is theirs); also run as a one-line quick check by greenhouse capture and wayfinder chart |
-| "post-mortem this", "run a post-mortem", "candidate for post-mortem?" | `_AI/local/workflows/post-mortem.md` — investigate what went wrong, propose a concrete tweak |
-| "trace", "trace this journey", "trace these logs", "draw the flows from these logs" | `_AI/local/workflows/trace.md`: turns an exported app log into per-journey sequence diagrams with a Decides/Why layer, plus a gig system map, in `<gig>/repos/flows/` |
-| "beats", "beats section `<N>`", "beat sheet for `<section>`" | `_AI/local/workflows/beats.md` — ordered beat sheet from a section's `guide/` theme notes, or a scribe-wrapped passage; writes a **Beats** framework block to draft against, doesn't alter existing prose |
-| "interview `<part>`", "start an interview", "resume the interview" | `_AI/local/workflows/interview.md` — one thread at a time, answers checked against a timeline and saved verbatim as gathered notes in the part's `guide/`; never drafts prose, never touches `output.md` |
-
-## The fetch method *(optional)*
-
-Sometimes, rather than typing into the chat, I'll use the _fetch_ method to send and receive messages. When I say "fetch", run the workflow at `_AI/local/workflows/fetch.md`.
+Not every trigger is a request. A `% scribe <instruction>` or `%s <instruction>` marker in a file you read is one: follow `_AI/local/workflows/scribe.md`.
