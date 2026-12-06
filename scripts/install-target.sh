@@ -4,22 +4,30 @@ set -e
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 usage() {
-  echo "Usage: bash $0 [--code|--vault]"
+  echo "Usage: bash $0 [--code|--vault] [--no-places]"
   echo ""
   echo "Run from the root of the target project. Creates:"
   echo "  _AI/local  -> $REPO_ROOT/{code|vault}"
   echo "  _AI/shared -> $REPO_ROOT/shared"
   echo "  _AI/docs   -> $REPO_ROOT/docs"
   echo "  _AI/preferences -> the preferences: path in shared/config.yml, if set"
+  echo ""
+  echo "It also adds the target to places: in shared/config.yml, unless"
+  echo "--no-places is given (use it for throwaway installs, such as a smoke test)."
   exit 1
 }
 
 CONTEXT=""
-case "${1:-}" in
-  --code)  CONTEXT="code" ;;
-  --vault) CONTEXT="vault" ;;
-  *)       usage ;;
-esac
+ADD_PLACE=1
+for arg in "$@"; do
+  case "$arg" in
+    --code)      CONTEXT="code" ;;
+    --vault)     CONTEXT="vault" ;;
+    --no-places) ADD_PLACE=0 ;;
+    *)           usage ;;
+  esac
+done
+[[ -n "$CONTEXT" ]] || usage
 
 # Warn about old _AI/core symlink
 if [[ -L "_AI/core" ]]; then
@@ -79,7 +87,9 @@ fi
 CONFIG="$REPO_ROOT/shared/config.yml"
 TILDE="~"
 TARGET="${PWD/#"$HOME"/$TILDE}"
-if [[ -f "$CONFIG" ]] && grep -q "^places:" "$CONFIG"; then
+if [[ "$ADD_PLACE" == 0 ]]; then
+  echo "Skipped: places: in shared/config.yml (--no-places)"
+elif [[ -f "$CONFIG" ]] && grep -q "^places:" "$CONFIG"; then
   if ! awk '/^places:/ { p = 1; next } p && !/^  / { p = 0 } p' "$CONFIG" | grep -qF "  $TARGET:"; then
     # Insert after the last places: entry
     python3 - "$CONFIG" "$TARGET" <<'PY'
