@@ -5,59 +5,35 @@ description: Implement one slice of a plan.
 
 # Workflow: Execute Plan
 
-Implement one slice of a validated plan.
+Run in a **fresh context**, never in the session that created the plan.
 
-## Usage examples
+## Outcome
 
-> [!quote] Examples of what the user may say:
-> - Execute plan CVT-358 02
-> - Implement slice `_AI/delivery/work/CVT-358/slices/02 add-totals.md`
+One slice of a plan is implemented, every validation gate it names has passed, and the slice is marked `state: in progress`.
 
-This must be run in a **fresh context**. Do not run in the same session as plan creation.
+## Inputs
 
-## Steps
+- **The slice:** in the work folder's `slices/`, found by number, name or path ("Execute plan CVT-358 02"). Resolve the work folder as **Work folders** in `_AI/local/AI.md` says. If the slice is ambiguous or not named, list the slices with their `state` and ask.
+- **Its context:** `plan.md` and the slice, read in full before changing anything. Then `_AI/OVERVIEW.md` and every file the plan's context section names. Use the project's real files for its patterns, not training knowledge.
+- **The gate commands:** `_AI/VALIDATION.md`.
 
-### 1. Resolve the slice
+## Output contract
 
-Resolve the work folder (see **Work folders** in `_AI/local/AI.md`). Then find the slice in its `slices/` folder, by number or name, or by the path given. If it's ambiguous or unstated, list the slices with their `state` and ask which one.
+- **Code:** the changes the slice's steps describe, made in the slice's step order. Each gate runs at the point the slice names, and a failure is fixed before the next step.
+- **Slice:** frontmatter `state: in progress`, set before the first change. Nothing else in the slice changes; the rest of its checklist (review, PR, merged) is the owner's.
+- **Report:** what changed, file by file; which gates ran and passed; anything that deviated from the slice, and why; follow-up work found that's outside this slice.
 
-### 2. Read and internalise the plan and the slice
+## Must-nots
 
-Read `plan.md` in full, then the slice in full. Do not begin implementation until you have read both completely. Pay particular attention to:
-- The plan's architecture notes and anti-patterns
-- The slice's implementation steps (step order matters)
-- The slice's validation gates
+- Never skip a validation gate, and never call a step done while its gate fails.
+- Never implement a step from another slice.
+- Never mention `_AI/` paths, plan or slice files, or workflow names in code, comments, docstrings or commit messages (see `_AI/local/AI.md`).
 
-### 3. Re-read relevant context
+## Known gotchas
 
-Read `_AI/OVERVIEW.md` and any other files referenced in the plan's context section. Do not rely on training knowledge for project-specific patterns — read the actual files.
+- **The slice is out of date with the code.** Earlier slices or other merges may have moved things. Follow the slice's intent, and list each departure under deviations in the report. If the intent itself no longer fits, stop and ask.
+- **Work found beside the slice.** Report it as follow-up; don't fix it here (`CODEX.md`: stay inside the task, but don't walk past).
 
-### 4. Mark the slice in progress
+## Done when
 
-Set the slice's frontmatter `state: in progress`. Change nothing else in the slice.
-
-### 5. Implement in step order
-
-Work through the slice's implementation steps in sequence. Do not jump ahead, and do not implement steps from any other slice.
-
-For each step:
-1. Make the change
-2. Run the relevant validation gate (see below)
-3. Fix any failures before moving to the next step
-
-Never skip a validation gate. Never mark a step done while a gate is failing.
-
-Do not reference `_AI/` paths, plan or slice files, or this workflow in any code, comment, docstring, or commit message you write — see `_AI/local/AI.md`. Those are planning artifacts; the shipped code must read as if they never existed.
-
-### 6. Validation gates
-
-Run the gates at the points specified in the slice. The validation commands for this project are defined in `_AI/VALIDATION.md`. Never skip a gate. Never mark a step done while a gate is failing.
-
-### 7. When complete
-
-Report:
-- What was implemented (file-by-file summary)
-- Which validation gates were run and passed
-- Slice state set to `in progress` — the rest of the slice's checklist (review, PR, merged) is the user's
-- Anything that deviated from the slice's blueprint, and why
-- Any follow-up work that surfaced but is out of scope for this slice
+Every step in the slice is implemented, every gate it names has passed on the final code, the slice says `state: in progress`, and the report is given.
