@@ -113,7 +113,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 <main>
 <div class="lede">
   <div>
-    <p><b>One repo of Markdown workflows, symlinked into every project as <code>_AI/</code>.</b> A code repo links <code>code/</code>, a vault links <code>vault/</code>; both link <code>shared/</code> and <code>docs/</code>. Claude boots from a one-line <code>CLAUDE.md</code> into <code>_AI/local/AI.md</code>, which holds the rules and the trigger table. All logic lives in the workflow files; scripts do the deterministic parts with no AI.</p>
+    <p><b>One repo of Markdown workflows, symlinked into every project as <code>_AI/</code>.</b> A code repo links <code>code/</code>, a vault links <code>vault/</code>; both link <code>shared/</code> and <code>docs/</code>. Claude boots from a one-line <code>CLAUDE.md</code> into <code>_AI/local/AI.md</code>, which holds the rules and says how requests route to workflows. All logic lives in the workflow files; scripts do the deterministic parts with no AI.</p>
     <p style="color:var(--muted)">Click any box or chip for its path, what it does, and what it reads and writes. Click empty space to clear.</p>
     <div class="stats">
       <div class="stat"><b>5</b><small>code workflows</small></div>
@@ -253,11 +253,11 @@ const INFO = {
   'm-config': W('shared', 'ai-layer/shared/config.yml (gitignored)', 'Machine-specific values, keyed by the workflow or script they configure: compass: file, heartbeat: <vault root> → inputs, cutoff, steps. Seen by every install as _AI/shared/config.yml. A missing value means stop and ask, never guess.'),
   'm-related': W('file', 'shared/config.yml · places: + preferences:', 'Machine config, git-ignored. places: lists every vault and repo on this machine with what each holds, so a session knows where to look (read-only). preferences: is the path to the owner\'s preferences repo. install-target.sh links it in and adds each new target to places:.'),
   // boot
-  'b-you': W('you', '', 'You say something that matches a trigger, e.g. "grill me", "heartbeat", "create a plan".'),
+  'b-you': W('you', '', 'You ask for something a workflow description covers, e.g. "grill me", "heartbeat", "create a plan".'),
   'b-slash': W('you', '', 'You type /<workflow-name>.'),
   'b-ai': W('file', '_AI/local/AI.md', 'Machine-facing. Code: the never-leak-_AI rule, work-folder and key-resolution rules, slice state rules, workflow routing. Vault: folders, read/write allowlist, provenance rule, knowledge-base layout, workflow routing (by each workflow's description:). Its README.md is the human companion; keep both in sync.'),
   'b-ctx': W('file', '_AI/OVERVIEW.md · _AI/GOALS.md, CONVENTIONS.md · _AI/preferences/', 'Project context read before any work. Never part of the layer; never mixed into it.'),
-  'b-wf': W('file', '_AI/local/workflows/*.md · _AI/shared/workflows/*.md', 'Front matter (name, description), triggers, then numbered steps. ⚠ workflows check the session has no plan or implementation work in it before starting.'),
+  'b-wf': W('file', '_AI/local/workflows/*.md · _AI/shared/workflows/*.md', 'Front matter (name, description), then numbered steps. The description is what requests route on. ⚠ workflows check the session has no plan or implementation work in it before starting.'),
   'b-snip': W('shared', '_AI/shared/snippets/', 'Reusable rule blocks that several workflows include: questions.md (question notes), surmise.md, learnings.md, piece-folder.md, wiki-write-steps.md, cross-workflow-check.md.'),
   'b-scripts': W('script', '_AI/local/scripts/', 'Deterministic helpers called by workflows: heartbeat.py, jira-snapshot.py, lint-kb.py, list-questions.py, write-coverage.py, trace-logs.py, scan-frontmatter.py, sensitivity-scan.sh, fetch-read/write.py and more.'),
   'b-docs': W('docs', '_AI/docs/', 'RULES.md: the rules every workflow must keep, and the patterns to reuse. AI.md says check against it when writing or revising a workflow.'),
@@ -494,7 +494,7 @@ draw('d-install', {
 draw('d-boot', {
   w: 1200, h: 250,
   nodes: [
-    N('b-you', 'you', 20, 40, 150, 58, 'You', 'say a trigger phrase'),
+    N('b-you', 'you', 20, 40, 150, 58, 'You', 'ask for something'),
     N('c-boot', 'file', 220, 40, 165, 58, 'CLAUDE.md', 'one line: see _AI/local/AI.md'),
     N('b-ai', 'file', 435, 40, 215, 58, '_AI/local/AI.md', 'rules · write allowlist · routing'),
     N('b-wf', 'file', 720, 40, 205, 58, 'workflow .md', 'local/workflows or shared/workflows'),
@@ -508,7 +508,7 @@ draw('d-boot', {
   edges: [
     { a: 'b-you', b: 'c-boot' },
     { a: 'c-boot', b: 'b-ai', l: 'boots into' },
-    { a: 'b-ai', b: 'b-wf', l: 'trigger match' },
+    { a: 'b-ai', b: 'b-wf', l: 'description match' },
     { a: 'b-wf', b: 'b-scripts', l: 'calls' },
     { a: 'b-slash', b: 'k-skills' },
     { a: 'k-skills', b: 'b-wf', as: 'r', bs: 'b', via: [[408, 189], [408, 114], [822, 114]], l: 'straight to the workflow', lo: [60, 0] },
