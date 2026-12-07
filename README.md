@@ -5,7 +5,7 @@ sources:
   - shared/workflows
   - scripts
   - shared/config.example.yml
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 A portable AI workflow layer that installs into any project via symlink. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
