@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Check a downloaded image's dimensions/filesize and resize in place if needed.
-Used by ingest.md Step 2b after downloading an image from Wikimedia Commons.
+Used by the image rule in shared/snippets/wiki-page.md after downloading an image from Wikimedia Commons.
 
 Usage:
   python3 normalize-image.py <path-to-image>

@@ -63,7 +63,7 @@ Git holds text. Media lives in the vault but outside Git.
 - Within this vault, there are folders which I call **knowledge bases**.
 - You will help me build specific domain knowledge within these folders.
 - Knowledge bases are any folder containing a `wiki/` subfolder — the lint script discovers them automatically.
-- New sources are not filed per-KB. They all go into a single `inbox/` at the vault root; the ingest workflow routes each one to the KB it belongs in (see `_AI/local/workflows/ingest.md`, Step 0a).
+- New sources are not filed per-KB. They all go into a single `inbox/` at the vault root; the ingest workflow routes each one to the KB it belongs in (see `_AI/local/workflows/ingest.md`).
 - Knowledge bases contain the following subfolders and files:
 	- `curated/` — You move files here once ingested
 	- `wiki/` — You build a wiki here
