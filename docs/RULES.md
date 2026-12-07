@@ -50,6 +50,8 @@ Shapes that have worked in more than one place. Check these first when designing
 
 - **One file per thing.** Anything that changes state over time gets its own note, tagged with `categories:` and carrying its own `status:`, not a row in a shared list. A list of them is a view built when it's read (a Base for the owner, a script for the agent), never a stored file.
 
+- **Spec, not recipe.** A workflow states the outcome, inputs, output contract, must-nots, known gotchas and a done check, not a walk through the steps. The agent plans the steps, and a recipe breaks when the case differs from the one it was written for. Keep an order only where it is part of the method, with its reason. Shape and test: `docs/workflow-spec.md`.
+
 ---
 
 ## Where things live
