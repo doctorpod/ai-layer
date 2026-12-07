@@ -5,7 +5,7 @@ sources:
   - shared/workflows
   - scripts
   - shared/config.example.yml
-checked: 2026-12-06
+checked: 2026-12-07
 ---
 
 A portable AI workflow layer that installs into any project via symlink. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
@@ -25,7 +25,7 @@ Drop the `code/` layer into any coding repo and get:
 - **Execute plan** — a disciplined implementation pass over one slice in a clean context
 - **Review** — a post-implementation check against the slice before raising its PR
 - **QA failure** — log a QA failure against a work folder, diagnose the root cause, and deliver the fix as a new slice
-- **Strict review** — a harsh maintainability review for abstraction quality, giant files, and tangled conditionals
+- **Code quality** — a structure and standards review of a diff, run after review when there is time, or on its own; report only
 
 How a change flows from ticket to merged PRs: [`code/README.md`](code/README.md).
 

@@ -305,7 +305,7 @@ Object.assign(INFO, {
   'execute-plan': W('code', 'code/workflows/execute-plan.md', '⚠ Fresh session. Implements exactly one slice, runs the gates in _AI/VALIDATION.md, sets state: in progress.', { r: 'plan.md, the slice, OVERVIEW, preferences/CODEX, VALIDATION', w: 'code; slice state' }),
   'review': W('code', 'code/workflows/review.md', '⚠ Fresh session. ◇ Diagnostic. Checks the diff against the slice\'s steps and success criteria before the PR.'),
   'qa-failure': W('code', 'code/workflows/qa-failure.md', '⚠ Fresh session. Logs the failure in QA-FAILURES.md, diagnoses the root cause with you, then writes and implements a fix slice on its own branch.'),
-  'strict-review': W('code', 'code/workflows/strict-review.md', '◇ A harsh maintainability review: abstraction quality, giant files, spaghetti conditionals.'),
+  'code-quality': W('code', 'code/workflows/code-quality.md', '◇ Structure and standards review of a diff, after review or on its own. Report only.'),
 });
 // workflows: shared
 Object.assign(INFO, {
@@ -547,7 +547,7 @@ draw('d-code', {
     N('s-merged', 'you', 755, 495, 140, 50, 'merged', 'you'),
     N('d-close', 'you', 940, 465, 245, 95, 'close-out (plan.md)', 'all merged · decisions → repo wiki/ · terms → concept notes · ticket inactive'),
     N('readback', 'shared', 22, 228, 116, 40, 'readback', ''),
-    N('strict-review', 'code', 22, 324, 116, 40, 'strict-review ◇', ''),
+    N('code-quality', 'code', 22, 324, 116, 40, 'code-quality ◇', ''),
     N('rubber-duck', 'shared', 22, 372, 116, 40, 'rubber-duck', ''),
     N('greenhouse', 'shared', 22, 516, 116, 40, 'greenhouse', ''),
   ],
@@ -675,7 +675,7 @@ draw('d-writing', {
 // ---------- 6. Catalogue ----------
 const CAT = [
   ['Code delivery', 'code', ['create-plan', 'execute-plan', 'review', 'qa-failure']],
-  ['Code: understand & critique', 'code', ['strict-review', 'readback']],
+  ['Code: understand & critique', 'code', ['code-quality', 'readback']],
   ['Think it through', 'shared', ['grill-me', 'rubber-duck', 'readback', 'compass']],
   ['Bring material in', 'vault', ['capture-log-note', 'minute', 'heartbeat', 'debrief', 'ingest']],
   ['Keep track', 'vault', ['greenhouse', 'wayfinder', 'sweep-tasks', 'post-mortem']],
