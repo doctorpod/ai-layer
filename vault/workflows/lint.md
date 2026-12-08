@@ -8,7 +8,7 @@ When the user asks you to **lint** or **audit** a knowledge base:
 ## Step 1: Run the structural check
 
 ```
-python3 _AI/local/scripts/lint-kb.py <kb-path>
+python3 $AI_LAYER/vault/scripts/lint-kb.py <kb-path>
 ```
 
 Read the output. This catches format issues, orphan pages, broken cross-KB links, orphaned assets, and pending `[!caution]` markers without reading all wiki files.
@@ -34,8 +34,8 @@ Report all findings as a numbered list with suggested fixes. Resolve every findi
 - For issues that need clarification, ask **one question**, wait for the answer, resolve it, then ask the next
 
 ## Step 4: Log
-Once all findings have been dealt with, append a log with a brief summary (max 12 words) by running `bash _AI/local/scripts/log-write.sh "LINT: <brief summary>"`
+Once all findings have been dealt with, append a log with a brief summary (max 12 words) by running `bash $AI_LAYER/vault/scripts/log-write.sh "LINT: <brief summary>"`
 
 ## Step 5: Learnings
 
-Follow `_AI/shared/snippets/learnings.md`, substituting `LINT` for `[WORKFLOW]`.
+Follow `$AI_LAYER/shared/snippets/learnings.md`, substituting `LINT` for `[WORKFLOW]`.

@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/diploma-ready.md
-checked: 2026-09-26
+checked: 2026-12-08
 ---
 
 # diploma-ready workflow
@@ -57,4 +57,4 @@ The verdict is **Nearly Ready**, with the Part 3 gap ranked first and the thin m
 ## Related
 
 - [[assessment rubric]] · [[output draft]] · [[brief outline]]
-- Workflow file: `_AI/local/workflows/diploma-ready.md`
+- Workflow file: `$AI_LAYER/vault/workflows/diploma-ready.md`

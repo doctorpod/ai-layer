@@ -10,7 +10,7 @@ sources:
   - vault/workflows/gap-check.md
   - vault/workflows/diploma-ready.md
   - shared/snippets/piece-folder.md
-checked: 2026-12-06
+checked: 2026-12-08
 ---
 
 # Writing workflows
@@ -90,4 +90,4 @@ The stages above are a typical order, not a fixed one. The tools never call each
 ## More
 
 - [[writing/INDEX|Index]]: every workflow and concept page, one line each.
-- Each workflow page ends with the path of the workflow file it describes, under `_AI/local/workflows/`.
+- Each workflow page ends with the path of the workflow file it describes, under `$AI_LAYER/vault/workflows/`.

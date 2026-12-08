@@ -24,7 +24,7 @@ Find and read the relevant notes. Use `date` or file timestamps to anchor time-b
 
 **Do not read anything inside `_AI/`.** That folder is AI layer infrastructure (workflow logs, ingestion records, config). It is not work content.
 
-For time-based scopes, use `_AI/local/scripts/list-log-notes.sh YYYY-MM-DD` (run from the vault root) to get all log notes from that date to the latest. Calculate the start date from the scope before running it.
+For time-based scopes, use `$AI_LAYER/vault/scripts/list-log-notes.sh YYYY-MM-DD` (run from the vault root) to get all log notes from that date to the latest. Calculate the start date from the scope before running it.
 
 ## Step 3: Analyse
 
@@ -40,7 +40,7 @@ Only surface categories that have genuine content. One sharp observation beats a
 
 ## Step 4: Clarify
 
-If anything in the notes is ambiguous — an unclear outcome, a name without context, a thread you can't interpret — ask the user before presenting findings. Ask questions one at a time as per `_AI/shared/workflows/grill-me.md`.
+If anything in the notes is ambiguous — an unclear outcome, a name without context, a thread you can't interpret — ask the user before presenting findings. Ask questions one at a time as per `$AI_LAYER/shared/workflows/grill-me.md`.
 
 ## Step 5: Respond
 

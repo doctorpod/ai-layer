@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/beats.md
-checked: 2026-11-16
+checked: 2026-12-08
 ---
 
 # beats workflow
@@ -66,4 +66,4 @@ You write the section, ticking beats as you go, then delete the block.
 ## Related
 
 - [[beats block]] · [[output draft]] · [[scribe marker]]
-- Workflow file: `_AI/local/workflows/beats.md`
+- Workflow file: `$AI_LAYER/vault/workflows/beats.md`

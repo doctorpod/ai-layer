@@ -5,19 +5,19 @@ description: Read a set of guide notes and lay out a beat sheet — an ordered l
 
 # Beats Workflow
 
-Triggered by: "beats", "beats section `<N>`", "beat sheet for `<section>`" — standalone in chat/CLI, or invoked by name from inside a `% scribe` marker (`_AI/local/workflows/scribe.md`), same as `polish`.
+Triggered by: "beats", "beats section `<N>`", "beat sheet for `<section>`" — standalone in chat/CLI, or invoked by name from inside a `% scribe` marker (`$AI_LAYER/vault/workflows/scribe.md`), same as `polish`.
 
 A **beat** is one discrete move in the section — set up, refine, complicate, pivot, illustrate, pay off, or connect. Not a topic; a function. This workflow turns a pile of guide notes into an ordered sequence of those moves, so the writing has a spine before a single sentence is drafted. Unlike `gap-check` (coverage report), beats produces structure.
 
 ## Prerequisites
 
-Piece-folder convention (`_AI/shared/snippets/piece-folder.md`): `brief.md`, `guide/`, `output.md`. If `brief.md` doesn't exist yet, that's an ad hoc conversation. If `brief.md` exists but `guide/` doesn't, point to a gatherer to fill it first — `_AI/local/workflows/sync-guide.md` (extract from sources) or `_AI/local/workflows/interview.md` (elicit from the writer).
+Piece-folder convention (`$AI_LAYER/shared/snippets/piece-folder.md`): `brief.md`, `guide/`, `output.md`. If `brief.md` doesn't exist yet, that's an ad hoc conversation. If `brief.md` exists but `guide/` doesn't, point to a gatherer to fill it first — `$AI_LAYER/vault/workflows/sync-guide.md` (extract from sources) or `$AI_LAYER/vault/workflows/interview.md` (elicit from the writer).
 
 ## Scope
 
 Two ways in:
 
-- **Whole section, from the guide notes** — standalone. Read every gathered note (see the material contract in `_AI/shared/snippets/piece-folder.md`; not `INDEX.md`) whose `section:` frontmatter matches the named section (skip any `status: rejected`, as `gap-check` does). Or, if the user names specific notes, use just those.
+- **Whole section, from the guide notes** — standalone. Read every gathered note (see the material contract in `$AI_LAYER/shared/snippets/piece-folder.md`; not `INDEX.md`) whose `section:` frontmatter matches the named section (skip any `status: rejected`, as `gap-check` does). Or, if the user names specific notes, use just those.
 - **Part of a section, from draft material** — invoked from a `% scribe` marker wrapping rough draft prose, pasted note-stubs, or a half-assembled passage. The wrapped body defines the part. Work the beats for *that material*, pulling in the section's guide notes as supporting context.
 
 ## Doing the work

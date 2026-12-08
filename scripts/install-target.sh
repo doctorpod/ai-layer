@@ -6,14 +6,12 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 usage() {
   echo "Usage: bash $0 [--code|--vault] [--no-places]"
   echo ""
-  echo "Run from the root of the target project. Creates:"
-  echo "  _AI/local  -> $REPO_ROOT/{code|vault}"
-  echo "  _AI/shared -> $REPO_ROOT/shared"
-  echo "  _AI/docs   -> $REPO_ROOT/docs"
-  echo "  _AI/preferences -> the preferences: path in shared/config.yml, if set"
-  echo ""
-  echo "It also adds the target to places: in shared/config.yml, unless"
-  echo "--no-places is given (use it for throwaway installs, such as a smoke test)."
+  echo "Run from the root of the target project. It:"
+  echo "  - checks that AI_LAYER and AI_PREFERENCES are set (see ~/.zshenv)"
+  echo "  - creates _AI/ for the target's own files"
+  echo "  - writes the boot line into CLAUDE.md, if there is no CLAUDE.md yet"
+  echo "  - adds the target to places: in shared/config.yml, unless --no-places"
+  echo "    is given (use it for throwaway installs, such as a smoke test)"
   exit 1
 }
 
@@ -29,58 +27,25 @@ for arg in "$@"; do
 done
 [[ -n "$CONTEXT" ]] || usage
 
-# Warn about old _AI/core symlink
-if [[ -L "_AI/core" ]]; then
-  echo "WARNING: _AI/core symlink found — this is the old structure."
-  echo "Remove it manually after verifying the new symlinks work:"
-  echo "  rm _AI/core"
-  echo ""
+# The layer is found through two variables, set once per machine in ~/.zshenv.
+if [[ -z "$AI_LAYER" || -z "$AI_PREFERENCES" ]]; then
+  echo "ERROR: AI_LAYER and AI_PREFERENCES must both be set. Add these lines to ~/.zshenv,"
+  echo "then open a new shell and re-run:"
+  echo "  export AI_LAYER=\"\$HOME/Dev/ai-layer\""
+  echo "  export AI_PREFERENCES=\"\$HOME/Dev/ai-preferences\""
+  exit 1
 fi
 
 mkdir -p _AI
 
-# Create _AI/local
-if [[ -e "_AI/local" && ! -L "_AI/local" ]]; then
-  echo "ERROR: _AI/local exists and is not a symlink. Remove it manually and re-run."
-  exit 1
-fi
-ln -sfn "$REPO_ROOT/$CONTEXT" _AI/local
-echo "Linked: _AI/local -> $REPO_ROOT/$CONTEXT"
-
-# Create _AI/shared
-if [[ -e "_AI/shared" && ! -L "_AI/shared" ]]; then
-  echo "ERROR: _AI/shared exists and is not a symlink. Remove it manually and re-run."
-  exit 1
-fi
-ln -sfn "$REPO_ROOT/shared" _AI/shared
-echo "Linked: _AI/shared -> $REPO_ROOT/shared"
-
-# Create _AI/docs
-if [[ -e "_AI/docs" && ! -L "_AI/docs" ]]; then
-  echo "ERROR: _AI/docs exists and is not a symlink. Remove it manually and re-run."
-  exit 1
-fi
-ln -sfn "$REPO_ROOT/docs" _AI/docs
-echo "Linked: _AI/docs -> $REPO_ROOT/docs"
-
-# Read a top-level `key: value` from the machine config, with ~ expanded.
-config_value() {
-  local config="$REPO_ROOT/shared/config.yml"
-  [[ -f "$config" ]] || return 0
-  sed -n "s/^$1:[[:space:]]*//p" "$config" | head -1 | sed "s|^~|$HOME|"
-}
-
-# Create _AI/preferences from `preferences:` in the machine config
-PREFERENCES="$(config_value preferences)"
-if [[ -n "$PREFERENCES" ]]; then
-  if [[ -e "_AI/preferences" && ! -L "_AI/preferences" ]]; then
-    echo "ERROR: _AI/preferences exists and is not a symlink. Remove it manually and re-run."
-    exit 1
-  fi
-  ln -sfn "$PREFERENCES" _AI/preferences
-  echo "Linked: _AI/preferences -> $PREFERENCES"
+# The boot line names the layer half, so the session reads the right AI.md.
+BOOT_LINE="Everything starts at \$AI_LAYER/$CONTEXT/AI.md"
+if [[ -e "CLAUDE.md" ]]; then
+  echo "Kept: CLAUDE.md exists. Make sure it holds this line:"
+  echo "  $BOOT_LINE"
 else
-  echo "Skipped: _AI/preferences (no \`preferences:\` in shared/config.yml)"
+  echo "$BOOT_LINE" > CLAUDE.md
+  echo "Wrote: CLAUDE.md"
 fi
 
 # Add this target to `places:` in the machine config, if it isn't there yet
@@ -109,12 +74,10 @@ fi
 
 echo ""
 echo "Done. Next steps:"
-echo "  1. Create or update your CLAUDE.md to include:"
-echo "     See \`_AI/local/AI.md\` for project context and available workflows."
 if [[ "$CONTEXT" == "code" ]]; then
-  echo "  2. Create _AI/OVERVIEW.md — project description, architecture, key files, anti-patterns."
-  echo "  3. Create _AI/VALIDATION.md — commands to run at each validation gate."
-  echo "  4. Set up _AI/delivery — a symlink into your vault or a gitignored folder (see code/README.md)."
+  echo "  1. Create _AI/OVERVIEW.md — project description, architecture, key files, anti-patterns."
+  echo "  2. Create _AI/VALIDATION.md — commands to run at each validation gate."
+  echo "  3. Set up _AI/delivery — a symlink into your vault or a gitignored folder (see \$AI_LAYER/code/README.md)."
 else
-  echo "  2. Create _AI/GOALS.md — vault purpose and focus areas."
+  echo "  1. Create _AI/GOALS.md — vault purpose and focus areas."
 fi

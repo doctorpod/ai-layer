@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/scribe.md
-checked: 2026-09-26
+checked: 2026-12-08
 ---
 
 # scribe workflow
@@ -71,4 +71,4 @@ You rewrite the sentence and say "r". The block's comments are updated in place.
 ## Related
 
 - [[scribe marker]] · [[polish marker]] · [[beats block]]
-- Workflow file: `_AI/local/workflows/scribe.md`
+- Workflow file: `$AI_LAYER/vault/workflows/scribe.md`

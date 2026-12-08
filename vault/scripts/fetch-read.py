@@ -6,30 +6,21 @@ The active log is the lexicographically greatest .md file in _AI/chats/.
 Prints everything after the last user heading (e.g. '### Andy') to stdout.
 
 Usage:
-    python3 _AI/local/scripts/fetch-read.py
+    python3 $AI_LAYER/vault/scripts/fetch-read.py
 """
 
 import os
 import sys
 import re
-from pathlib import Path
+
+from target_root import find_target_root
 
 # The heading name used for user messages in chat log files (e.g. '### Andy').
 # Change this to match your own chat log convention.
 USER_NAME = "Andy"
 
 
-def _find_vault_root():
-    """Walk up from this file to find the vault root (directory containing CLAUDE.md)."""
-    d = Path(__file__).parent
-    while d != d.parent:
-        if (d / 'CLAUDE.md').exists():
-            return str(d)
-        d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
-
-
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 CHAT_DIR = os.path.join(VAULT_ROOT, "_AI", "chats")
 
 

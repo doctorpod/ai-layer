@@ -9,7 +9,7 @@ Triggered by: "sync guide", "sync the guide", "update the guide", "build the gui
 
 Builds a piece's `guide/` folder from `brief.md` by triaging its `Draw from` KBs' `curated/` folders against a relevance filter, and keeps it in sync as new material lands. This workflow only ever touches `guide/` — it never reads or writes `output.md`, and it doesn't set up the brief itself.
 
-See `_AI/shared/snippets/piece-folder.md` for the file structure, brief.md fields, and location convention.
+See `$AI_LAYER/shared/snippets/piece-folder.md` for the file structure, brief.md fields, and location convention.
 
 ## Prerequisite: the brief
 
@@ -19,7 +19,7 @@ If `brief.md`'s `Format` field names a structured framework (e.g. GOBRADIMET), i
 
 ## The theme model
 
-This workflow is the *extracting* gatherer: its theme notes satisfy the gathered-material contract in `_AI/shared/snippets/piece-folder.md`, so any workflow that reads `guide/` can use them without knowing how they were made.
+This workflow is the *extracting* gatherer: its theme notes satisfy the gathered-material contract in `$AI_LAYER/shared/snippets/piece-folder.md`, so any workflow that reads `guide/` can use them without knowing how they were made.
 
 `guide/` holds one file per **theme** — a small cluster of related **quotes** (1–3, usually 1), scoped to a single `Outline` section, plus optional **synthesis**. It is **extractive, not abstractive**: a quote is a lifted (verbatim or lightly trimmed) span, carried over with its own citation — never a freshly-composed sentence inspired by one. Freshly-composed sentences are where inaccuracy creeps in; copied ones can't drift from their source.
 

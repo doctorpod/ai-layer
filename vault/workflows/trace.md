@@ -13,8 +13,8 @@ One note per user journey showing how the running system behaves: who calls whom
 
 ## Inputs
 
-- **A log export.** Run `python3 _AI/local/scripts/trace-logs.py` on it: `summary` for the system map, `list` to find each journey's requests, `trace --from <time>` for the cleaned, interleaved lines. Never parse a raw export by hand. If the script rejects the format, stop and say so.
-- **The repos**, found in `places:` in `_AI/shared/config.yml` (the gig's repos are described there). Read code only to fill branches the logs didn't exercise, and for the Decides layer. Note which branch each repo is on.
+- **A log export.** Run `python3 $AI_LAYER/vault/scripts/trace-logs.py` on it: `summary` for the system map, `list` to find each journey's requests, `trace --from <time>` for the cleaned, interleaved lines. Never parse a raw export by hand. If the script rejects the format, stop and say so.
+- **The repos**, found in `places:` in `$AI_LAYER/shared/config.yml` (the gig's repos are described there). Read code only to fill branches the logs didn't exercise, and for the Decides layer. Note which branch each repo is on.
 - **Sources for the Why layer:** the gig's `DECISIONS.md` and PRP files, PR write-ups, `wiki/` pages, and class doc comments (the navigator notes show these).
 
 Ask which journeys to trace if the owner hasn't said. Suggest the ones `list` shows the most of.

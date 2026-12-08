@@ -5,7 +5,7 @@ description: Read a body of the user's own writing and flag contradictions, non-
 
 # Sanity Workflow
 
-Use this workflow when the user wants a body of their own writing checked for internal coherence — not spelling or punctuation (that's `_AI/local/workflows/polish.md`), but whether it actually makes sense: contradictions, things that don't follow, passages that are just confusing or badly argued.
+Use this workflow when the user wants a body of their own writing checked for internal coherence — not spelling or punctuation (that's `$AI_LAYER/vault/workflows/polish.md`), but whether it actually makes sense: contradictions, things that don't follow, passages that are just confusing or badly argued.
 
 ## The rule
 
@@ -19,7 +19,7 @@ Parse whatever scope the user gives at call time — there is no default. Typica
 - **Multiple named documents**
 - **A time or count range**: "sanity all my log notes from the last three weeks", "sanity the last 5 entries"
 
-Most invocations will name a single document — don't assume a temporal frame the way `_AI/local/workflows/reflect.md` does. If the scope isn't stated or is ambiguous, ask before proceeding.
+Most invocations will name a single document — don't assume a temporal frame the way `$AI_LAYER/vault/workflows/reflect.md` does. If the scope isn't stated or is ambiguous, ask before proceeding.
 
 ## Step 2: Gather the material
 

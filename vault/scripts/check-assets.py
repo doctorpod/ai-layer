@@ -11,30 +11,23 @@ with no filename in sight. Treat "unreferenced" results as a shortlist to
 glance at, not a final verdict.
 
 Usage:
-    python3 _AI/local/scripts/check-assets.py <piece-folder> [<target-file>]
+    python3 $AI_LAYER/vault/scripts/check-assets.py <piece-folder> [<target-file>]
 
     <piece-folder>  path to the piece-folder (relative to vault root, or absolute)
     <target-file>   defaults to <piece-folder>/output.md
 
 Example:
-    python3 _AI/local/scripts/check-assets.py projects/my-project/design-doc
+    python3 $AI_LAYER/vault/scripts/check-assets.py projects/my-project/design-doc
 """
 
 import os
 import sys
 from pathlib import Path
 
-
-def _find_vault_root():
-    d = Path(__file__).resolve().parent
-    while d != d.parent:
-        if (d / 'CLAUDE.md').exists():
-            return d
-        d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
+from target_root import find_target_root
 
 
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 
 
 def _resolve(path_str):

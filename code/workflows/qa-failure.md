@@ -10,7 +10,7 @@ Take a QA tester's failure report, record it in the work folder, and fix only wh
 ## Usage
 
 ```
-Follow the workflow in _AI/local/workflows/qa-failure.md for [key] using this QA report: [report or path]
+Follow the workflow in $AI_LAYER/code/workflows/qa-failure.md for [key] using this QA report: [report or path]
 ```
 
 Run in a **fresh context**, once per QA failure report.
@@ -19,7 +19,7 @@ Run in a **fresh context**, once per QA failure report.
 
 ### 1. Resolve the work folder
 
-Resolve the work folder (see **Work folders** in `_AI/local/AI.md`).
+Resolve the work folder (see **Work folders** in `$AI_LAYER/code/AI.md`).
 
 ### 2. Capture the failure
 
@@ -44,7 +44,7 @@ Present the hypothesis and the intended fix to the user before changing anything
 
 ### 5. Write the fix slice
 
-Create `slices/NN fix-<thing>.md` in the work folder, using the next free number. Start from the slice template (see **Work folders** in `_AI/local/AI.md`) and fill its frontmatter: `repo`, `depends-on` (the implicated slice, if any), `state: planned`, `link` left empty, `plan` as `create-plan` sets it: `plan: "[[work/<key>/plan|plan]]"`.
+Create `slices/NN fix-<thing>.md` in the work folder, using the next free number. Start from the slice template (see **Work folders** in `$AI_LAYER/code/AI.md`) and fill its frontmatter: `repo`, `depends-on` (the implicated slice, if any), `state: planned`, `link` left empty, `plan` as `create-plan` sets it: `plan: "[[work/<key>/plan|plan]]"`.
 
 Below the template's horizontal rule, write the fix's blueprint under `## Blueprint`, in the same shape `create-plan` uses: goal; success criteria (resolving the captured failure); implementation steps, scoped to the confirmed diagnosis; validation gates from `_AI/VALIDATION.md`.
 

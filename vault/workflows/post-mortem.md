@@ -34,7 +34,7 @@ Map the root cause to one of these targets and produce the actual concrete chang
 
 | Target | Typically lives at | Directly writable? |
 |---|---|---|
-| Skill/workflow tweak or new skill | `_AI/local/workflows/`, `_AI/shared/workflows/` | No — draft only |
+| Skill/workflow tweak or new skill | `$AI_LAYER/vault/workflows/`, `$AI_LAYER/shared/workflows/` | No — draft only |
 | Checklist tweak | `templates/` | No — draft only |
 | Vault structure tweak | folders, `CLAUDE.md`, `AI.md` | No — draft only |
 | Gap in an existing KB | `wiki/`, `INDEX.md` within that KB | Usually yes, once agreed |
@@ -42,7 +42,7 @@ Map the root cause to one of these targets and produce the actual concrete chang
 
 "Directly writable" follows the write-access rules in `AI.md`. Most targets aren't on that list — the default is: draft the change, show it, don't apply it unasked.
 
-If the tweak targets a workflow, check the drafted change against `_AI/docs/RULES.md` before proposing it: a fix that reduces recurrence by breaking a rule isn't a fix.
+If the tweak targets a workflow, check the drafted change against `$AI_LAYER/docs/RULES.md` before proposing it: a fix that reduces recurrence by breaking a rule isn't a fix.
 
 If the root cause is a rule that's wrong, vague or missing, draft the change to `RULES.md` itself: sharpen the rule it matches, or add a line, keeping the file near ten as its header asks. Apply it only on the user's explicit say-so.
 

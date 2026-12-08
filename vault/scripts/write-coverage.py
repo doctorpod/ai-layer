@@ -4,7 +4,7 @@ write-coverage: Batch-write the `coverage` frontmatter field on guide/
 theme notes, so gap-check.md doesn't need a separate Read+Edit per theme.
 
 Usage:
-    python3 _AI/local/scripts/write-coverage.py <guide-folder> <theme-file>=<verdict> [<theme-file>=<verdict> ...]
+    python3 $AI_LAYER/vault/scripts/write-coverage.py <guide-folder> <theme-file>=<verdict> [<theme-file>=<verdict> ...]
 
     <guide-folder>  path to the piece's guide/ folder (relative to vault root, or absolute)
     <verdict>       one of: full, thin, missing
@@ -14,7 +14,7 @@ Skips (and reports, never writes coverage on) any theme whose `status` is
 caller passes one by mistake.
 
 Example:
-    python3 _AI/local/scripts/write-coverage.py projects/my-project/design-doc/guide \\
+    python3 $AI_LAYER/vault/scripts/write-coverage.py projects/my-project/design-doc/guide \\
         soil-drainage.md=full access-constraints.md=thin water-source.md=missing
 """
 
@@ -24,24 +24,13 @@ from pathlib import Path
 
 import yaml
 
+from target_root import find_target_root
+
 VALID_VERDICTS = {'full', 'thin', 'missing'}
 COVERAGE_LINE_RE = re.compile(r'^coverage:.*$', re.MULTILINE)
 
 
-def _find_vault_root():
-    # Try the invocation path before the symlink-resolved one: the AI layer is
-    # usually symlinked into a vault, and .resolve() follows that link out into
-    # the ai-layer repo — which has its own CLAUDE.md and would win wrongly.
-    for start in (Path(__file__).absolute(), Path(__file__).resolve()):
-        d = start.parent
-        while d != d.parent:
-            if (d / 'CLAUDE.md').exists():
-                return d
-            d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
-
-
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 
 
 def _resolve(path_str):

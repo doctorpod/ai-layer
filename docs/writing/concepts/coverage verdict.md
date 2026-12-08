@@ -5,7 +5,7 @@ sources:
   - vault/scripts/write-coverage.py
   - shared/snippets/piece-folder.md
   - docs/RULES.md
-checked: 2026-12-07
+checked: 2026-12-08
 ---
 
 # coverage verdict
@@ -19,7 +19,7 @@ checked: 2026-12-07
 
 ## How it's written
 
-gap-check records a verdict on every note it checks, on every run. You don't opt in. It writes them all in one call to a script, `_AI/local/scripts/write-coverage.py`, which:
+gap-check records a verdict on every note it checks, on every run. You don't opt in. It writes them all in one call to a script, `$AI_LAYER/vault/scripts/write-coverage.py`, which:
 
 - replaces only the existing `coverage:` line, leaving the rest of the frontmatter as it was. That's why every new note must carry an empty `coverage:` line: a note without one is skipped;
 - refuses to write onto a note marked `status: rejected`;

@@ -38,18 +38,21 @@ echo ""
 echo "AI layer setup check"
 echo "--------------------"
 
-# Core structure
-[ -d "_AI/local" ] && r="ok" || r="fail"
-check "_AI/local/ exists" "$r" "Run: bash ~/Dev/ai-layer/scripts/install-target.sh --code"
+# The layer, found from this script's own location
+LAYER="$(cd "$(dirname "$0")/../.." && pwd)"
+CONFIG="$LAYER/shared/config.yml"
 
-[ -f "_AI/local/AI.md" ] && r="ok" || r="fail"
-check "_AI/local/AI.md exists" "$r" "Check that _AI/local is correctly symlinked (run install-target.sh --code)"
+# Layer variables (set once per machine in ~/.zshenv)
+[ -n "$AI_LAYER" ] && r="ok" || r="fail"
+check "AI_LAYER is set" "$r" "Add to ~/.zshenv: export AI_LAYER=\"\$HOME/Dev/ai-layer\", then open a new shell"
 
-[ -d "_AI/shared" ] && r="ok" || r="fail"
-check "_AI/shared/ exists" "$r" "Run: bash ~/Dev/ai-layer/scripts/install-target.sh --code"
+[ -n "$AI_LAYER" ] && [ -f "$AI_LAYER/code/AI.md" ] && r="ok" || r="fail"
+check "\$AI_LAYER/code/AI.md exists" "$r" "Point AI_LAYER in ~/.zshenv at the ai-layer repo"
 
-[ -d "_AI/docs" ] && r="ok" || r="fail"
-check "_AI/docs/ exists" "$r" "Run: bash ~/Dev/ai-layer/scripts/install-target.sh --code"
+old=""
+for l in local shared docs preferences; do [ -L "_AI/$l" ] && old="$old _AI/$l"; done
+[ -z "$old" ] && r="ok" || r="missing"
+warn "No old _AI/ layer symlinks" "$r" "The layer is found through AI_LAYER now. Remove:$old"
 
 # Work folders: _AI/delivery is a symlink into the vault, or a real folder
 if [ -L "_AI/delivery" ] && [ ! -e "_AI/delivery" ]; then
@@ -57,7 +60,7 @@ if [ -L "_AI/delivery" ] && [ ! -e "_AI/delivery" ]; then
 fi
 
 [ -d "_AI/delivery/work" ] && r="ok" || r="fail"
-check "_AI/delivery/work/ exists" "$r" "Link _AI/delivery to <vault>/<gig or project>/delivery, or create the folder — see the setup in _AI/local/README.md"
+check "_AI/delivery/work/ exists" "$r" "Link _AI/delivery to <vault>/<gig or project>/delivery, or create the folder — see the setup in $LAYER/code/README.md"
 
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git check-ignore -q "_AI/delivery" && r="ok" || r="fail"
@@ -90,18 +93,14 @@ else
   check "_AI/VALIDATION.md has ## Validation gates" "$r" "Add a '## Validation gates' heading to _AI/VALIDATION.md"
 fi
 
-# _AI/preferences and places: (optional, from shared/config.yml)
-if [ -L "_AI/preferences" ] && [ ! -e "_AI/preferences" ]; then
-  check "_AI/preferences link resolves" "fail" "Fix preferences: in _AI/shared/config.yml, then re-run install-target.sh"
-else
-  [ -e "_AI/preferences" ] && r="ok" || r="missing"
-  warn "_AI/preferences linked" "$r" "Set preferences: in _AI/shared/config.yml, then re-run install-target.sh"
-fi
+# AI_PREFERENCES and places: (optional)
+[ -n "$AI_PREFERENCES" ] && [ -d "$AI_PREFERENCES" ] && r="ok" || r="missing"
+warn "AI_PREFERENCES is set to a folder" "$r" "Add to ~/.zshenv: export AI_PREFERENCES=\"\$HOME/Dev/ai-preferences\", then open a new shell"
 
-if [ -f "_AI/shared/config.yml" ]; then
+if [ -f "$CONFIG" ]; then
   here="${PWD/#"$HOME"/$(printf '~')}"
-  awk '/^places:/ { p = 1; next } p && !/^  / { p = 0 } p' "_AI/shared/config.yml" | grep -qF "  $here:" && r="ok" || r="missing"
-  warn "This target is listed in places:" "$r" "Add '  $here: <what it holds>' under places: in _AI/shared/config.yml"
+  awk '/^places:/ { p = 1; next } p && !/^  / { p = 0 } p' "$CONFIG" | grep -qF "  $here:" && r="ok" || r="missing"
+  warn "This target is listed in places:" "$r" "Add '  $here: <what it holds>' under places: in $CONFIG"
 fi
 
 # AI boot file
@@ -110,17 +109,17 @@ boot_wired=""
 for f in CLAUDE.md AGENTS.md .cursorrules; do
   if [ -f "$f" ]; then
     boot_found="$f"
-    grep -q "_AI/local/AI.md" "$f" && boot_wired="ok"
+    grep -qF '$AI_LAYER/code/AI.md' "$f" && boot_wired="ok"
     break
   fi
 done
 
 [ -n "$boot_found" ] && r="ok" || r="fail"
-check "AI boot file exists (CLAUDE.md / AGENTS.md / .cursorrules)" "$r" "Create a boot file (e.g. CLAUDE.md) containing: See \`_AI/local/AI.md\` for project context and available workflows."
+check "AI boot file exists (CLAUDE.md / AGENTS.md / .cursorrules)" "$r" "Create a boot file (e.g. CLAUDE.md) containing: Everything starts at \$AI_LAYER/code/AI.md"
 
 if [ -n "$boot_found" ]; then
   [ -n "$boot_wired" ] && r="ok" || r="fail"
-  check "$boot_found references _AI/local/AI.md" "$r" "Add the line: See \`_AI/local/AI.md\` for project context and available workflows."
+  check "$boot_found names \$AI_LAYER/code/AI.md" "$r" "Add the line: Everything starts at \$AI_LAYER/code/AI.md"
 fi
 
 # Verdict

@@ -39,7 +39,7 @@ How aggressively you filter a source note down to one line depends on what kind 
 
 ## Step 4: Write one-line entries
 
-For each new candidate, read the source note and write a single bullet in the target's voice — see `_AI/local/STYLE.md` for tone (concrete, alive, no flattening into neutral summary-speak). Link the source with a piped display:
+For each new candidate, read the source note and write a single bullet in the target's voice — see `$AI_LAYER/vault/STYLE.md` for tone (concrete, alive, no flattening into neutral summary-speak). Link the source with a piped display:
 
 ```
 - [[YYYY-MM-DD|brief summary text]]

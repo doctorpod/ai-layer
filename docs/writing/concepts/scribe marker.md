@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/scribe.md
-checked: 2026-11-16
+checked: 2026-12-08
 ---
 
 # scribe marker

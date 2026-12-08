@@ -5,7 +5,7 @@ sources:
   - vault/workflows/sync-guide.md
   - vault/workflows/interview.md
   - docs/RULES.md
-checked: 2026-12-07
+checked: 2026-12-08
 ---
 
 # gatherer

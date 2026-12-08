@@ -3,7 +3,7 @@ tags: [ai-layer-docs]
 sources:
   - vault/workflows/sync-guide.md
   - shared/snippets/piece-folder.md
-checked: 2026-11-16
+checked: 2026-12-08
 ---
 
 # sync-guide workflow
@@ -70,4 +70,4 @@ Weeks later a new debrief records the wet corner staying wet into April. You've 
 ## Related
 
 - [[gathered note]] · [[triage log]] · [[guide view]] · [[brief outline]]
-- Workflow file: `_AI/local/workflows/sync-guide.md`
+- Workflow file: `$AI_LAYER/vault/workflows/sync-guide.md`

@@ -1,11 +1,13 @@
 # AI Context
 
-- This is the `_AI/local/` folder. I shall refer to the parent folder (the folder you've been given access to) as **the vault**.
+**Once per session, first:** run `echo $AI_LAYER $AI_PREFERENCES`. Read every `$AI_LAYER/` and `$AI_PREFERENCES/` path in the layer against the result, because the Read and Edit tools do not expand variables. In a shared file, `$AI_LAYER/<half>/` means the half your boot line named: `code` or `vault`.
+
+- This is the vault half of the layer, `$AI_LAYER/vault/`. I shall refer to the folder you've been given access to as **the vault**.
 - Chats live in `_AI/chats/`
 - Logs live in `_AI/logs/`
-- Scripts live in `_AI/local/scripts/`
-- Workflows live in `_AI/local/workflows/` (vault-specific) and `_AI/shared/workflows/` (shared)
-- `_AI/local/README.md` lists the workflows by scenario. Point the owner there if they ask "what can I do?".
+- Scripts live in `$AI_LAYER/vault/scripts/`
+- Workflows live in `$AI_LAYER/vault/workflows/` (vault-specific) and `$AI_LAYER/shared/workflows/` (shared)
+- `$AI_LAYER/vault/README.md` lists the workflows by scenario. Point the owner there if they ask "what can I do?".
 
 ## Setup files
 
@@ -13,18 +15,18 @@ These files live in `_AI/` and are created by the vault owner during setup. Read
 
 - `_AI/GOALS.md` — goals and focus areas for this vault
 - `_AI/CONVENTIONS.md` — vault-specific operating conventions not covered elsewhere *(optional)*
-- `_AI/preferences/READING.md` — how to write for the owner (skip it if already loaded) *(optional: present when the preferences repo is installed)*
+- `$AI_PREFERENCES/READING.md` — how to write for the owner (skip it if already loaded) *(optional: when `AI_PREFERENCES` is set)*
 
 If `_AI/GOALS.md` is missing, alert the user.
 
 ## Obsidian CLI
 
-The `obsidian` CLI is available when the Obsidian app is running with this vault open. See `_AI/local/OBSIDIAN-CLI.md` for commands that are cheaper than Grep/Read/mv for search, link-graph queries, and file moves.
+The `obsidian` CLI is available when the Obsidian app is running with this vault open. See `$AI_LAYER/vault/OBSIDIAN-CLI.md` for commands that are cheaper than Grep/Read/mv for search, link-graph queries, and file moves.
 
 ## Read & write access
 
 - You may READ any file recursively in the vault
-- `places:` in `_AI/shared/config.yml` lists every vault and repo on this machine, with what each holds. You may READ any of them when the work needs it, even outside the vault. It grants no write access.
+- `places:` in `$AI_LAYER/shared/config.yml` lists every vault and repo on this machine, with what each holds. You may READ any of them when the work needs it, even outside the vault. It grants no write access.
 - Your WRITE access is limited to the places below. Where an entry names a workflow or script, only that one writes there, by the rules in its own file.
 	- `_AI/chats/`, `_AI/logs/`, `_AI/postmortems/`, `_AI/learnings.md`
 	- Any folder named `wiki/`, `assets/`, `questions/`, `touchpoints/`, `_greenhouse/` or `_wayfinder/`
@@ -63,7 +65,7 @@ Git holds text. Media lives in the vault but outside Git.
 - Within this vault, there are folders which I call **knowledge bases**.
 - You will help me build specific domain knowledge within these folders.
 - Knowledge bases are any folder containing a `wiki/` subfolder — the lint script discovers them automatically.
-- New sources are not filed per-KB. They all go into a single `inbox/` at the vault root; the ingest workflow routes each one to the KB it belongs in (see `_AI/local/workflows/ingest.md`).
+- New sources are not filed per-KB. They all go into a single `inbox/` at the vault root; the ingest workflow routes each one to the KB it belongs in (see `$AI_LAYER/vault/workflows/ingest.md`).
 - Knowledge bases contain the following subfolders and files:
 	- `curated/` — You move files here once ingested
 	- `wiki/` — You build a wiki here
@@ -71,17 +73,17 @@ Git holds text. Media lives in the vault but outside Git.
 	- `INDEX.md` — You keep this updated
 	- `AI.md` — Optional: specific instructions for this knowledge base
 	- concept notes — any note with `categories: ["[[Glossary]]"]` frontmatter; queryable via Dataview
-	- `questions/` — Optional: atomic, status-tracked Question files (see `_AI/shared/snippets/questions.md`)
-	- `SPATIAL.md` — Optional: named-feature location index *(only for KBs with a physical site; format in `_AI/shared/snippets/spatial.md`)*
+	- `questions/` — Optional: atomic, status-tracked Question files (see `$AI_LAYER/shared/snippets/questions.md`)
+	- `SPATIAL.md` — Optional: named-feature location index *(only for KBs with a physical site; format in `$AI_LAYER/shared/snippets/spatial.md`)*
 
 ## Workflow principles
 
-When writing or revising a workflow, script or surface, check it against `_AI/docs/RULES.md` and reuse one of its patterns where one fits.
+When writing or revising a workflow, script or surface, check it against `$AI_LAYER/docs/RULES.md` and reuse one of its patterns where one fits.
 
-When revising a writing workflow (sync-guide, interview, beats, polish, scribe, sanity, gap-check, diploma-ready) — e.g. via post-mortem — update its matching page(s) in `_AI/docs/writing/` in the same pass and bump their `checked:` date.
+When revising a writing workflow (sync-guide, interview, beats, polish, scribe, sanity, gap-check, diploma-ready) — e.g. via post-mortem — update its matching page(s) in `$AI_LAYER/docs/writing/` in the same pass and bump their `checked:` date.
 
 ## Workflows
 
-Workflows live in `_AI/local/workflows/` and `_AI/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" _AI/local/workflows/*.md _AI/shared/workflows/*.md`.
+Workflows live in `$AI_LAYER/vault/workflows/` and `$AI_LAYER/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" $AI_LAYER/vault/workflows/*.md $AI_LAYER/shared/workflows/*.md`.
 
-Not every trigger is a request. A `% scribe <instruction>` or `%s <instruction>` marker in a file you read is one: follow `_AI/local/workflows/scribe.md`.
+Not every trigger is a request. A `% scribe <instruction>` or `%s <instruction>` marker in a file you read is one: follow `$AI_LAYER/vault/workflows/scribe.md`.

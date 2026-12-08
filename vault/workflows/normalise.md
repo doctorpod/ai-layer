@@ -43,19 +43,19 @@ A page with one inbound link that comes from its own source, or a page whose bod
 
 ### 4. Full-prose source pages
 
-A per-source (or per-subject) summary page that carries its own narrative write-up instead of being a short pointer (`_AI/shared/snippets/wiki-page.md`). Distinct from #3: this is the source's own summary page, not a concept page — the fix is to redistribute its prose, not generalise it.
+A per-source (or per-subject) summary page that carries its own narrative write-up instead of being a short pointer (`$AI_LAYER/shared/snippets/wiki-page.md`). Distinct from #3: this is the source's own summary page, not a concept page — the fix is to redistribute its prose, not generalise it.
 
 - Propose converting it: move each claim onto the concept page it belongs to (creating or enriching per `wiki-page.md`'s sizing rules), and leave the source page as a pointer — summary, source link, and a bulleted list of the concept pages it fed.
 - Preserve citations on every claim that moves.
 
 ## Step 2: Apply, one at a time
 
-- Use the `obsidian` CLI for backlink queries where available (`_AI/local/OBSIDIAN-CLI.md`); otherwise grep the KB for `[[page-name]]`.
+- Use the `obsidian` CLI for backlink queries where available (`$AI_LAYER/vault/OBSIDIAN-CLI.md`); otherwise grep the KB for `[[page-name]]`.
 - Present one proposal. Wait for the user's decision. Apply it. Move on.
 - After applying a merge or split, update `INDEX.md` and fix every redirected wikilink in the same step — don't leave dangling links.
-- Respect the citation rules in `_AI/shared/snippets/wiki-page.md`: never blend two sources into one sentence when merging; keep footnotes intact and pointing at the right source.
+- Respect the citation rules in `$AI_LAYER/shared/snippets/wiki-page.md`: never blend two sources into one sentence when merging; keep footnotes intact and pointing at the right source.
 - Preserve the two-part page shape (durable idea, then `## Evidence`) on every page you touch.
 
 ## Step 3: Learnings
 
-Follow `_AI/shared/snippets/learnings.md`, substituting `NORMALISE` for `[WORKFLOW]`.
+Follow `$AI_LAYER/shared/snippets/learnings.md`, substituting `NORMALISE` for `[WORKFLOW]`.

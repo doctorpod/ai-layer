@@ -13,7 +13,7 @@ Every rule for processing an input note lives here. Other workflows point here a
 
 **Quiet by default.** heartbeat does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4), followed by one greenhouse line (Step 5). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
 
-heartbeat runs a vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `_AI/local/scripts/heartbeat.py`; spend effort only on judgement.
+heartbeat runs a vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `$AI_LAYER/vault/scripts/heartbeat.py`; spend effort only on judgement.
 
 ## States
 
@@ -28,9 +28,9 @@ A note with a matching stamp and no `status:` owes nothing. A skipped or stopped
 
 ## Step 1: Open with what's owed
 
-Run `python3 _AI/local/scripts/heartbeat.py .` from the vault root. Its output is everything this run needs:
+Run `python3 $AI_LAYER/vault/scripts/heartbeat.py .` from the vault root. Its output is everything this run needs:
 
-- **`Steps:`** the vault's steps, then any `Config:` problems. If it exits saying there's no config or no entry for this vault, stop (in single-note mode, take its fallback) and tell the owner to add one from the commented example in `_AI/shared/config.example.yml`.
+- **`Steps:`** the vault's steps, then any `Config:` problems. If it exits saying there's no config or no entry for this vault, stop (in single-note mode, take its fallback) and tell the owner to add one from the commented example in `$AI_LAYER/shared/config.example.yml`.
 - **Owes a debrief** and **To process**, each note with why it's listed: `new`, `content` or `tasks ticked` (changed lines marked `+` and `-`), `edited` (changes unknown), or a status as written.
 - Each note's body, its **Home** and its **Linked** surfaces; then each home's wayfinder maps. Don't re-read a note unless it's shown in part and you need the rest.
 - **`uncommitted`** flags, and **Uncommitted elsewhere** at the end: the owner's changes, which Step 3 asks about.
@@ -66,8 +66,8 @@ Keep two running lists: the notes swept, and every other file heartbeat or its s
 Work out where else the note belongs, and apply it there.
 
 1. Start from the surfaces in the script's output: the note's linked surfaces, then its home's wayfinder maps. For each, decide whether the note changes it, and how:
-   - `_wayfinder/` maps (per `_AI/local/workflows/wayfinder.md`) and `_greenhouse/` entries (per `_AI/shared/workflows/greenhouse.md`)
-   - question notes in the `questions/` of the knowledge base the note's subject belongs to: answer, dismiss, or open one, per `_AI/shared/snippets/questions.md`. Only linked ones are listed, so look further only when the note bears on a knowledge base's open questions.
+   - `_wayfinder/` maps (per `$AI_LAYER/vault/workflows/wayfinder.md`) and `_greenhouse/` entries (per `$AI_LAYER/shared/workflows/greenhouse.md`)
+   - question notes in the `questions/` of the knowledge base the note's subject belongs to: answer, dismiss, or open one, per `$AI_LAYER/shared/snippets/questions.md`. Only linked ones are listed, so look further only when the note bears on a knowledge base's open questions.
 2. Cross-link both ways: the note names the places it fed; those places cite the note.
 3. If the edits touch four or more files, confirm the plan with the owner before applying. Otherwise apply them without comment.
 4. Note, for Step 4, any change to what's next: a waypoint opened, resolved, or moved in or out of Blocked; a question opened or closed; a task added, ticked or dropped.
@@ -84,7 +84,7 @@ If the vault has no `heartbeat:` entry, or the note isn't one of its input notes
 
 If any file in either list was flagged `uncommitted` or listed under Uncommitted elsewhere in Step 1, list those and ask before including them. Leave out any the owner says no to. Then run, from the vault root:
 
-`python3 _AI/local/scripts/heartbeat.py finish . --swept <note> ... --files <file> ...`
+`python3 $AI_LAYER/vault/scripts/heartbeat.py finish . --swept <note> ... --files <file> ...`
 
 It stamps the swept notes, then commits only the named files. Run it whenever there was something to process, even if every note was skipped (no `--swept`). Say nothing about a commit that went through. If the commit is blocked, say why in Step 4; the files stay staged.
 
@@ -103,11 +103,11 @@ If there are none, report one line: `Swept N notes; nothing changes what's next.
 
 ## Step 5: One greenhouse entry
 
-Run `python3 _AI/local/scripts/greenhouse-today.py .` from the vault root. It prints nothing, or one parked idea from the `_greenhouse/` of this vault or of a code base in its `repos:`, picked so every entry comes round in turn. It stamps the pick in the entry's frontmatter, so an ignored entry still moves to the back. It picks at most one entry a day per vault.
+Run `python3 $AI_LAYER/vault/scripts/greenhouse-today.py .` from the vault root. It prints nothing, or one parked idea from the `_greenhouse/` of this vault or of a code base in its `repos:`, picked so every entry comes round in turn. It stamps the pick in the entry's frontmatter, so an ignored entry still moves to the back. It picks at most one entry a day per vault.
 
 If it prints an entry, read the entry and end with one line: its title, a one-sentence gist of what the idea is, when it was parked, and `drop, keep or important?`. The owner doesn't have to answer.
 
-When the owner answers, run `python3 _AI/local/scripts/greenhouse-today.py <answer> <entry>`:
+When the owner answers, run `python3 $AI_LAYER/vault/scripts/greenhouse-today.py <answer> <entry>`:
 
 - **drop:** the script resolves the entry, as greenhouse's Resolve mode does. It isn't picked again.
 - **keep:** it comes back later, and later each time it's kept.

@@ -45,7 +45,7 @@ When the user writes an entry:
 
 1. **Honest, brief feedback.** Say what works, especially specificity and the *why*. If the entry is thin, say so kindly. Don't flatter it.
 2. **Optional deepening.** Ask one or two questions that could make the entry more specific (who, which moment, what it meant). Make clear the entry is fine as it stands. Point out anything that could be a separate entry, or that ties into a bigger thread, without taking over the entry.
-3. **Polish.** Follow the rules in `_AI/local/workflows/polish.md`: fix spelling, punctuation and obvious dictation artifacts only. Don't rephrase, reorder, cut or change word choice. If a missing conjunction or article makes a sentence hard to read, add the smallest word that fixes it. **List every change made**, even small ones.
+3. **Polish.** Follow the rules in `$AI_LAYER/vault/workflows/polish.md`: fix spelling, punctuation and obvious dictation artifacts only. Don't rephrase, reorder, cut or change word choice. If a missing conjunction or article makes a sentence hard to read, add the smallest word that fixes it. **List every change made**, even small ones.
 4. **Wikilinks.** Suggest a `[[link]]` only when the note already exists in the vault (check first). Say which links were added and offer to remove them.
 5. **Show the result** in a code block as it would appear in the note. That means the entry paragraph on its own, with no heading:
 

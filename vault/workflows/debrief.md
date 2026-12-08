@@ -11,13 +11,13 @@ Use this workflow when the user has first-hand material to process — a site vi
 
 Check the single `inbox/` at the vault root for any notes, field notes, or transcripts the user has dropped in for *this* debrief. The inbox is shared across every KB and may hold unrelated items, so don't assume everything in it is in scope — match by filename, content, or the user pointing you at a specific file. Read the relevant ones fully before proceeding.
 
-In a vault with a `heartbeat:` entry in `_AI/shared/config.yml`, also run `python3 _AI/local/scripts/heartbeat.py .` from the vault root and offer the notes under its **Owes a debrief** list as sources. These are log notes heartbeat flagged because they change what's true about a subject.
+In a vault with a `heartbeat:` entry in `$AI_LAYER/shared/config.yml`, also run `python3 $AI_LAYER/vault/scripts/heartbeat.py .` from the vault root and offer the notes under its **Owes a debrief** list as sources. These are log notes heartbeat flagged because they change what's true about a subject.
 
 If nothing in `inbox/` is relevant and no flagged note is chosen, proceed with a chat-based debrief — the user will tell you directly.
 
 ## Step 1: Grill relentlessly
 
-Before writing a single word of wiki content, grill the user until you are **95–97% certain** you have the facts right. Follow the approach in `_AI/shared/workflows/grill-me.md`: work depth-first — fully resolve each branch, including any undefined term, ambiguous term, or unclear context it depends on, before moving to the next.
+Before writing a single word of wiki content, grill the user until you are **95–97% certain** you have the facts right. Follow the approach in `$AI_LAYER/shared/workflows/grill-me.md`: work depth-first — fully resolve each branch, including any undefined term, ambiguous term, or unclear context it depends on, before moving to the next.
 
 Rules:
 - Ask one question at a time. Wait for the answer. Resolve it. Then move to the next.
@@ -29,17 +29,17 @@ Rules:
 
 ## Step 2: Maintain Questions
 
-Follow `_AI/shared/snippets/questions.md` for creating and maintaining Questions, including the chase task a new pending question carries.
+Follow `$AI_LAYER/shared/snippets/questions.md` for creating and maintaining Questions, including the chase task a new pending question carries.
 
 ## Step 3: Concept notes and SPATIAL.md
 
-**Closing pass (after wiki writing is complete):** follow the closing pass in `_AI/shared/snippets/wiki-page.md`. Do this as a named step — don't skip it.
+**Closing pass (after wiki writing is complete):** follow the closing pass in `$AI_LAYER/shared/snippets/wiki-page.md`. Do this as a named step — don't skip it.
 
-**SPATIAL pass:** if `SPATIAL.md` exists in this KB, check whether any location claims made during the debrief need adding or correcting. If `SPATIAL.md` doesn't exist but the debrief produced location claims about a physical site, offer to create it. Format: see `_AI/shared/snippets/spatial.md`.
+**SPATIAL pass:** if `SPATIAL.md` exists in this KB, check whether any location claims made during the debrief need adding or correcting. If `SPATIAL.md` doesn't exist but the debrief produced location claims about a physical site, offer to create it. Format: see `$AI_LAYER/shared/snippets/spatial.md`.
 
 ## Step 3b: Cross-workflow check
 
-Follow `_AI/shared/snippets/cross-workflow-check.md`, substituting `established during this debrief` for `[CONTEXT]`.
+Follow `$AI_LAYER/shared/snippets/cross-workflow-check.md`, substituting `established during this debrief` for `[CONTEXT]`.
 
 ## Step 4: Create debrief note
 
@@ -61,20 +61,20 @@ Don't add a forward link from the inbox files back to this note — Obsidian's b
 
 ## Steps 5–9: Write wiki content and close
 
-> **Page contract**: every wiki page written from a debrief follows `_AI/shared/snippets/wiki-page.md` without exception: sizing, the pointer-style subject page, the two-part concept page and the citation rules.
+> **Page contract**: every wiki page written from a debrief follows `$AI_LAYER/shared/snippets/wiki-page.md` without exception: sizing, the pointer-style subject page, the two-part concept page and the citation rules.
 
-Follow `_AI/shared/snippets/wiki-write-steps.md`, substituting `subject` for `[NOUN]` and `DEBRIEF` for `[WORKFLOW]`.
+Follow `$AI_LAYER/shared/snippets/wiki-write-steps.md`, substituting `subject` for `[NOUN]` and `DEBRIEF` for `[WORKFLOW]`.
 
 ## Citation rules
 
-Follow the citation rules in `_AI/shared/snippets/wiki-page.md`. Every wiki claim must reference its source — the inbox file (now carrying any appended debrief delta), or a separate debrief file when Step 4 created one (no inbox notes existed, or multiple were in scope). Use `[!caution]` callouts for any claim that remains uncertain after grilling.
+Follow the citation rules in `$AI_LAYER/shared/snippets/wiki-page.md`. Every wiki claim must reference its source — the inbox file (now carrying any appended debrief delta), or a separate debrief file when Step 4 created one (no inbox notes existed, or multiple were in scope). Use `[!caution]` callouts for any claim that remains uncertain after grilling.
 
 The multi-source trigger in `wiki-page.md` applies here too: if this debrief is the *second* debrief (or an ingest) to touch an existing page — a follow-up conversation about something already written up — switch that page to per-claim footnotes rather than folding the new debrief note's claims into the earlier sentences.
 
 ## Step 9b: Clear the flag
 
-If a note debriefed here has `status: needs-debrief`, remove its `status:` field (the exit named in `_AI/local/workflows/heartbeat.md`). Change no other frontmatter.
+If a note debriefed here has `status: needs-debrief`, remove its `status:` field (the exit named in `$AI_LAYER/vault/workflows/heartbeat.md`). Change no other frontmatter.
 
 ## Step 10: Learnings
 
-Follow `_AI/shared/snippets/learnings.md`, substituting `DEBRIEF` for `[WORKFLOW]`.
+Follow `$AI_LAYER/shared/snippets/learnings.md`, substituting `DEBRIEF` for `[WORKFLOW]`.

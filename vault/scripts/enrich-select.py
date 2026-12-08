@@ -15,7 +15,7 @@ Two modes:
     Useful for surfacing patterns and insights from current + broader context.
 
 Usage:
-    python3 _AI/local/scripts/enrich-select.py [--mode enrich|dive] [--count N] [--days N]
+    python3 $AI_LAYER/vault/scripts/enrich-select.py [--mode enrich|dive] [--count N] [--days N]
 
 Options:
     --mode          enrich or dive (default: enrich)
@@ -31,20 +31,11 @@ import yaml
 import random
 import argparse
 from datetime import datetime, timedelta, date
-from pathlib import Path
+
+from target_root import find_target_root
 
 
-def _find_vault_root():
-    """Walk up from this file to find the vault root (directory containing CLAUDE.md)."""
-    d = Path(__file__).resolve().parent
-    while d != d.parent:
-        if (d / 'CLAUDE.md').exists():
-            return str(d)
-        d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
-
-
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 
 
 def parse_args():

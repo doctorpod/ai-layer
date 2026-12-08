@@ -8,11 +8,11 @@ sources:
 checked: 2026-12-08
 ---
 
-A portable AI workflow layer that installs into any project via symlink. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
+A portable AI workflow layer that any project finds through one environment variable, `AI_LAYER`. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
 
 Inspired by [Matt Pocock](https://www.mattpocock.com) - Thanks Matt!.
 
-**Where a file goes.** Followed by the assistant while it works: `vault/`, `code/` or `shared/`. Read while designing the layer or learning it: `docs/`. Facts about one vault or repo stay in that target's own `_AI/`, and the owner's personal preferences live in a separate preferences repo, linked in as `_AI/preferences`.
+**Where a file goes.** Followed by the assistant while it works: `vault/`, `code/` or `shared/`. Read while designing the layer or learning it: `docs/`. Facts about one vault or repo stay in that target's own `_AI/`, and the owner's personal preferences live in a separate preferences repo, found through `AI_PREFERENCES`.
 
 ---
 
@@ -86,12 +86,25 @@ Both contexts also include (from `shared/`):
 
 ---
 
+## Environment variables (once per machine)
+
+Add two lines to `~/.zshenv`, so every shell and tool sees them, then open a new shell:
+
+```bash
+export AI_LAYER="$HOME/Dev/ai-layer"
+export AI_PREFERENCES="$HOME/Dev/ai-preferences"
+```
+
+`AI_LAYER` is this repo. `AI_PREFERENCES` is the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` stops and prints these two lines if either variable is missing. Workflows write layer paths as `$AI_LAYER/...`. The first line of each `AI.md` tells the session to resolve both variables once, because the Read and Edit tools do not expand them. Scripts never read the variables: they find layer files from their own location, and the target from the working directory.
+
+---
+
 ## Install — coding repos
 
 Run from the root of your coding repo:
 
 ```bash
-bash ~/Dev/ai-layer/scripts/install-target.sh --code
+bash $AI_LAYER/scripts/install-target.sh --code
 ```
 
 Set up `_AI/delivery`, where the work folders live — a symlink into your vault, or a real folder for a repo with no vault home:
@@ -100,11 +113,11 @@ ln -s <vault>/<gig or project>/delivery _AI/delivery   # or: mkdir -p _AI/delive
 ```
 Gitignore `_AI/`, and add the vault folder to `additionalDirectories` in `.claude/settings.local.json`. Full setup: [`code/README.md`](code/README.md).
 
-> **Symlink vs copy:** The symlinks mean all your repos share one layer — updates propagate instantly. That's ideal for personal use. For shared team repos, copy the folders instead or use a git submodule.
+> **One layer for every repo:** every target reads the same working copy through `AI_LAYER`, so updates reach them all at once. That's ideal for personal use. For a shared team repo, point `AI_LAYER` at a copy or a git submodule instead.
 
-Make the AI boot file (e.g. `CLAUDE.md`) in your repo root:
+The install writes the AI boot file, `CLAUDE.md`, if the repo has none. If it has one, add this line to it:
 ```markdown
-See `_AI/local/AI.md` for project context and available workflows.
+Everything starts at $AI_LAYER/code/AI.md
 ```
 
 Create `_AI/OVERVIEW.md` — project description, architecture, key files, and anti-patterns.
@@ -126,20 +139,19 @@ Fill in this repo's line under `places:` in `shared/config.yml` (the install add
 Run from the root of your vault:
 
 ```bash
-bash ~/Dev/ai-layer/scripts/install-target.sh --vault
+bash $AI_LAYER/scripts/install-target.sh --vault
 ```
 
-Make the AI boot file (`CLAUDE.md` or `AGENTS.md`) in the vault root:
+The install writes the AI boot file, `CLAUDE.md`, if the vault has none. If it has one (or uses `AGENTS.md`), add this line to it:
 ```markdown
-See `_AI/local/AI.md` for vault context and available workflows.
+Everything starts at $AI_LAYER/vault/AI.md
 ```
 
 Create `_AI/GOALS.md` — the vault's purpose and focus areas.
 
-To block accidental commits of sensitive content, install the pre-commit hook:
+To block accidental commits of sensitive content, link the pre-commit hook:
 ```bash
-cp _AI/local/scripts/pre-commit-sensitivity-check.sh .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit
+ln -sf "$AI_LAYER/vault/scripts/pre-commit-sensitivity-check.sh" .git/hooks/pre-commit
 ```
 
 Fill in this vault's line under `places:` in `shared/config.yml` (the install adds it with a TODO).
@@ -151,13 +163,12 @@ Fill in this vault's line under `places:` in `shared/config.yml` (the install ad
 Some workflows need values specific to this machine, such as paths to notes outside the current vault. Copy the example and fill it in:
 
 ```bash
-cp ~/Dev/ai-layer/shared/config.example.yml ~/Dev/ai-layer/shared/config.yml
+cp "$AI_LAYER/shared/config.example.yml" "$AI_LAYER/shared/config.yml"
 ```
 
-`shared/config.yml` is git-ignored. Every install sees it at `_AI/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
+`shared/config.yml` is git-ignored. Every install reads it at `$AI_LAYER/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
 
-Two keys serve every session:
-- `preferences:` is the path to the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` links it into each target as `_AI/preferences`.
+One key serves every session:
 - `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test). Other keys name a place by its folder name alone, such as `repos:` in a `heartbeat:` entry, so each path is written once.
 
 ---
@@ -167,27 +178,27 @@ Two keys serve every session:
 Instead of relying on request matching against each workflow's `description:`, install native slash commands that delegate to the workflows:
 
 ```bash
-bash ~/Dev/ai-layer/scripts/install-skills.sh
+bash $AI_LAYER/scripts/install-skills.sh
 ```
 
-This scans `code/workflows/`, `vault/workflows/`, and `shared/workflows/` and writes skill stubs into `~/.claude/skills/`. It also writes `~/.claude/CLAUDE.md` as a one-line stub that loads the owner's `READING.md` from the preferences repo, so the reading rules apply in every session. It never overwrites a `CLAUDE.md` it didn't write. You get:
+This scans `code/workflows/`, `vault/workflows/`, and `shared/workflows/` and writes skill stubs into `~/.claude/skills/`. It also writes `~/.claude/CLAUDE.md` as a one-line stub that loads the owner's `READING.md` from the preferences repo, (from `AI_PREFERENCES`), so the reading rules apply in every session. It never overwrites a `CLAUDE.md` it didn't write. You get:
 
 | Skill | Routes to |
 |-------|-----------|
-| `/grill-me` | `_AI/shared/workflows/grill-me.md` |
-| `/rubber-duck` | `_AI/shared/workflows/rubber-duck.md` |
-| `/readback` | `_AI/shared/workflows/readback.md` |
-| `/validate-ai-setup` | `_AI/shared/workflows/validate-ai-setup.md` |
-| `/create-plan` | `_AI/local/workflows/create-plan.md` |
-| `/execute-plan` | `_AI/local/workflows/execute-plan.md` |
-| `/review` | `_AI/local/workflows/review.md` |
-| `/ingest` | `_AI/local/workflows/ingest.md` |
-| `/lint` | `_AI/local/workflows/lint.md` |
-| `/normalise` | `_AI/local/workflows/normalise.md` |
-| `/connect` | `_AI/local/workflows/connect.md` |
-| `/debrief` | `_AI/local/workflows/debrief.md` |
-| `/sync-guide` | `_AI/local/workflows/sync-guide.md` |
-| `/gap-check` | `_AI/local/workflows/gap-check.md` |
-| `/fetch` | `_AI/local/workflows/fetch.md` |
+| `/grill-me` | `$AI_LAYER/shared/workflows/grill-me.md` |
+| `/rubber-duck` | `$AI_LAYER/shared/workflows/rubber-duck.md` |
+| `/readback` | `$AI_LAYER/shared/workflows/readback.md` |
+| `/validate-ai-setup` | `$AI_LAYER/shared/workflows/validate-ai-setup.md` |
+| `/create-plan` | `$AI_LAYER/code/workflows/create-plan.md` |
+| `/execute-plan` | `$AI_LAYER/code/workflows/execute-plan.md` |
+| `/review` | `$AI_LAYER/code/workflows/review.md` |
+| `/ingest` | `$AI_LAYER/vault/workflows/ingest.md` |
+| `/lint` | `$AI_LAYER/vault/workflows/lint.md` |
+| `/normalise` | `$AI_LAYER/vault/workflows/normalise.md` |
+| `/connect` | `$AI_LAYER/vault/workflows/connect.md` |
+| `/debrief` | `$AI_LAYER/vault/workflows/debrief.md` |
+| `/sync-guide` | `$AI_LAYER/vault/workflows/sync-guide.md` |
+| `/gap-check` | `$AI_LAYER/vault/workflows/gap-check.md` |
+| `/fetch` | `$AI_LAYER/vault/workflows/fetch.md` |
 
-Skills are thin wrappers — all logic stays in the workflow files. Context-specific skills resolve via `_AI/local` (which symlinks to either `code/` or `vault/` depending on the target). Shared skills resolve via `_AI/shared`.
+Skills are thin wrappers — all logic stays in the workflow files. Each stub holds the absolute path of its workflow file in this repo.
