@@ -23,6 +23,9 @@ compass:
 #   cutoff  notes dated before this are never swept.
 #   steps   what runs on each note, in order: `propagate` (heartbeat's own step,
 #           which updates the tracking surfaces) or a vault workflow's exact name.
+#   repos   optional: the code bases that belong to this vault, by folder name.
+#           Each must match exactly one entry in places: below, which holds
+#           the path. heartbeat shows parked ideas from their _greenhouse/ too.
 #
 # heartbeat:
 #   ~/path/to/log-vault:
@@ -31,6 +34,7 @@ compass:
 #       - "reports/YYYY-MM-DD*.md"
 #     cutoff: 2026-11-10
 #     steps: [propagate, sweep-tasks]
+#     repos: [api-repo]
 #   ~/path/to/journal-vault:
 #     inputs: "journal/YYYY-MM-DD.md"
 #     cutoff: 2026-11-10

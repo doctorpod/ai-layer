@@ -11,7 +11,7 @@ Input notes are what makes things change in a vault: log notes, or journal notes
 
 Every rule for processing an input note lives here. Other workflows point here and keep no copy.
 
-**Quiet by default.** heartbeat does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
+**Quiet by default.** heartbeat does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4), followed by one greenhouse line (Step 5). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
 
 heartbeat runs a vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `_AI/local/scripts/heartbeat.py`; spend effort only on judgement.
 
@@ -37,7 +37,7 @@ Run `python3 _AI/local/scripts/heartbeat.py .` from the vault root. Its output i
 
 If the debrief pile isn't empty, open with one line naming the notes in it, so parked work is seen on every run. Don't start on the debriefs: a debrief is the owner's call, run separately.
 
-If there's nothing to process, say so in one line (after the debrief line, if any) and stop: no finish, no further report.
+If there's nothing to process, say so in one line (after the debrief line, if any), then go to Step 5: no finish, no report.
 
 ## Step 2: Work through each note
 
@@ -76,7 +76,7 @@ Work out where else the note belongs, and apply it there.
 
 ## Single-note mode
 
-Given one note ("minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4.
+Given one note ("minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4. Skip Step 5.
 
 If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `sweep-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
 
@@ -100,3 +100,17 @@ Report only changes to next actions, one line each, each with a link to where it
 - a blocked commit, and why
 
 If there are none, report one line: `Swept N notes; nothing changes what's next.` Never list the files touched or the notes swept one by one.
+
+## Step 5: One greenhouse entry
+
+Run `python3 _AI/local/scripts/greenhouse-today.py .` from the vault root. It prints nothing, or one parked idea from the `_greenhouse/` of this vault or of a code base in its `repos:`, picked so every entry comes round in turn. It stamps the pick in the entry's frontmatter, so an ignored entry still moves to the back. It picks at most one entry a day per vault.
+
+If it prints an entry, read the entry and end with one line: its title, a one-sentence gist of what the idea is, when it was parked, and `drop, keep or important?`. The owner doesn't have to answer.
+
+When the owner answers, run `python3 _AI/local/scripts/greenhouse-today.py <answer> <entry>`:
+
+- **drop:** the script resolves the entry, as greenhouse's Resolve mode does. It isn't picked again.
+- **keep:** it comes back later, and later each time it's kept.
+- **important:** it comes back sooner. From the second time, the script says so: offer to chart it with `wayfinder`, which starts its thread.
+
+Don't commit the entry's change: it may be in a code base's repo, not this vault's.
