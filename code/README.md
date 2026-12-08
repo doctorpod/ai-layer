@@ -45,6 +45,7 @@ How a change moves from a ticket to merged PRs in a code repo, and which workflo
 1. Install the layer: `bash $AI_LAYER/scripts/install-target.sh --code`. It needs `AI_LAYER` and `AI_PREFERENCES` set (see the main README), and writes the boot line `Everything starts at $AI_LAYER/code/AI.md` into `CLAUDE.md`.
 2. Link the delivery folder: `ln -s <vault>/<gig or project>/delivery _AI/delivery`, and make sure `delivery/work/` exists in the vault. For a repo with no vault home, create a real folder instead: `mkdir -p _AI/delivery/work`.
 3. Gitignore it: `_AI/` (or at least `_AI/delivery`) in `.gitignore`.
+   - **`CLAUDE.md`:** in your own repos, commit it, so a fresh clone finds the layer. In a client repo, add it to `.git/info/exclude`, not `.gitignore`: the boot line names a private layer, and a committed ignore line would show it.
 4. Let Claude Code reach the vault folder: add it to `additionalDirectories` in `.claude/settings.local.json`:
    ```json
    { "permissions": { "additionalDirectories": ["<vault>/<gig or project>/delivery"] } }
