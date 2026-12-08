@@ -2,7 +2,7 @@
 sources:
   - vault/workflows
   - shared/workflows
-checked: 2026-12-07
+checked: 2026-12-08
 ---
 
 # Vault Workflows
@@ -22,7 +22,7 @@ Grouped by what you're trying to do, this is your map of the AI workflows availa
 | **Debrief** | You have first-hand material — a site visit, a conversation, a memory, a thought you've worked out. Accuracy is paramount; the source is you. |
 | **Ingest** | You've dropped something external into the vault-root `inbox/` — an article, transcript, YouTube video, book extract, or web-stub. Ingest routes it to the right KB. |
 | **Capture log note** | You just want something logged to today's dated note — no wiki processing, no classification, just written down. |
-| **Heartbeat** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, and commits only what the run touched. It works quietly: it speaks to ask you something, then reports only what changed about what to do next. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `heartbeat:` in `_AI/shared/config.yml`. |
+| **Heartbeat** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, and commits only what the run touched. It works quietly: it speaks to ask you something, then reports only what changed about what to do next. Last, it shows one parked greenhouse idea from any home, picked so the whole greenhouse comes round in turn. Answer drop, keep or important, or ignore it: important ones come back sooner, kept ones later. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `heartbeat:` in `_AI/shared/config.yml`. |
 | **Minute** | A logistics or status change — "John moved the meeting to Wednesday" — that you want applied now. A shortcut: captures a log note, then runs heartbeat on just that note. |
 
 Debrief vs. capture-log-note is a judgment call: first-hand material you want fully processed into wiki pages goes through debrief; a quick note-to-self goes through capture-log-note. `minute` captures through capture-log-note, then has heartbeat propagate the change across the tracking surfaces — which stops at the wiki, which stays debrief-only.

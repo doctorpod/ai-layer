@@ -5,7 +5,7 @@ sources:
   - shared/workflows
   - scripts
   - shared/config.example.yml
-checked: 2026-12-07
+checked: 2026-12-08
 ---
 
 A portable AI workflow layer that installs into any project via symlink. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
@@ -53,7 +53,7 @@ Drop the `vault/` layer into any Obsidian vault and get:
 **Tracking and planning**
 - **Capture log note** — file content as a dated log note in the right gig log folder
 - **Minute** — log a change and run heartbeat on it straight away
-- **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, and commit
+- **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, and commit; then show one parked greenhouse idea to drop, keep or mark important
 - **Wayfinder** — map a too-big project into a destination and small decisions worked through across sessions
 - **Sweep tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
 
@@ -73,7 +73,7 @@ Both contexts also include (from `shared/`):
 - **Grill me** — relentless interrogation that captures decisions into a durable ADR-style record
 - **Rubber duck** — talk a problem through with honest, brief pushback
 - **Readback** — check your own explanation against the evidence until it's right
-- **Greenhouse** — park early-stage ideas for later review
+- **Greenhouse** — park early-stage ideas for later review (heartbeat brings one back each day)
 - **Validate AI setup** — check the AI layer is correctly installed
 
 ---
@@ -158,7 +158,7 @@ cp ~/Dev/ai-layer/shared/config.example.yml ~/Dev/ai-layer/shared/config.yml
 
 Two keys serve every session:
 - `preferences:` is the path to the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` links it into each target as `_AI/preferences`.
-- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test).
+- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `greenhouse-today.py` also reads it to find each home's `_greenhouse/`, and keeps its own record in `shared/greenhouse.log` (git-ignored) beside the config. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test).
 
 ---
 

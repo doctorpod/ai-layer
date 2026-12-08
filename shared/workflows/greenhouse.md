@@ -38,6 +38,8 @@ Use when an idea comes up that's worth keeping but not worth acting on right now
 
 Use when the user asks to review the greenhouse, or as a closing step of a broader review.
 
+`heartbeat` also shows one entry a day, from every home, and records the owner's drop, keep or important (its Step 5). Review is the whole-folder pass.
+
 1. Read all entries in `_greenhouse/`.
 2. Summarize in chat: title + one-line gist per entry. Flag any that look resolved by since-completed work, or stale enough to be worth pruning.
 3. Invite the user to resolve, prune, or promote any item: charting it as a wayfinder map (vault) or a plan (code) starts the thread.
