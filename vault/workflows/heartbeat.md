@@ -103,9 +103,9 @@ If there are none, report one line: `Swept N notes; nothing changes what's next.
 
 ## Step 5: One greenhouse entry
 
-Run `python3 _AI/local/scripts/greenhouse-today.py`. It prints nothing, or one parked idea from any home's `_greenhouse/`, picked so the whole greenhouse comes round in turn. It records the pick, so an ignored entry still moves to the back.
+Run `python3 _AI/local/scripts/greenhouse-today.py .` from the vault root. It prints nothing, or one parked idea from the `_greenhouse/` of this vault or of a code base in its `repos:`, picked so every entry comes round in turn. It stamps the pick in the entry's frontmatter, so an ignored entry still moves to the back. It picks at most one entry a day per vault.
 
-If it prints an entry, read the entry and end with one line: its title, a one-sentence gist of what the idea is, when it was parked, and `drop, keep or important?`. The owner doesn't have to answer. Running heartbeat again the same day shows the same entry until it's answered.
+If it prints an entry, read the entry and end with one line: its title, a one-sentence gist of what the idea is, when it was parked, and `drop, keep or important?`. The owner doesn't have to answer.
 
 When the owner answers, run `python3 _AI/local/scripts/greenhouse-today.py <answer> <entry>`:
 
@@ -113,4 +113,4 @@ When the owner answers, run `python3 _AI/local/scripts/greenhouse-today.py <answ
 - **keep:** it comes back later, and later each time it's kept.
 - **important:** it comes back sooner. From the second time, the script says so: offer to chart it with `wayfinder`, which starts its thread.
 
-Don't commit the entry's change: it's in its home's repo, not necessarily this vault's.
+Don't commit the entry's change: it may be in a code base's repo, not this vault's.

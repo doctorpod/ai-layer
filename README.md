@@ -158,7 +158,7 @@ cp ~/Dev/ai-layer/shared/config.example.yml ~/Dev/ai-layer/shared/config.yml
 
 Two keys serve every session:
 - `preferences:` is the path to the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` links it into each target as `_AI/preferences`.
-- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `greenhouse-today.py` also reads it to find each home's `_greenhouse/`, and keeps its own record in `shared/greenhouse.log` (git-ignored) beside the config. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test).
+- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test). Other keys name a place by its folder name alone, such as `repos:` in a `heartbeat:` entry, so each path is written once.
 
 ---
 

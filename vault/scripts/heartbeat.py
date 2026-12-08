@@ -21,6 +21,12 @@ shared/config.yml, keyed by its root folder:
 A step is `propagate` (heartbeat's own) or the name of a vault workflow. It
 can't be `minute`: that's a shortcut that runs heartbeat on one note.
 
+An entry may also list `repos`: the code bases that belong to the vault, each
+by its folder name, looked up in the config's `places:` (so each path is written
+once). greenhouse-today.py reads it.
+
+        repos: [mapferret, sun-survey]
+
 `inputs` is one pattern or a list of them. A note is an input if any pattern
 matches it, so a vault can take in more than one shape of note, such as log
 notes and a script's dated reports:
@@ -230,6 +236,26 @@ def config_entry_for(vault_root, config):
         if Path(str(key)).expanduser().resolve() == root:
             return entry if entry is not None else {}
     return None
+
+
+def repo_paths(config, entry):
+    """(paths, problems) for the entry's `repos:`: each name matched to the one place with that folder name."""
+    names = (entry or {}).get("repos") if isinstance(entry, dict) else None
+    if names is None:
+        return [], []
+    if not isinstance(names, list):
+        return [], ["repos must be a list of folder names from places:"]
+    places = (config or {}).get("places")
+    places = [Path(str(k)).expanduser() for k in places] if isinstance(places, dict) else []
+    paths, problems = [], []
+    for name in names:
+        found = [p for p in places if p.name == str(name)]
+        if len(found) == 1:
+            paths.append(found[0])
+        else:
+            problems.append("repo '%s' %s" % (name, "isn't in places:" if not found
+                                              else "matches more than one place"))
+    return paths, problems
 
 
 def vault_files(root):
@@ -602,6 +628,7 @@ def config_problems(config, workflows=WORKFLOWS, vault=None):
         problem = entry_problem(entry)
         if problem:
             out.append("heartbeat: %s: %s" % (key, problem))
+        out += ["heartbeat: %s: %s" % (key, p) for p in repo_paths(config, entry)[1]]
         if isinstance(entry, dict):
             steps = entry.get("steps")
             for step in steps if isinstance(steps, list) else [steps] if steps else []:
