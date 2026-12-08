@@ -13,17 +13,17 @@ Each source in the vault-root `inbox/` that the user means is checked, talked th
 
 - **The sources:** files in the single vault-root `inbox/`, which has no KB of its own. A file tagged `web-stub` is a pointer: fetch its `url` and treat the page as the source.
 - **The KBs:** each KB's `INDEX.md`, to find where a source belongs. A user-named KB, or a stub's `kb:` field, is a strong hint, still checked for fit.
-- **The page contract:** `_AI/shared/snippets/wiki-page.md`, and the order of writing in `_AI/shared/snippets/wiki-write-steps.md` (substitute `source` for `[NOUN]`, `INGEST` for `[WORKFLOW]`).
+- **The page contract:** `$AI_LAYER/shared/snippets/wiki-page.md`, and the order of writing in `$AI_LAYER/shared/snippets/wiki-write-steps.md` (substitute `source` for `[NOUN]`, `INGEST` for `[WORKFLOW]`).
 
 ## Output contract
 
 - **A routing for each source**, agreed before any is processed. The anchor KB is the one whose scope covers the source's strongest claim. When several sources wait, list them with a proposed KB each and confirm. If a source fits no KB, say so: it may need a new KB (the user's call) or not belong in the wiki at all.
 - **A conversation before any writing:** the key takeaways first, then the open items one at a time, each resolved before the next.
   - **First-person sources** (transcripts, field notes, meetings the user was at): uncertain claims, such as misheard names, unclear numbers and garbled context.
-  - **External sources:** gaps the user may know about (who someone is, whether a status has changed). A gap a public search could settle gets a web search, with the result shown for the user to confirm. Only a gap that's private, or that search can't settle, becomes a `[!caution]` callout or a Question (`_AI/shared/snippets/questions.md`).
+  - **External sources:** gaps the user may know about (who someone is, whether a status has changed). A gap a public search could settle gets a web search, with the result shown for the user to confirm. Only a gap that's private, or that search can't settle, becomes a `[!caution]` callout or a Question (`$AI_LAYER/shared/snippets/questions.md`).
   - **Load-bearing claims of an external source** (figures, cause and effect, anything a decision might rest on): checked against arithmetic and physics, against existing wiki pages, and against the rest of the source. A claim that fails is raised one at a time with the working, marked as the assistant's check. The user chooses to drop it, write it flagged, or search for an independent figure.
 - **Wiki pages** to the contract in `wiki-page.md`, in the order of `wiki-write-steps.md`, then its closing pass. One source often touches 10–15 pages. The source page goes in the anchor KB. Concept pages go in whichever KB owns the concept, and every touched KB's `INDEX.md` is updated. Use full-path wikilinks only where a filename clashes across KBs.
-- **The cross-workflow check** (`_AI/shared/snippets/cross-workflow-check.md`, with `in this source` for `[CONTEXT]`), then **learnings** (`_AI/shared/snippets/learnings.md`, with `INGEST`).
+- **The cross-workflow check** (`$AI_LAYER/shared/snippets/cross-workflow-check.md`, with `in this source` for `[CONTEXT]`), then **learnings** (`$AI_LAYER/shared/snippets/learnings.md`, with `INGEST`).
 
 ## Must-nots
 

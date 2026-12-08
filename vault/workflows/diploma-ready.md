@@ -5,7 +5,7 @@ description: Check a permaculture design's output doc against the Diploma design
 
 # Diploma-Ready Workflow
 
-Use this workflow when the user wants to know whether a design (a piece-folder — `brief.md` / `guide/` / `output.md`, see `_AI/shared/snippets/piece-folder.md`) would likely pass tutor assessment, before showing it to a tutor.
+Use this workflow when the user wants to know whether a design (a piece-folder — `brief.md` / `guide/` / `output.md`, see `$AI_LAYER/shared/snippets/piece-folder.md`) would likely pass tutor assessment, before showing it to a tutor.
 
 ## The rule
 
@@ -86,7 +86,7 @@ Chat response only, by default. Shape the report as the **Individual Design Asse
 
 **Worth reading**: any pages from Step 6, next to the gap they relate to (omit if none)
 
-If the user asks to capture the findings (e.g. as a log note, or as new Questions for gaps needing input from someone else — see `_AI/shared/snippets/questions.md`), do that on request — not automatically.
+If the user asks to capture the findings (e.g. as a log note, or as new Questions for gaps needing input from someone else — see `$AI_LAYER/shared/snippets/questions.md`), do that on request — not automatically.
 
 ## Step 8: Rubric currency
 

@@ -1,1 +1,1 @@
-See `_AI/local/AI.md` for project context and available workflows.
+Everything starts at $AI_LAYER/code/AI.md

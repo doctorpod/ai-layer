@@ -3,7 +3,7 @@ tags: [ai-layer-docs]
 sources:
   - vault/workflows/interview.md
   - shared/snippets/piece-folder.md
-checked: 2026-11-16
+checked: 2026-12-08
 ---
 
 # interview workflow
@@ -71,4 +71,4 @@ In thread 2, `02 the wet corner surprise`, you say you first noticed the wet cor
 ## Related
 
 - [[interview thread]] · [[interview timeline]] · [[triage log]] · [[gathered note]]
-- Workflow file: `_AI/local/workflows/interview.md`
+- Workflow file: `$AI_LAYER/vault/workflows/interview.md`

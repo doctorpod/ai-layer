@@ -56,9 +56,9 @@ sources come and go.
 - [[related-concept]]
 ```
 
-- **Write the idea as a standalone article, not a source summary.** Wrong: *"In this talk, Tolle explains that the ego loves its problems…"* Right: *"The ego maintains itself through problems…"* Someone who has never seen the source should find the page worth landing on cold. Generic doesn't mean short: one idea, unpacked in full. Follow `_AI/local/STYLE.md`.
+- **Write the idea as a standalone article, not a source summary.** Wrong: *"In this talk, Tolle explains that the ego loves its problems…"* Right: *"The ego maintains itself through problems…"* Someone who has never seen the source should find the page worth landing on cold. Generic doesn't mean short: one idea, unpacked in full. Follow `$AI_LAYER/vault/STYLE.md`.
 - **The two parts check each other.** Evidence with no idea above it is source-shaped. An idea with no Evidence is unsupported.
-- **Images:** for a concrete concept (a named diagram, building, map, tool or species), search Wikimedia Commons for a JPG or PNG, at most 2–3 searches. Save it to `<kb>/assets/<page-name>.<ext>`, run `python3 _AI/local/scripts/normalize-image.py` on it, and embed it after the `---` divider. Skip abstract concepts, and never force a poor image.
+- **Images:** for a concrete concept (a named diagram, building, map, tool or species), search Wikimedia Commons for a JPG or PNG, at most 2–3 searches. Save it to `<kb>/assets/<page-name>.<ext>`, run `python3 $AI_LAYER/vault/scripts/normalize-image.py` on it, and embed it after the `---` divider. Skip abstract concepts, and never force a poor image.
 
 ## Citations
 
@@ -97,12 +97,12 @@ Use it for a **source conflict**, a claim with **no source**, **uncertain source
   ---
   ```
 
-A sentence the assistant writes itself to bridge a gap, from no source at all, follows `_AI/shared/snippets/surmise.md` instead.
+A sentence the assistant writes itself to bridge a gap, from no source at all, follows `$AI_LAYER/shared/snippets/surmise.md` instead.
 
 ## Closing pass
 
 After the pages are written:
 
 - **Glossary.** For each term or named concept in the pages just written that could stand as a glossary entry, look for a note by that name (`obsidian file file="<term>"` where the CLI exists). Has `categories: ["[[Glossary]]"]`: skip. Exists without it: propose adding it. Missing: propose a new note. Propose one at a time and wait. A new note is named for the term (lowercase with spaces; acronyms uppercase), with `categories: ["[[Glossary]]"]`, `tags: [ai-generated]`, an italic one-sentence definition, then optional detail. Add `aliases` only for genuine synonyms.
-- **SPATIAL.** If the material makes location claims, check `SPATIAL.md` (format: `_AI/shared/snippets/spatial.md`), or offer to create one for a physical site that has none.
+- **SPATIAL.** If the material makes location claims, check `SPATIAL.md` (format: `$AI_LAYER/shared/snippets/spatial.md`), or offer to create one for a physical site that has none.
 - **Sizing review**, for each page created or touched in this pass only (a back-catalogue sweep is `normalise`'s job). List its inbound links. Links that point to it for clearly different reasons: propose a split. One link, from its own source page: propose merging it into a broader parent. Propose one at a time and wait.

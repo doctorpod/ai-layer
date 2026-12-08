@@ -26,7 +26,7 @@ The owner knows the few structural problems in the diff that are worth fixing, r
 - **Contracts that hide the real invariant.** Casts, `any`, needless optionality, silent fallbacks. Make illegal states unrepresentable.
 - **Needless sequencing or half-applied updates**, where the cleaner structure is obvious.
 - **The smell baseline** (Fowler, *Refactoring* ch. 3), each a judgement call, suppressed where a repo standard endorses it or tooling enforces it: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest.
-- **A break of `_AI/docs/RULES.md`**, for changes to this layer or anything built on its patterns.
+- **A break of `$AI_LAYER/docs/RULES.md`**, for changes to this layer or anything built on its patterns.
 
 ## Output contract
 

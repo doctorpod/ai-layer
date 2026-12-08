@@ -73,4 +73,4 @@ The markers and the repeated "the wet corner" are gone, and "its" is now "it's".
 ## Related
 
 - [[polish marker]] · [[scribe marker]]
-- Workflow file: `_AI/local/workflows/polish.md`
+- Workflow file: `$AI_LAYER/vault/workflows/polish.md`

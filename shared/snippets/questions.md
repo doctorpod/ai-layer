@@ -37,7 +37,7 @@ tags:
 
 ## Creating a Question
 
-1. **Scan first** — run `python3 _AI/local/scripts/list-questions.py <questions-folder>` to see all existing Questions in scope with their status/opened/updated in one pass. Do not create a duplicate; if an existing open Question already covers the gap, reuse it instead.
+1. **Scan first** — run `python3 $AI_LAYER/vault/scripts/list-questions.py <questions-folder>` to see all existing Questions in scope with their status/opened/updated in one pass. Do not create a duplicate; if an existing open Question already covers the gap, reuse it instead.
 2. **Create the note** — write the question prose and its chase task under `## Question`, and set `status: pending`.
 
 ## Closing a Question

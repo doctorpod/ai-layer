@@ -4,7 +4,7 @@ sources:
   - vault/workflows/diploma-ready.md
   - vault/workflows/interview.md
   - vault/workflows/gap-check.md
-checked: 2026-12-06
+checked: 2026-12-08
 ---
 
 # assessment rubric

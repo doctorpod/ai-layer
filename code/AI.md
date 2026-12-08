@@ -1,8 +1,10 @@
-Read `_AI/OVERVIEW.md` first. This will give you an overview of the project. If it's missing, alert the user.
+**Once per session, first:** run `echo $AI_LAYER $AI_PREFERENCES`. Read every `$AI_LAYER/` and `$AI_PREFERENCES/` path in the layer against the result, because the Read and Edit tools do not expand variables. In a shared file, `$AI_LAYER/<half>/` means the half your boot line named: `code` or `vault`.
 
-Also read `_AI/preferences/CODEX.md` (the owner's coding preferences) and `_AI/preferences/READING.md` (how to write for the owner; skip it if already loaded). If `_AI/preferences` is missing, proceed without them.
+Next, read `_AI/OVERVIEW.md`. This will give you an overview of the project. If it's missing, alert the user.
 
-To look beyond this repo, see `places:` in `_AI/shared/config.yml`: every vault and repo on this machine, with what each holds. Browse them read-only unless asked.
+Also read `$AI_PREFERENCES/CODEX.md` (the owner's coding preferences) and `$AI_PREFERENCES/READING.md` (how to write for the owner; skip it if already loaded). If `AI_PREFERENCES` is not set, proceed without them.
+
+To look beyond this repo, see `places:` in `$AI_LAYER/shared/config.yml`: every vault and repo on this machine, with what each holds. Browse them read-only unless asked.
 
 ## Never leak `_AI/` into shipped code
 
@@ -10,7 +12,7 @@ To look beyond this repo, see `places:` in `_AI/shared/config.yml`: every vault 
 
 ## Workflow principles
 
-When writing or revising a workflow, script or surface, check it against `_AI/docs/RULES.md` and reuse one of its patterns where one fits.
+When writing or revising a workflow, script or surface, check it against `$AI_LAYER/docs/RULES.md` and reuse one of its patterns where one fits.
 
 ## Work folders
 
@@ -38,12 +40,12 @@ _AI/delivery/
   2. Otherwise, split the current branch name on `/` and match the segments case-insensitively against the folder names in `_AI/delivery/work/`. Use it if exactly one folder matches.
   3. Otherwise, list the folders and ask.
 - **Wikilink rule.** A `[[X]]` in a work folder that names a ticket resolves to `_AI/delivery/tickets/X.md`. Don't resolve any other wikilink on your own.
-- **Slice template.** Use `_AI/delivery/templates/slice.md` if it exists, else `_AI/local/templates/slice.md`.
+- **Slice template.** Use `_AI/delivery/templates/slice.md` if it exists, else `$AI_LAYER/code/templates/slice.md`.
 - **Slice state** runs `planned → in progress → PR open → merged`. Workflows only ever set `planned` (when creating a slice) and `in progress` (when implementing one: `execute-plan`, or `qa-failure` for a fix slice); the rest is the owner's, through the slice's checklist.
-- **If `_AI/delivery/work/` doesn't exist**, stop and point the user to the setup in `_AI/local/README.md` (and `validate-ai-setup`). There is no fallback location.
+- **If `_AI/delivery/work/` doesn't exist**, stop and point the user to the setup in `$AI_LAYER/code/README.md` (and `validate-ai-setup`). There is no fallback location.
 
 ## Workflows
 
-Workflows live in `_AI/local/workflows/` and `_AI/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" _AI/local/workflows/*.md _AI/shared/workflows/*.md`.
+Workflows live in `$AI_LAYER/code/workflows/` and `$AI_LAYER/shared/workflows/`. Each file's `description:` frontmatter says what it's for and when to use it. When a request matches one, read and follow that file. If your harness hasn't listed them, find the match with `grep -H "^description:" $AI_LAYER/code/workflows/*.md $AI_LAYER/shared/workflows/*.md`.
 
 A workflow that says it needs a **fresh context** (execute-plan, review, qa-failure): if this session already holds plan creation or implementation work, stop and tell the user to start a new session first.

@@ -12,7 +12,7 @@ Read this when you design or revise a workflow, script or surface. A design may 
 - **Bending is a signal.** If a design seems to need to bend a rule, stop and discuss the rule with the owner. Don't quietly weaken it.
 - **It improves as the layer is used.** A shape that works in a second place becomes a pattern here. When `post-mortem` finds a root cause, it sharpens a rule here or adds one.
 
-This is the layer-facing side of the owner's own commandments for using AI, kept in the owner's preferences repo as `COMMANDMENTS.md` (`_AI/preferences/COMMANDMENTS.md` where installed).
+This is the layer-facing side of the owner's own commandments for using AI, kept in the owner's preferences repo as `COMMANDMENTS.md` (`$AI_PREFERENCES/COMMANDMENTS.md` where installed).
 
 ---
 
@@ -56,5 +56,5 @@ Shapes that have worked in more than one place. Check these first when designing
 
 ## Where things live
 
-- **By scope:** facts about one vault or repo go in its own `_AI/`. The owner's preferences go in the preferences repo (`_AI/preferences/`). Everything else goes in this layer. Nothing lives only in a tool-specific location such as `~/.claude/`: that gets an installed stub.
+- **By scope:** facts about one vault or repo go in its own `_AI/`. The owner's preferences go in the preferences repo (`$AI_PREFERENCES/`). Everything else goes in this layer. Nothing lives only in a tool-specific location such as `~/.claude/`: that gets an installed stub.
 - **Inside the layer, by when it's read:** followed while working goes in `vault/`, `code/` or `shared/`. Read while designing or learning goes in `docs/`.

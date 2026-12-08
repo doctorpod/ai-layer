@@ -87,16 +87,16 @@ for dir in "$SKILLS_DEST"/*/; do
 done
 
 # Global instruction file: a stub that loads the owner's reading rules from the
-# preferences repo (`preferences:` in shared/config.yml). The source stays in
+# preferences repo (AI_PREFERENCES, set in ~/.zshenv). The source stays in
 # that repo; this file is only ever an installed pointer, so it's overwritten
-# only when it is one of ours.
+# only when it is one of ours. The harness does not expand variables in an
+# import, so the stub holds the path itself, with ~ for the home folder.
 GLOBAL_STUB="$HOME/.claude/CLAUDE.md"
 STUB_MARK="<!-- Installed by ai-layer/scripts/install-skills.sh. Edit the source it loads, not this file. -->"
-CONFIG="$REPO_ROOT/shared/config.yml"
-PREFERENCES=""
-[[ -f "$CONFIG" ]] && PREFERENCES="$(sed -n 's/^preferences:[[:space:]]*//p' "$CONFIG" | head -1)"
+TILDE="~"
+PREFERENCES="${AI_PREFERENCES/#"$HOME"/$TILDE}"
 if [[ -z "$PREFERENCES" ]]; then
-  echo "Skipped: $GLOBAL_STUB (no \`preferences:\` in shared/config.yml)"
+  echo "Skipped: $GLOBAL_STUB (AI_PREFERENCES is not set; see ~/.zshenv)"
 elif [[ -f "$GLOBAL_STUB" ]] && ! grep -qF "$STUB_MARK" "$GLOBAL_STUB"; then
   echo "Skipped: $GLOBAL_STUB exists and wasn't written by this script. Add this line to it by hand:"
   echo "  @$PREFERENCES/READING.md"

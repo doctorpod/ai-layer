@@ -13,7 +13,7 @@ Synthesize a `plan.md` and its slice notes from captured decision files. The pla
 
 ## Step 0: Resolve the work folder
 
-Resolve the work folder (see **Work folders** in `_AI/local/AI.md`). Then read what's in it:
+Resolve the work folder (see **Work folders** in `$AI_LAYER/code/AI.md`). Then read what's in it:
 
 - **If `DECISIONS.md` is present**, read it. Also read the glossary named by the pointer line at the top of `DECISIONS.md` (tolerate its absence — the user may have chosen "none").
 - **If `DECISIONS.md` is absent**, synthesize from the current conversation context. If context is thin, suggest running `grill-me` first to capture decisions before proceeding.
@@ -84,7 +84,7 @@ The approved slice list, in order. One line each: `NN name` — repo — depends
 
 For each approved slice, create `slices/NN name.md` in the work folder, numbered from `01` in the approved order.
 
-Start from the slice template (see **Work folders** in `_AI/local/AI.md`). Copy it as-is and fill its frontmatter: `repo`, `depends-on` (the names of the slices it depends on, empty if none), `state: planned`, `link` left empty, `plan` a quoted wikilink to the plan, path-qualified because every work folder has a `plan.md`: `plan: "[[work/<key>/plan|plan]]"`. Everything above the template's horizontal rule comes from the template.
+Start from the slice template (see **Work folders** in `$AI_LAYER/code/AI.md`). Copy it as-is and fill its frontmatter: `repo`, `depends-on` (the names of the slices it depends on, empty if none), `state: planned`, `link` left empty, `plan` a quoted wikilink to the plan, path-qualified because every work folder has a `plan.md`: `plan: "[[work/<key>/plan|plan]]"`. Everything above the template's horizontal rule comes from the template.
 
 Below the rule, write the slice's blueprint:
 

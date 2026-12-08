@@ -14,7 +14,7 @@ Relentlessly interview me about every aspect of this plan, one question at a tim
 
 ## In a code project: start from the work folder
 
-Before the first question, resolve the work folder (see **Work folders** in `_AI/local/AI.md`). If none matches, the user can name a new key instead; that folder is created lazily, on the first qualifying decision.
+Before the first question, resolve the work folder (see **Work folders** in `$AI_LAYER/<half>/AI.md`). If none matches, the user can name a new key instead; that folder is created lazily, on the first qualifying decision.
 
 If the folder exists, read its `init.md`, and the ticket via the wikilink rule when init has `ticket:`. Grill on the gaps between them — what the ticket and the owner's framing leave unsaid or leave in tension.
 

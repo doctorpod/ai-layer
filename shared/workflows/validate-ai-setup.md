@@ -13,12 +13,14 @@ Check that the AI layer is correctly installed in this project.
 
 ## Steps
 
-1. Run from the project root:
+1. Run from the project root. `<half>` is `code` or `vault`, as the project's `CLAUDE.md` names it:
 
 ```bash
-bash _AI/local/scripts/validate-ai-setup.sh
+bash $AI_LAYER/<half>/scripts/validate-ai-setup.sh
 ```
 
 2. Present the output to the user as-is.
+
+The script checks that `AI_LAYER` is set and that the boot file names the right `AI.md`. It also checks the target's own `_AI/` files, and warns about old `_AI/` layer symlinks and a missing `AI_PREFERENCES`.
 
 3. If any required checks fail, stop — do not proceed with other workflows until the setup is valid. Optional items (marked `!`) are safe to skip.

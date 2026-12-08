@@ -13,7 +13,7 @@ One slice of a plan is implemented, every validation gate it names has passed, a
 
 ## Inputs
 
-- **The slice:** in the work folder's `slices/`, found by number, name or path ("Execute plan CVT-358 02"). Resolve the work folder as **Work folders** in `_AI/local/AI.md` says. If the slice is ambiguous or not named, list the slices with their `state` and ask.
+- **The slice:** in the work folder's `slices/`, found by number, name or path ("Execute plan CVT-358 02"). Resolve the work folder as **Work folders** in `$AI_LAYER/code/AI.md` says. If the slice is ambiguous or not named, list the slices with their `state` and ask.
 - **Its context:** read `plan.md` and the slice in full before changing anything, then `_AI/OVERVIEW.md` and every file the plan's context section names. Use the project's real files for its patterns, not training knowledge: the plan was written against this codebase, and its conventions win.
 - **The gate commands:** `_AI/VALIDATION.md`.
 

@@ -4,6 +4,6 @@ Before treating the gap as a surmise, make the same externally-verifiable-vs-pri
 
 If it is a surmise:
 
-1. Using the Question convention in `_AI/shared/snippets/questions.md`, find or create the relevant Question — `pending` if newly created.
+1. Using the Question convention in `$AI_LAYER/shared/snippets/questions.md`, find or create the relevant Question — `pending` if newly created.
 2. Write the inferential sentence as normal prose in the wiki page, immediately followed by its inline wikilink: `...claim.[[Qn - slug|Qn]]`. Not a footnote, not a `[!caution]` callout.
 3. Set that Question's `status` to `surmised`.

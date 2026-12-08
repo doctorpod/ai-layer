@@ -10,7 +10,7 @@ Review the implementation of a slice against its blueprint before raising a PR.
 ## Usage
 
 ```
-Follow the workflow in _AI/local/workflows/review.md for slice [NN] of [key]
+Follow the workflow in $AI_LAYER/code/workflows/review.md for slice [NN] of [key]
 ```
 
 Run in a **fresh context** after execution is complete.
@@ -29,7 +29,7 @@ Read it in full.
 
 ### 2. Read the slice and the plan
 
-Resolve the work folder (see **Work folders** in `_AI/local/AI.md`), then the slice in its `slices/` folder (by number, name or path; ask if ambiguous). Read the slice in full. Hold its success criteria and implementation steps in mind while reviewing the diff.
+Resolve the work folder (see **Work folders** in `$AI_LAYER/code/AI.md`), then the slice in its `slices/` folder (by number, name or path; ask if ambiguous). Read the slice in full. Hold its success criteria and implementation steps in mind while reviewing the diff.
 
 Also read `plan.md` and `DECISIONS.md` from the work folder, tolerating the absence of `DECISIONS.md`.
 

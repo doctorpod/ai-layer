@@ -34,7 +34,7 @@ When one deliverable is assembled from several parts (e.g. a client document plu
 - **Must haves** — key points that must appear
 - **Must nots** — things to avoid
 - **Format** — structure or framework the piece follows, if any (e.g. "headed sections loosely following GOBRADIMET")
-- **Outline** — required if `Format` names a structured framework: the resolved list of section headings, each tagged with its position in that framework. Omit entirely for freeform pieces. See `_AI/local/workflows/sync-guide.md`, which reads this to know what sections to build.
+- **Outline** — required if `Format` names a structured framework: the resolved list of section headings, each tagged with its position in that framework. Omit entirely for freeform pieces. See `$AI_LAYER/vault/workflows/sync-guide.md`, which reads this to know what sections to build.
 
 The user writes this. A workflow may help draft it on request — by asking questions or tidying rough notes into these fields — but does not own it.
 
@@ -60,7 +60,7 @@ coverage:
 - `coverage` is left blank on creation and written only by `gap-check`. The blank line must be there: `gap-check`'s script only replaces an existing `coverage:` line.
 - The body, and any fields beyond these five (e.g. `tags`, `date`, `thread`), belong to the gatherer. Consumers read the note's whole body as its content.
 
-Current gatherers: `_AI/local/workflows/sync-guide.md` (extracts quotes from vault sources) and `_AI/local/workflows/interview.md` (elicits verbatim answers from the writer).
+Current gatherers: `$AI_LAYER/vault/workflows/sync-guide.md` (extracts quotes from vault sources) and `$AI_LAYER/vault/workflows/interview.md` (elicits verbatim answers from the writer).
 
 ## Location
 
@@ -81,5 +81,5 @@ last_updated: YYYY-MM-DD
 
 Some workflows keep additional working files inside the piece-folder beyond the four above. These aren't part of the core convention — see the owning workflow for format and lifecycle.
 
-- `triaged.md` — an append-only log of inputs a gatherer has finished with. Shared by both gatherers, each with its own line format and each reading only its own lines: `_AI/local/workflows/sync-guide.md` lists the `curated/` files it's considered; `_AI/local/workflows/interview.md` lists the threads it's closed or dropped.
-- `timeline.md` — dated evidence mined from the record, which `_AI/local/workflows/interview.md` checks answers against. Evidence, not gathered material: it lives beside `brief.md`, not in `guide/`, and nothing reads it as a note.
+- `triaged.md` — an append-only log of inputs a gatherer has finished with. Shared by both gatherers, each with its own line format and each reading only its own lines: `$AI_LAYER/vault/workflows/sync-guide.md` lists the `curated/` files it's considered; `$AI_LAYER/vault/workflows/interview.md` lists the threads it's closed or dropped.
+- `timeline.md` — dated evidence mined from the record, which `$AI_LAYER/vault/workflows/interview.md` checks answers against. Evidence, not gathered material: it lives beside `brief.md`, not in `guide/`, and nothing reads it as a note.

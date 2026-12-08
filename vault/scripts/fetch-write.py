@@ -13,16 +13,16 @@ at the top of the response automatically. The response file then contains only
 the body. If --heading is omitted, the response must include the heading itself.
 
 Usage:
-    python3 _AI/local/scripts/fetch-write.py /path/to/response.md --heading "<tool> (<model>)"
-    python3 _AI/local/scripts/fetch-write.py /path/to/response.md  # response includes heading
-    echo "body text" | python3 _AI/local/scripts/fetch-write.py --heading "<tool> (<model>)"
+    python3 $AI_LAYER/vault/scripts/fetch-write.py /path/to/response.md --heading "<tool> (<model>)"
+    python3 $AI_LAYER/vault/scripts/fetch-write.py /path/to/response.md  # response includes heading
+    echo "body text" | python3 $AI_LAYER/vault/scripts/fetch-write.py --heading "<tool> (<model>)"
 
 Example workflow (heading injected by script):
     cat > /tmp/response.md << 'RESPONSE'
     Your response body here...
     RESPONSE
 
-    python3 _AI/local/scripts/fetch-write.py /tmp/response.md --heading "<tool> (<model>)"
+    python3 $AI_LAYER/vault/scripts/fetch-write.py /tmp/response.md --heading "<tool> (<model>)"
 """
 
 import os
@@ -31,18 +31,10 @@ import argparse
 from datetime import datetime
 from pathlib import Path
 
-
-def _find_vault_root():
-    """Walk up from this file to find the vault root (directory containing CLAUDE.md)."""
-    d = Path(__file__).parent
-    while d != d.parent:
-        if (d / 'CLAUDE.md').exists():
-            return str(d)
-        d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
+from target_root import find_target_root
 
 
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 CHAT_DIR = os.path.join(VAULT_ROOT, "_AI", "chats")
 
 

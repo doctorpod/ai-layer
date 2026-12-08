@@ -6,30 +6,21 @@ Sets enriched to today's date. If the note has no frontmatter, adds a minimal
 frontmatter block. If frontmatter exists, updates or inserts the enriched field.
 
 Usage:
-    python3 _AI/local/scripts/set-enriched.py <note-path>
+    python3 $AI_LAYER/vault/scripts/set-enriched.py <note-path>
 
 Example:
-    python3 _AI/local/scripts/set-enriched.py "gigs/2022-06-MoJ/lib/2024/My note.md"
+    python3 $AI_LAYER/vault/scripts/set-enriched.py "gigs/2022-06-MoJ/lib/2024/My note.md"
 """
 
 import os
 import sys
 import yaml
 from datetime import date
-from pathlib import Path
+
+from target_root import find_target_root
 
 
-def _find_vault_root():
-    """Walk up from this file to find the vault root (directory containing CLAUDE.md)."""
-    d = Path(__file__).resolve().parent
-    while d != d.parent:
-        if (d / 'CLAUDE.md').exists():
-            return str(d)
-        d = d.parent
-    raise RuntimeError(f"Could not find vault root — no CLAUDE.md found above {__file__}")
-
-
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 
 
 def main():

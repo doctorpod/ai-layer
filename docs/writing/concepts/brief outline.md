@@ -5,7 +5,7 @@ sources:
   - vault/workflows/sync-guide.md
   - vault/workflows/interview.md
   - vault/workflows/diploma-ready.md
-checked: 2026-11-16
+checked: 2026-12-08
 ---
 
 # brief outline

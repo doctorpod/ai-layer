@@ -2,7 +2,7 @@
 tags: [ai-layer-docs]
 sources:
   - vault/workflows/sanity.md
-checked: 2026-12-05
+checked: 2026-12-08
 ---
 
 # sanity workflow
@@ -57,4 +57,4 @@ It doesn't touch the file. You fix both yourself.
 ## Related
 
 - [[output draft]] · [[scribe marker]]
-- Workflow file: `_AI/local/workflows/sanity.md`
+- Workflow file: `$AI_LAYER/vault/workflows/sanity.md`

@@ -4,7 +4,7 @@ sources:
   - vault/workflows/gap-check.md
   - vault/scripts/write-coverage.py
   - vault/scripts/check-assets.py
-checked: 2026-12-06
+checked: 2026-12-08
 ---
 
 # gap-check workflow
@@ -30,7 +30,7 @@ checked: 2026-12-06
 
 ## What it writes
 
-The `coverage` field on each note it checked, on every run, whether or not you ask. It uses one script call (`_AI/local/scripts/write-coverage.py`) and writes no other field.
+The `coverage` field on each note it checked, on every run, whether or not you ask. It uses one script call (`$AI_LAYER/vault/scripts/write-coverage.py`) and writes no other field.
 
 ## What it never touches
 
@@ -44,7 +44,7 @@ The `coverage` field on each note it checked, on every run, whether or not you a
 
 1. **Target and reference.** Usually `output.md` against its `guide/`.
 2. **Compare.** For each non-rejected note, it judges the note's whole body against the target: `full`, `thin` or `missing`. That judgement is independent of the note's `status`.
-3. **Assets.** It runs `_AI/local/scripts/check-assets.py`, which flags any file in `assets/` whose filename doesn't appear in the target. A miss is a strong hint, not proof, because the draft might describe an image without naming the file. Before reporting a flagged file, it glances through the target for a mention of it by description.
+3. **Assets.** It runs `$AI_LAYER/vault/scripts/check-assets.py`, which flags any file in `assets/` whose filename doesn't appear in the target. A miss is a strong hint, not proof, because the draft might describe an image without naming the file. Before reporting a flagged file, it glances through the target for a mention of it by description.
 4. **Report**, in chat. There are two short lists: notes that are `thin` or `missing`, and unreferenced assets. It also flags any `pending` note that came back `full`, which may mean you forgot to mark it `used`. Where a gap points at a passage, it cites the line number. There's no score.
 5. **Record** every verdict to `coverage`.
 
@@ -68,4 +68,4 @@ It writes `coverage: thin`, `coverage: missing` and `coverage: full` onto those 
 ## Related
 
 - [[coverage verdict]] · [[gathered note]] · [[guide view]]
-- Workflow file: `_AI/local/workflows/gap-check.md`
+- Workflow file: `$AI_LAYER/vault/workflows/gap-check.md`
