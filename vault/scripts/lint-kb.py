@@ -23,13 +23,9 @@ import re
 import sys
 from pathlib import Path
 
-def _find_vault_root():
-    for p in [Path.cwd(), *Path.cwd().parents]:
-        if (p / '_AI').is_dir():
-            return p
-    raise RuntimeError("Vault root not found — run from within the vault directory")
+from target_root import find_target_root
 
-VAULT_ROOT = _find_vault_root()
+VAULT_ROOT = find_target_root()
 
 REQUIRED_FIELDS = ['**Summary**', '**Sources**', '**Last updated**']
 
