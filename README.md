@@ -95,7 +95,7 @@ export AI_LAYER="$HOME/Dev/ai-layer"
 export AI_PREFERENCES="$HOME/Dev/ai-preferences"
 ```
 
-`AI_LAYER` is this repo. `AI_PREFERENCES` is the owner's preferences repo (reading rules, coding preferences, voice, commandments). Workflows write layer paths as `$AI_LAYER/...`. The first line of each `AI.md` tells the session to resolve both variables once, because the Read and Edit tools do not expand them. Scripts never read the variables: they find layer files from their own location, and the target from the working directory.
+`AI_LAYER` is this repo. `AI_PREFERENCES` is the owner's preferences repo (reading rules, coding preferences, voice, commandments). `install-target.sh` stops and prints these two lines if either variable is missing. Workflows write layer paths as `$AI_LAYER/...`. The first line of each `AI.md` tells the session to resolve both variables once, because the Read and Edit tools do not expand them. Scripts never read the variables: they find layer files from their own location, and the target from the working directory.
 
 ---
 
