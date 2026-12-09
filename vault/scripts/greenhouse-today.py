@@ -11,8 +11,8 @@ into view and the owner can rank it with one word, or ignore it.
 Entries
   Every .md file in the vault's own _greenhouse/ and in the _greenhouse/ of
   each code base in its heartbeat entry's `repos:` (folder names looked up in
-  `places:`; see heartbeat.py). An entry with a line starting "> **Resolved**"
-  (greenhouse's Resolve mode) is never picked.
+  `places:`; see heartbeat.py). An entry with `status: resolved` is never
+  picked. The entry fields are defined once, in greenhouse.md's Note format.
 
 State, in each entry's frontmatter
   surfaced  the last day it was shown
@@ -24,9 +24,9 @@ State, in each entry's frontmatter
       important   today + 14 days
       keep        today + 84 days, or twice the last gap if the latest
                   answer was keep too, at most 365
-      drop        no due: the entry is resolved, prepending
-                  "> **Resolved** by heartbeat: dropped <date>." as
-                  greenhouse's Resolve mode does
+      drop        no new due: the entry is resolved as greenhouse's
+                  Resolve mode does, with status set to resolved and a
+                  "## Resolved" section appended to say why
   A second important in a row prints a reminder to offer charting the entry
   as a wayfinder map.
 
@@ -47,7 +47,7 @@ from vaultyaml import read_note, set_field, split_frontmatter
 FOLDER = "_greenhouse"
 ANSWERS = ("keep", "important", "drop")
 FIRST_GAP, IMPORTANT_GAP, KEEP_GAP, MAX_GAP = 42, 14, 84, 365
-RESOLVED = re.compile(r"^> \*\*Resolved\*\*", re.M)
+RESOLVED = "resolved"
 
 
 def as_date(value):
@@ -68,9 +68,12 @@ def entries(root, config, entry):
     for place in [root] + repo_paths(config, entry)[0]:
         folder = place / FOLDER
         if folder.is_dir():
-            found += [p.resolve() for p in sorted(folder.glob("*.md"))
-                      if not RESOLVED.search(p.read_text(encoding="utf-8"))]
+            found += [p.resolve() for p in sorted(folder.glob("*.md")) if not is_resolved(read_note(p)[0])]
     return found
+
+
+def is_resolved(fm):
+    return str(fm.get("status") or "").strip().lower() == RESOLVED
 
 
 def parked(path):
@@ -127,11 +130,9 @@ def answer(today, word, name):
         sys.exit("greenhouse-today: %s isn't a greenhouse entry" % name)
     fm = read_note(path)[0]
     if word == "drop":
-        text = path.read_text(encoding="utf-8")
-        raw, body = split_frontmatter(text)
-        head = text[:len(text) - len(body)] + "\n" if raw is not None else ""
-        path.write_text(head + "> **Resolved** by heartbeat: dropped %s.\n\n" % today + body.lstrip("\n"),
-                        encoding="utf-8")
+        text = set_field(path.read_text(encoding="utf-8"), "status", RESOLVED)
+        text = text.rstrip("\n") + "\n\n## Resolved\n\nDropped in heartbeat on %s.\n" % today
+        path.write_text(text, encoding="utf-8")
         return "Dropped: %s is resolved." % path
     if word == "important":
         new_gap = IMPORTANT_GAP

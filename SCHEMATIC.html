@@ -281,7 +281,7 @@ const INFO = {
   'hb-commit': W('ext', 'git commit "heartbeat: N notes, M files"', 'Made by heartbeat.py finish, last: only the files the run touched, staged by name, never git add -A. Asks before including files that were already uncommitted. Never skips the pre-commit hook. Skipped outside a git repo.'),
   'hb-front': W('script', 'heartbeat.py finish', 'Stamps the swept notes, then makes the commit.'),
   's-way': W('file', '<home>/_wayfinder/<thing>/map.md', 'Wayfinder maps: a destination plus waypoints. An Open waypoint is a - [ ] line, so Tasks queries list it.'),
-  's-green': W('file', '<home>/_greenhouse/', 'Ideas you like and want, deliberately not now.'),
+  's-green': W('file', '<home>/_greenhouse/', 'Ideas you like and want, deliberately not now. One note per idea, categories: [[Greenhouse]], status: parked or resolved. Fields in shared/workflows/greenhouse.md.'),
   's-q': W('file', '<kb>/questions/', 'Atomic question notes: pending (live, its chase task shows in Tasks queries) → surmised / confirmed / rejected / dismissed. Rules in shared/snippets/questions.md.'),
   's-tasks': W('file', '- [ ] task lines', 'In any note. A task linking to a thread joins it; one with no link is dangling. sweep-tasks may only append a thread link, Expected by:, Waiting on:, Blocked by:, a 📅 date, or mark it done/dropped.'),
   'h-reads': W('file', 'what Tasks queries read', 'Every - [ ] and - [/] line, live: tasks in meeting and log notes, open waypoints in wayfinder maps, ticket and slice checklists, question chase tasks. Nothing is generated.'),
