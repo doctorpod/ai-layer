@@ -2,7 +2,7 @@
 sources:
   - vault/workflows
   - shared/workflows
-checked: 2026-12-08
+checked: 2026-12-09
 ---
 
 # Vault Workflows

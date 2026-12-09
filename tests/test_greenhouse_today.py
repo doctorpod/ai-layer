@@ -37,7 +37,7 @@ class Greenhouse(unittest.TestCase):
         self.old = self.entry(self.vault, "old.md", "# Parked: Old idea\n\nWhat it is.\n")
         self.commit("2026-01-10")
         self.newer = self.entry(self.vault, "newer.md", "---\ntags: [x]\n---\n# Newer idea\n")
-        self.entry(self.vault, "done.md", "> **Resolved** by a plan.\n\n# Done idea\n")
+        self.entry(self.vault, "done.md", "---\nstatus: resolved\n---\n# Done idea\n\n## Resolved\n\nBy a plan.\n")
         self.commit("2026-03-01")
         self.untitled = self.entry(self.plain, "untitled-thing.md", "No heading here.\n")
         os.utime(self.untitled, (1772366400, 1772366400))  # 2026-03-01, midday UTC
@@ -153,16 +153,17 @@ class Answer(Greenhouse):
     def test_drop_resolves_the_entry_and_it_is_never_picked_again(self):
         self.run_script()
         self.assertEqual(self.run_script("drop", str(self.old)), "Dropped: %s is resolved.\n" % self.old)
-        text = self.old.read_text(encoding="utf-8")
-        self.assertTrue(text.endswith("---\n> **Resolved** by heartbeat: dropped 2026-12-08.\n\n"
-                                      "# Parked: Old idea\n\nWhat it is.\n"), text)
+        self.assertEqual(self.old.read_text(encoding="utf-8"),
+                         "---\nsurfaced: 2026-12-08\ndue: 2027-01-19\nstatus: resolved\n---\n# Parked: Old idea\n\n"
+                         "What it is.\n\n## Resolved\n\nDropped in heartbeat on 2026-12-08.\n")
         for day in ("2027-02-01", "2027-02-02", "2027-02-03"):
             self.assertNotIn(str(self.old), self.run_script(now=day))
 
-    def test_drop_keeps_frontmatter_first(self):
+    def test_drop_keeps_other_frontmatter(self):
         self.run_script("drop", str(self.newer))
         self.assertEqual(self.newer.read_text(encoding="utf-8"),
-                         "---\ntags: [x]\n---\n> **Resolved** by heartbeat: dropped 2026-12-08.\n\n# Newer idea\n")
+                         "---\ntags: [x]\nstatus: resolved\n---\n# Newer idea\n\n"
+                         "## Resolved\n\nDropped in heartbeat on 2026-12-08.\n")
 
     def test_entry_outside_a_greenhouse_is_refused(self):
         r = subprocess.run([sys.executable, str(SCRIPT), "keep", str(self.config)], capture_output=True, text=True)
