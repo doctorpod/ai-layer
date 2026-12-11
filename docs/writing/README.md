@@ -5,12 +5,13 @@ sources:
   - vault/workflows/interview.md
   - vault/workflows/beats.md
   - vault/workflows/polish.md
+  - vault/workflows/tighten.md
   - vault/workflows/scribe.md
   - vault/workflows/sanity.md
   - vault/workflows/gap-check.md
   - vault/workflows/diploma-ready.md
   - shared/snippets/piece-folder.md
-checked: 2026-12-08
+checked: 2026-12-11
 ---
 
 # Writing workflows
@@ -66,6 +67,7 @@ Before writing a section:
 You write `output.md`, typing or dictating. Mark notes `used` as you draw on them. Along the way:
 
 - [[polish workflow|polish]] cleans up dictated text inside a [[polish marker]], fixing spelling and punctuation and never your meaning.
+- [[tighten workflow|tighten]] does what polish does to dictated text, and also asks you about garbled words and splits run-on sentences.
 - [[scribe workflow|scribe]] answers an instruction you leave in a [[scribe marker]], right beside the prose: "does this justify the swale?"
 
 ### 5. Check
@@ -84,6 +86,7 @@ The stages above are a typical order, not a fixed one. The tools never call each
 
 - **[[sync-guide workflow|sync-guide]] or [[interview workflow|interview]]?** Is the material in your knowledge bases, or in your head? Either way, the notes come out the same shape.
 - **[[polish workflow|polish]] or [[scribe workflow|scribe]]?** polish does one fixed job, cleaning your text, and strips its markers. scribe does whatever you ask and keeps its marker. Both work on any file, not just a piece.
+- **[[polish workflow|polish]] or [[tighten workflow|tighten]]?** Typed text gets polish. Dictated text with garbles or run-on sentences gets tighten.
 - **[[polish workflow|polish]] or [[sanity workflow|sanity]]?** polish fixes how the text is written and never comments on content. sanity comments on content and never touches the text.
 - **[[gap-check workflow|gap-check]] or [[diploma-ready workflow|diploma-ready]]?** gap-check asks whether the draft covers the guide, and records coverage. diploma-ready asks whether it would pass a tutor, gives a verdict, and writes nothing.
 

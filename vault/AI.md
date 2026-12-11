@@ -80,7 +80,7 @@ Git holds text. Media lives in the vault but outside Git.
 
 When writing or revising a workflow, script or surface, check it against `$AI_LAYER/docs/RULES.md` and reuse one of its patterns where one fits.
 
-When revising a writing workflow (sync-guide, interview, beats, polish, scribe, sanity, gap-check, diploma-ready) — e.g. via post-mortem — update its matching page(s) in `$AI_LAYER/docs/writing/` in the same pass and bump their `checked:` date.
+When revising a writing workflow (sync-guide, interview, beats, polish, tighten, scribe, sanity, gap-check, diploma-ready) — e.g. via post-mortem — update its matching page(s) in `$AI_LAYER/docs/writing/` in the same pass and bump their `checked:` date.
 
 ## Workflows
 
