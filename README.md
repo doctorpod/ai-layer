@@ -5,7 +5,7 @@ sources:
   - shared/workflows
   - scripts
   - shared/config.example.yml
-checked: 2026-12-09
+checked: 2026-12-11
 ---
 
 A portable AI workflow layer that any project finds through one environment variable, `AI_LAYER`. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.

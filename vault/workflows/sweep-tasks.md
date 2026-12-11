@@ -14,7 +14,7 @@ Tasks stay in the note where they were written. This workflow only appends plain
 
 | Part | Meaning |
 |---|---|
-| link to a thread note | the thread the task joins: a wayfinder map (by alias), or a ticket (by alias, such as `[[CVT-344]]`, joining its work folder). No thread link makes it a dangling task. |
+| link to a thread note | the thread the task joins: a wayfinder map (by alias), a ticket (by alias, such as `[[CVT-344]]`, joining its work folder), or a project note (`categories:` including `[[Projects]]`, by name). No thread link makes it a dangling task. |
 | `Expected by: [[person]]` | someone is expecting this from the owner, whether they asked or the owner offered. Only a link counts: "expected by Friday" is ordinary text. |
 | `Waiting on: [[person]]` | the task waits on someone else. |
 | `Blocked by: [[note]]` | the task can't start until that note's `status:` means done. Only notes can block a task. |
@@ -27,12 +27,12 @@ A note's `status:` means **parked** when it's `inactive`, `backlog`, `parked` or
 ## Step 1: Find the dangling tasks
 
 - **Scope:** the note the user named. Read the note itself.
-- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map or a ticket). Skip notes whose tasks are out of play: a parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder (`delivery/work/`), whose checkboxes are internal. A heartbeat input note is never skipped for its `status:`, which there records what heartbeat still owes the note.
+- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map, a ticket or a project note). Skip notes whose tasks are out of play: a parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder (`delivery/work/`), whose checkboxes are internal. A heartbeat input note is never skipped for its `status:`, which there records what heartbeat still owes the note.
 - None found: say so in one line and stop.
 
 ## Step 2: Know the threads
 
-Find the live threads the tasks might belong to, so each can be matched to a thread and duplicates spotted: the wayfinder maps (`**/_wayfinder/*/map.md`, by alias), and the tickets and work folders (by ticket alias, such as `[[CVT-344]]`). Read their open waypoints and checklists for duplicates.
+Find the live threads the tasks might belong to, so each can be matched to a thread and duplicates spotted: the wayfinder maps (`**/_wayfinder/*/map.md`, by alias), the tickets and work folders (by ticket alias, such as `[[CVT-344]]`), and the project notes (`categories:` including `[[Projects]]`, by name) whose `status:` isn't parked or done. Read their open waypoints, checklists and tasks for duplicates.
 
 ## Step 3: Propose, all at once
 

@@ -31,7 +31,7 @@ tags:
 
 `pending` and `surmised` are open; the other three are closed.
 
-**Chase task**: each open Question (`pending` or `surmised`) carries exactly one task line under `## Question`, saying who to ask and what ("- [ ] Ask Stephen who Anne is"). Link it to a thread (a wayfinder map or a ticket) where one fits. Chasing it is a task, so it shows in the owner's Tasks plugin queries. When the Question closes, tick the chase task (or mark it `[-]` if `dismissed`), so it leaves those queries. When the answer comes, it's logged in a log note, and `debrief` carries it into the wiki.
+**Chase task**: each open Question (`pending` or `surmised`) carries exactly one task line under `## Question`, saying who to ask and what ("- [ ] Ask Stephen who Anne is"). Link it to a thread (a wayfinder map, a ticket or a project note) where one fits. Chasing it is a task, so it shows in the owner's Tasks plugin queries. When the Question closes, tick the chase task (or mark it `[-]` if `dismissed`), so it leaves those queries. When the answer comes, it's logged in a log note, and `debrief` carries it into the wiki.
 
 **Inline reference**: a piped wikilink shortens the display form — `[[Qn - <slug>|Qn]]`. No `aliases:` frontmatter needed.
 
