@@ -40,12 +40,12 @@ compass:
 #       - "YYYY-MM-DD *.md"
 #       - "reports/YYYY-MM-DD*.md"
 #     cutoff: 2026-11-10
-#     steps: [propagate, sweep-tasks]
+#     steps: [propagate, enrich-tasks]
 #     repos: [api-repo]
 #   ~/path/to/journal-vault:
 #     inputs: "journal/YYYY-MM-DD.md"
 #     cutoff: 2026-11-10
-#     steps: [sweep-tasks]
+#     steps: [enrich-tasks]
 
 # Every vault and repo on this machine, with one line on what each holds.
 # Sessions read it to know where to look beyond the current vault or repo

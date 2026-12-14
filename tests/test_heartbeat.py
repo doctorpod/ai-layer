@@ -26,8 +26,8 @@ GIT_ENV = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1"
                GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.com",
                GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.com")
 
-LOG_ENTRY = '    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n    steps: [propagate, sweep-tasks]\n'
-JOURNAL_ENTRY = '    inputs: "journal/YYYY-MM-DD.md"\n    cutoff: 2026-11-10\n    steps: [sweep-tasks]\n'
+LOG_ENTRY = '    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n    steps: [propagate, enrich-tasks]\n'
+JOURNAL_ENTRY = '    inputs: "journal/YYYY-MM-DD.md"\n    cutoff: 2026-11-10\n    steps: [enrich-tasks]\n'
 KICKOFF = "gig/lib/2026/2026-11-10 kickoff call.md"
 DEBRIEF_NOTE = "gig/lib/2026/2026-11-11 owes debrief.md"
 ALL_DONE = "gig/lib/2026/2026-11-12 all done.md"
@@ -198,13 +198,13 @@ class LogVault(Vault):
         self.assertNotIn("all done", out)
 
     def test_output_starts_with_the_steps(self):
-        self.assertTrue(self.output().startswith("Steps: propagate, sweep-tasks\n\n## Owes a debrief\n"))
+        self.assertTrue(self.output().startswith("Steps: propagate, enrich-tasks\n\n## Owes a debrief\n"))
 
     def test_config_problems_for_this_vault_follow_the_steps(self):
-        self.write_config(LOG_ENTRY.replace("sweep-tasks", "sweep_tasks"),
+        self.write_config(LOG_ENTRY.replace("enrich-tasks", "enrich_tasks"),
                           '  /some/other/vault:\n    inputs: "x"\n')
         out = self.output()
-        self.assertTrue(out.startswith("Steps: propagate, sweep_tasks\nConfig: heartbeat: %s: step 'sweep_tasks' "
+        self.assertTrue(out.startswith("Steps: propagate, enrich_tasks\nConfig: heartbeat: %s: step 'enrich_tasks' "
                                        "isn't a vault workflow\n\n" % self.vault), out)
         self.assertNotIn("other/vault", out)
 
@@ -527,7 +527,7 @@ class NoGit(Vault):
 
     def test_listing_works_and_says_so(self):
         out = self.output()
-        self.assertTrue(out.startswith("Steps: propagate, sweep-tasks\nGit: not a git repo, so changed lines "
+        self.assertTrue(out.startswith("Steps: propagate, enrich-tasks\nGit: not a git repo, so changed lines "
                                        "aren't marked and finish won't commit.\n\n"))
         self.assertIn("- 2026-11-10 · %s · new" % KICKOFF, self.section(out, "To process"))
         self.assertNotIn("uncommitted", out)
@@ -641,11 +641,11 @@ class IsInput(unittest.TestCase):
 class CheckConfig(unittest.TestCase):
     def test_reports_unknown_steps(self):
         config = {"heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
-                                       "steps": ["propagate", "sweep-tasks"]},
+                                       "steps": ["propagate", "enrich-tasks"]},
                                 "/w": {"inputs": "journal/YYYY-MM-DD.md", "cutoff": "2026-11-10",
-                                       "steps": ["sweep_tasks"]}}}
+                                       "steps": ["enrich_tasks"]}}}
         self.assertEqual(heartbeat.config_problems(config), [
-            "heartbeat: /w: step 'sweep_tasks' isn't a vault workflow"])
+            "heartbeat: /w: step 'enrich_tasks' isn't a vault workflow"])
         self.assertEqual(heartbeat.config_problems(config, vault=Path("/v")), [])
 
     def test_propagate_is_a_step_and_minute_is_not(self):
@@ -682,12 +682,12 @@ class FallbackYaml(unittest.TestCase):
     def test_config_shape(self):
         raw = ("# comment\ncompass:\n  file: ~/Compass.md\nexample:\n  folders:\n    - ~/a\n    - ~/b\n"
                "heartbeat:\n  ~/vault:\n    inputs: \"YYYY-MM-DD *.md\"  \n    cutoff: 2026-11-10  # day one\n"
-               "    steps: [propagate, sweep-tasks]\n")
+               "    steps: [propagate, enrich-tasks]\n")
         self.assertEqual(vaultyaml.parse_fallback(raw), {
             "compass": {"file": "~/Compass.md"},
             "example": {"folders": ["~/a", "~/b"]},
             "heartbeat": {"~/vault": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
-                                      "steps": ["propagate", "sweep-tasks"]}}})
+                                      "steps": ["propagate", "enrich-tasks"]}}})
 
     def test_frontmatter_shape(self):
         raw = 'date: "[[2026-11-10]]"\ntime: "10:30"\ntags:\n- ai-generated\nstatus: needs-debrief\nswept: "012345678901"\nempty:\n'

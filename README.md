@@ -56,7 +56,7 @@ Drop the `vault/` layer into any Obsidian vault and get:
 - **Minute** — log a change and run heartbeat on it straight away
 - **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, and commit; then show one parked greenhouse idea to drop, keep or mark important
 - **Wayfinder** — map a too-big project into a destination and small decisions worked through across sessions
-- **Sweep tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
+- **Enrich tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
 
 **Reflection**
 - **Reflect** — surface patterns, observations, and open loops across a scope of notes

@@ -62,7 +62,7 @@ Full docs — the lifecycle of a piece, a page per workflow, and the concepts th
 | **Greenhouse** | A concrete idea you like and want to do — deliberately not now. |
 | **Wayfinder** | A project too woolly or too big to just start — unknown order, several open decisions, more than one session. Maps it into a destination plus small decisions (waypoints) you resolve one at a time. Distinct from greenhouse (understood, parked), and post-mortem (already went wrong). |
 | **Compass** | Is this idea, offer or commitment *towards* or *away* from my vocation? Checks it line by line against my compass (in the personal vault) and names which part of it is mine. Greenhouse and wayfinder run a one-line version automatically. |
-| **Sweep tasks** | A meeting note left tasks with no thread. Proposes a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅) for each in one table, and writes only what you confirm. Heartbeat runs it as part of processing a note. |
+| **Enrich tasks** | A meeting note left tasks with no thread. Proposes a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅) for each in one table, and writes only what you confirm. Heartbeat runs it as part of processing a note. |
 | **Post-mortem** | Something went wrong; investigate why and propose a specific fix. (Greenhouse is one *possible outcome* of a post-mortem, not a substitute for it.) |
 
 ---

@@ -16,7 +16,7 @@ shared/config.yml, keyed by its root folder:
       ~/path/to/vault:
         inputs: "YYYY-MM-DD *.md"
         cutoff: 2026-11-10
-        steps: [propagate, sweep-tasks]
+        steps: [propagate, enrich-tasks]
 
 A step is `propagate` (heartbeat's own) or the name of a vault workflow. It
 can't be `minute`: that's a shortcut that runs heartbeat on one note.

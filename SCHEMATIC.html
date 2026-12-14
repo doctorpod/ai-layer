@@ -207,7 +207,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
         <li><code>delivery/work/</code> (not tickets/ or templates/); <code>delivery/jira/</code> only via jira-snapshot.py</li>
         <li><code>_wayfinder/</code>, <code>_greenhouse/</code>, <code>questions/</code>, <code>touchpoints/</code>, <code>flows/</code></li>
         <li><code>guide/</code> (gatherers), <code>coverage</code> (gap-check), Beats block (beats)</li>
-        <li>task lines only via sweep-tasks; note <code>swept:</code> only via heartbeat.py, <code>status: needs-debrief</code> only via heartbeat and debrief</li>
+        <li>task lines only via enrich-tasks; note <code>swept:</code> only via heartbeat.py, <code>status: needs-debrief</code> only via heartbeat and debrief</li>
         <li><code>_AI/chats</code>, <code>_AI/logs</code>, <code>_AI/postmortems/</code>, <code>_AI/learnings.md</code></li>
         <li>anything else: ask first</li>
       </ul>
@@ -274,7 +274,7 @@ const INFO = {
   // vault loop
   'h-you': W('you', '', 'Meeting notes, stand-ups, log notes typed by hand, or a journal entry.'),
   'h-in': W('file', 'input notes', 'Defined per vault by heartbeat: inputs: in config.yml, e.g. "YYYY-MM-DD *.md" for log notes or "journal/YYYY-MM-DD.md" for a journal. Daily notes wait until their day has passed. Notes before cutoff: are never swept.'),
-  'h-cfg': W('shared', 'config.yml → heartbeat: <vault root>', 'inputs (which notes), cutoff (date), steps (e.g. [propagate, sweep-tasks] for a log vault, [sweep-tasks] for a journal vault).'),
+  'h-cfg': W('shared', 'config.yml → heartbeat: <vault root>', 'inputs (which notes), cutoff (date), steps (e.g. [propagate, enrich-tasks] for a log vault, [enrich-tasks] for a journal vault).'),
   'hb-py': W('script', '$AI_LAYER/vault/scripts/heartbeat.py', 'Prints the vault\'s steps, then, oldest first: Owes a debrief (status: needs-debrief) and To process (no swept: stamp, or one that no longer matches the body). Each note comes with its body (changed lines marked, labelled content or tasks ticked), its linked surfaces, its home\'s maps, and uncommitted flags. Heartbeat opens with the debrief pile but never runs debriefs.'),
   'hb-prop': W('vault', 'heartbeat › propagate', 'Heartbeat\'s own step. For each surface in the note\'s home (wayfinder, greenhouse) and its KB\'s questions/, decide whether the note changes it, apply, and cross-link both ways. Four or more files: confirm first. Never touches wiki/, concept notes or INDEX.md: a note that changes what\'s true about a subject stops here and gets needs-debrief.'),
   'hb-status': W('file', 'swept: and status: on the input note', 'swept: is a hash of the body heartbeat looked at, link paths ignored, so moves don\'t count and any edit puts the note back in To process. Written only by heartbeat.py. status: is only ever needs-debrief, set by heartbeat and removed by debrief.'),
@@ -283,7 +283,7 @@ const INFO = {
   's-way': W('file', '<home>/_wayfinder/<thing>/map.md', 'Wayfinder maps: a destination plus waypoints. An Open waypoint is a - [ ] line, so Tasks queries list it.'),
   's-green': W('file', '<home>/_greenhouse/', 'Ideas you like and want, deliberately not now. One note per idea, categories: [[Greenhouse]], status: parked or resolved. Fields in shared/workflows/greenhouse.md.'),
   's-q': W('file', '<kb>/questions/', 'Atomic question notes: pending (live, its chase task shows in Tasks queries) → surmised / confirmed / rejected / dismissed. Rules in shared/snippets/questions.md.'),
-  's-tasks': W('file', '- [ ] task lines', 'In any note. A task linking to a thread joins it; one with no link is dangling. sweep-tasks may only append a thread link, Expected by:, Waiting on:, Blocked by:, a 📅 date, or mark it done/dropped.'),
+  's-tasks': W('file', '- [ ] task lines', 'In any note. A task linking to a thread joins it; one with no link is dangling. enrich-tasks may only append a thread link, Expected by:, Waiting on:, Blocked by:, a 📅 date, or mark it done/dropped.'),
   'h-reads': W('file', 'what Tasks queries read', 'Every - [ ] and - [/] line, live: tasks in meeting and log notes, open waypoints in wayfinder maps, ticket and slice checklists, question chase tasks. Nothing is generated.'),
   'h-next': W('file', 'Tasks plugin queries', 'The one place to look for what to do next, in Obsidian. Replaced NEXT.md and frontier.py on 2026-12-05. The debrief pile opens every heartbeat run instead.'),
   'k-inbox': W('file', '<vault>/inbox/', 'The single vault-root inbox for external sources: articles, transcripts, YouTube, book extracts, web-stubs. Claude may only create web-stubs here.'),
@@ -312,10 +312,10 @@ Object.assign(INFO, {
 });
 // workflows: vault
 Object.assign(INFO, {
-  'heartbeat': W('vault', 'vault/workflows/heartbeat.md', 'Sweeps every new or edited input note: opens with what\'s owed, runs the vault\'s steps on each note (propagate, sweep-tasks), then one finish call stamps the notes swept and commits its own files. Quiet: reports only changes to next actions, or one line. Holds every rule for processing a note; other workflows point here.'),
+  'heartbeat': W('vault', 'vault/workflows/heartbeat.md', 'Sweeps every new or edited input note: opens with what\'s owed, runs the vault\'s steps on each note (propagate, enrich-tasks), then one finish call stamps the notes swept and commits its own files. Quiet: reports only changes to next actions, or one line. Holds every rule for processing a note; other workflows point here.'),
   'capture-log-note': W('vault', 'vault/workflows/capture-log-note.md', 'Files content as a dated log note in the right gig log folder. No processing.'),
   'minute': W('vault', 'vault/workflows/minute.md', 'Shortcut for "log it and apply it now": capture a log note (or take the one pointed at), then heartbeat in single-note mode on just that note.'),
-  'sweep-tasks': W('vault', 'vault/workflows/sweep-tasks.md', 'Proposes a thread link and plain-word fields for each dangling task in one table; writes only what you confirm. A heartbeat step, or by hand.'),
+  'enrich-tasks': W('vault', 'vault/workflows/enrich-tasks.md', 'Proposes a thread link and plain-word fields for each dangling task in one table; writes only what you confirm. A heartbeat step, or by hand.'),
   'debrief': W('vault', 'vault/workflows/debrief.md', 'First-hand material (site visit, conversation, worked-out thought) into wiki pages, accuracy paramount. Takes needs-debrief notes as sources and clears their status:.', { w: 'wiki/, concept notes, INDEX.md, note status:' }),
   'ingest': W('vault', 'vault/workflows/ingest.md', 'Classifies each source in the vault-root inbox/, routes it to the right KB, writes cited wiki pages, moves the source to curated/. Owns the citation rules.'),
   'lint': W('vault', 'vault/workflows/lint.md', '◇ Structural audit via lint-kb.py: orphans, broken links, pending cautions.'),
@@ -577,7 +577,7 @@ draw('d-vault', {
     N('h-cfg', 'shared', 20, 380, 175, 64, 'config.yml heartbeat:', 'inputs · cutoff · steps'),
     N('hb-py', 'script', 245, 60, 265, 64, '1 · heartbeat.py', 'steps · owes a debrief · to process + bodies'),
     N('hb-prop', 'vault', 245, 145, 265, 64, '2a · propagate', 'logistics and status only; never the wiki'),
-    N('sweep-tasks', 'vault', 245, 230, 265, 58, '2b · sweep-tasks', 'thread dangling tasks; you confirm'),
+    N('enrich-tasks', 'vault', 245, 230, 265, 58, '2b · enrich-tasks', 'thread dangling tasks; you confirm'),
     N('hb-status', 'file', 245, 310, 265, 64, '2c · swept: stamp, status:', 'stamped swept; status only needs-debrief'),
     N('hb-front', 'script', 245, 395, 265, 64, '3 · heartbeat.py finish', 'stamps the swept notes'),
     N('hb-commit', 'ext', 245, 475, 265, 58, '4 · git commit "heartbeat: …"', 'last: only the files touched'),
@@ -606,14 +606,14 @@ draw('d-vault', {
     { a: 'h-in', b: 'hb-py', as: 'r', bs: 'l', via: [[212, 308], [212, 92]] },
     { a: 'h-cfg', b: 'h-in', as: 't', bs: 'b', dash: true, k: 'shared', l: 'defines' },
     { a: 'hb-py', b: 'hb-prop' },
-    { a: 'hb-prop', b: 'sweep-tasks' },
-    { a: 'sweep-tasks', b: 'hb-status' },
+    { a: 'hb-prop', b: 'enrich-tasks' },
+    { a: 'enrich-tasks', b: 'hb-status' },
     { a: 'hb-status', b: 'hb-front' },
     { a: 'hb-front', b: 'hb-commit' },
     { a: 'hb-prop', b: 's-way', k: 'vault' },
     { a: 'hb-prop', b: 's-green', k: 'vault' },
     { a: 'hb-prop', b: 's-q', k: 'vault' },
-    { a: 'sweep-tasks', b: 's-tasks', k: 'vault' },
+    { a: 'enrich-tasks', b: 's-tasks', k: 'vault' },
     { a: 'wayfinder', b: 's-way', as: 'l', bs: 'r' },
     { a: 'greenhouse', b: 's-green', as: 'l', bs: 'r' },
     { a: 'hb-status', b: 'debrief', as: 'r', bs: 'b', via: [[540, 342], [540, 382], [1110, 382]], k: 'vault', l: 'needs-debrief: your call, run separately' },
@@ -665,7 +665,7 @@ const CAT = [
   ['Code: understand & critique', 'code', ['code-quality', 'readback']],
   ['Think it through', 'shared', ['grill-me', 'rubber-duck', 'readback', 'compass']],
   ['Bring material in', 'vault', ['capture-log-note', 'minute', 'heartbeat', 'debrief', 'ingest']],
-  ['Keep track', 'vault', ['greenhouse', 'wayfinder', 'sweep-tasks', 'post-mortem']],
+  ['Keep track', 'vault', ['greenhouse', 'wayfinder', 'enrich-tasks', 'post-mortem']],
   ['Write a piece', 'vault', ['sync-guide', 'interview', 'beats', 'polish', 'tighten', 'scribe', 'sanity', 'gap-check', 'diploma-ready']],
   ['Look back', 'vault', ['reflect', 'gratitude']],
   ['Maintain knowledge bases', 'vault', ['lint', 'normalise', 'connect', 'create-summaries']],

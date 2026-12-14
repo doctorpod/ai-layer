@@ -45,12 +45,12 @@ Take the notes to process one at a time, oldest first. For each:
 
 1. Say nothing about the note unless you need the owner for it. A note tagged `ai-generated` (written by a past session, not the owner) always needs the owner: before running its steps, say it's AI-generated and ask whether to go ahead, so nothing a past session wrote reaches the surfaces unseen. When you raise a note, name it, its date and why it's listed.
 2. Run the vault's steps on it in order. For an edited note, work from the marked changes; earlier propagation covers the rest.
-   - Run `sweep-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `sweep-tasks` defines them).
-   - Any workflow a step follows keeps its questions and confirmations (sweep-tasks' proposal table, greenhouse's offer to fold into a close match), but not its telling the owner what it wrote: sweep-tasks' Step 5 report, greenhouse Capture's compass line and filename-and-summary confirm (the compass line still goes in the entry). Step 4 covers what matters.
+   - Run `enrich-tasks` whenever it's a step and the note has dangling tasks (open tasks with no thread link, as `enrich-tasks` defines them).
+   - Any workflow a step follows keeps its questions and confirmations (enrich-tasks' proposal table, greenhouse's offer to fold into a close match), but not its telling the owner what it wrote: enrich-tasks' Step 5 report, greenhouse Capture's compass line and filename-and-summary confirm (the compass line still goes in the entry). Step 4 covers what matters.
    - If `propagate` stops for a debrief, carry on with the remaining steps, but don't run the debrief.
 3. Record the outcome, changing no other frontmatter:
    - `propagate` stopped for a debrief: set `status: needs-debrief`, and the note is swept.
-   - every step ran to the end (for sweep-tasks, the owner answered its table, even if some tasks were kept dangling): the note is swept.
+   - every step ran to the end (for enrich-tasks, the owner answered its table, even if some tasks were kept dangling): the note is swept.
    - otherwise it isn't swept.
 
 Whenever the owner is asked about a note, they can answer with:
@@ -78,7 +78,7 @@ Work out where else the note belongs, and apply it there.
 
 Given one note ("minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4. Skip Step 5.
 
-If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `sweep-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
+If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `enrich-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
 
 ## Step 3: Finish
 
@@ -92,7 +92,7 @@ It stamps the swept notes, then commits only the named files. Run it whenever th
 
 Report only changes to next actions, one line each, each with a link to where it lives:
 
-- tasks added, given a thread, ticked or dropped (from `sweep-tasks` and `propagate`)
+- tasks added, given a thread, ticked or dropped (from `enrich-tasks` and `propagate`)
 - waypoints opened, resolved, unblocked or newly blocked
 - questions opened, or closed with an answer
 - notes that now owe a debrief

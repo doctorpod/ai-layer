@@ -1,11 +1,11 @@
 ---
-name: sweep-tasks
-description: Tidy a note's dangling tasks (usually a meeting or stand-up note) by proposing a thread link and plain-word fields for each, then writing only what the user confirms. Run by heartbeat as part of processing a note, or by hand.
+name: enrich-tasks
+description: Enrich a note's dangling tasks (usually a meeting or stand-up note) by proposing a thread link and plain-word fields for each, then writing only what the user confirms. Run by heartbeat as part of processing a note, or by hand.
 ---
 
-# Sweep tasks
+# Enrich tasks
 
-Triggered by: "sweep tasks", "sweep this note", "tidy the tasks", "sweep" + a note. `heartbeat` runs it on each note it processes (including through "minute this").
+Triggered by: "enrich the tasks", "enrich tasks", "tidy the tasks", "enrich" + a note's tasks. `heartbeat` runs it on each note it processes (including through "minute this").
 
 > [!warning] Must not
 > Never edit a note without the user's confirmation of the proposal table in this session. That holds when this workflow is run by another workflow: a change agreed there doesn't cover the edits proposed here.
