@@ -163,7 +163,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 
 <section class="panel" id="writing">
   <h2>Writing a piece <span class="n">brief.md · guide/ · output.md · assets/</span></h2>
-  <p class="cap">Gatherers fill <code>guide/</code>; you write <code>output.md</code>. Nothing here drafts your prose. Beats and polish are the only things that touch <code>output.md</code>, and only in their own narrow way.</p>
+  <p class="cap">Gatherers fill <code>guide/</code>; you write <code>output.md</code>. Nothing here drafts your prose. Beats, polish and tighten are the only things that touch <code>output.md</code>, and only in their own narrow way.</p>
   <div class="scroll"><svg id="d-writing"></svg></div>
 </section>
 
@@ -292,7 +292,7 @@ const INFO = {
   'w-brief': W('you', '<piece>/brief.md', 'What the piece is for. Drafted with you in chat; no workflow owns it.'),
   'w-vault': W('file', 'vault sources', 'Notes, logs, wiki pages and other material the piece draws on.'),
   'w-guide': W('file', '<piece>/guide/', 'Gathered theme notes (categories: [[Themes]]). Created pending; a gatherer appending new material reverts used → pending. coverage: is written only by gap-check. Also timeline.md (interview) and triaged.md (sync-guide).'),
-  'w-out': W('you', '<piece>/output.md', 'Your draft. You write every sentence. Only beats (its Beats block) and polish (light copy-edit) ever touch it.'),
+  'w-out': W('you', '<piece>/output.md', 'Your draft. You write every sentence. Only beats (its Beats block), polish (light copy-edit) and tighten (polish for dictated text) ever touch it.'),
 };
 // workflows: code
 Object.assign(INFO, {
@@ -331,6 +331,7 @@ Object.assign(INFO, {
   'interview': W('vault', 'vault/workflows/interview.md', 'Gatherer. Builds a dated timeline from your logs, interviews you one thread at a time across sessions, checks answers against the record, saves them verbatim into guide/.'),
   'beats': W('vault', 'vault/workflows/beats.md', 'An ordered beat sheet, each beat the move it makes, written as a Beats block under the section heading for you to draft against and delete.'),
   'polish': W('vault', 'vault/workflows/polish.md', 'Light copy-edit of your own prose: spelling, punctuation, structure. Never rephrases, reorders, cuts or adds. %P / % markers. Any file.'),
+  'tighten': W('vault', 'vault/workflows/tighten.md', 'Polish for dictated text: also asks you about garbled words and splits run-on sentences. Never rephrases. %T / % markers, a named file, or chat.'),
   'scribe': W('vault', 'vault/workflows/scribe.md', 'Carries out a % scribe <instruction> (or %s) marker left in any file and writes the response into a % comments block in place.'),
   'sanity': W('vault', 'vault/workflows/sanity.md', '◇ Flags contradictions, non-sequiturs and passages that don\'t hold up. Never edits.'),
   'gap-check': W('vault', 'vault/workflows/gap-check.md', '◇ Checks a draft against its guide/ (or a named reference), reports what\'s missing, and records a coverage verdict on each theme via write-coverage.py, every run.'),
@@ -665,7 +666,7 @@ const CAT = [
   ['Think it through', 'shared', ['grill-me', 'rubber-duck', 'readback', 'compass']],
   ['Bring material in', 'vault', ['capture-log-note', 'minute', 'heartbeat', 'debrief', 'ingest']],
   ['Keep track', 'vault', ['greenhouse', 'wayfinder', 'sweep-tasks', 'post-mortem']],
-  ['Write a piece', 'vault', ['sync-guide', 'interview', 'beats', 'polish', 'scribe', 'sanity', 'gap-check', 'diploma-ready']],
+  ['Write a piece', 'vault', ['sync-guide', 'interview', 'beats', 'polish', 'tighten', 'scribe', 'sanity', 'gap-check', 'diploma-ready']],
   ['Look back', 'vault', ['reflect', 'gratitude']],
   ['Maintain knowledge bases', 'vault', ['lint', 'normalise', 'connect', 'create-summaries']],
   ['Understand running code (vault)', 'vault', ['trace']],

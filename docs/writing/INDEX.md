@@ -5,12 +5,13 @@ sources:
   - vault/workflows/interview.md
   - vault/workflows/beats.md
   - vault/workflows/polish.md
+  - vault/workflows/tighten.md
   - vault/workflows/scribe.md
   - vault/workflows/sanity.md
   - vault/workflows/gap-check.md
   - vault/workflows/diploma-ready.md
   - shared/snippets/piece-folder.md
-checked: 2026-12-08
+checked: 2026-12-11
 ---
 
 # Writing workflows: index
@@ -23,6 +24,7 @@ Every page under the writing docs, one line each. For how they fit together, sta
 - [[interview workflow]]: interview you thread by thread, check your answers against the record, and save them verbatim to `guide/`.
 - [[beats workflow]]: an ordered list of a section's moves, written into the draft to write against.
 - [[polish workflow]]: fix the spelling, punctuation and structure of your own words, never the meaning.
+- [[tighten workflow]]: polish for dictated text, plus asking you about garbled words and splitting run-on sentences.
 - [[scribe workflow]]: carry out an instruction left in a file and reply in place.
 - [[sanity workflow]]: flag contradictions and passages that don't hold up. Never edits.
 - [[gap-check workflow]]: report what the draft misses from its guide, and record coverage on each note.
