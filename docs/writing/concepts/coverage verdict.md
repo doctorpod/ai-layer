@@ -5,7 +5,7 @@ sources:
   - vault/scripts/write-coverage.py
   - shared/snippets/piece-folder.md
   - docs/RULES.md
-checked: 2026-12-08
+checked: 2026-12-14
 ---
 
 # coverage verdict

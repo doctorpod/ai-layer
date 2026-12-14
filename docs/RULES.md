@@ -30,9 +30,9 @@ This is the layer-facing side of the owner's own commandments for using AI, kept
 
 6. **Shape output for the reader.** Reports are brief and lead with what the owner needs to do next, not what the workflow did. Making long output readable is the workflow's job, not the reader's.
 
-7. **Everything written has a reader and an exit.** Whatever a workflow writes (a file, field, tag, status or whole surface) names who reads it and what they do with it: a workflow, a script, or the owner at a named moment. A "still owed" state also names what moves it on. If the answer is "someone will notice", don't write it.
+7. **Everything written has a reader and an exit.** Whatever a workflow writes (a file, field, tag, status or whole surface) names who reads it and what they do with it: a workflow, a script, or the owner at a named moment. Anything still owed is on a **pile**, so it also names its **reminder** (see `docs/VOCABULARY.md`). If the answer is "someone will notice", don't write it.
 
-8. **One in, one out, for surfaces.** A new place the owner has to look (a folder type, category or tracking note) comes in only by replacing or absorbing one, or by naming its reader.
+8. **One in, one out, for new places to look.** A new place the owner has to look (a folder type, category or tracking note) comes in only by replacing or absorbing one, or by naming its reader.
 
 9. **Docs move with the change.** A change that adds or alters functionality updates the README, and any user doc it affects, in the same change. `scripts/check-docs.py` flags a doc whose `sources:` changed after its `checked:` date.
 

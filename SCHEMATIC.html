@@ -185,7 +185,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
         <li><b>Don't walk past a problem.</b></li>
         <li><b>Shape output for the reader.</b> Next actions first.</li>
         <li><b>Everything written has a reader and an exit.</b></li>
-        <li><b>One in, one out, for surfaces.</b></li>
+        <li><b>One in, one out, for new places to look.</b></li>
         <li><b>Docs move with the change.</b></li>
       </ol>
     </div>
@@ -228,7 +228,7 @@ const INFO = {
   'r-code': W('code', 'ai-layer/code/', 'Everything a code repo needs: AI.md (rules + workflow routing), README.md (the human walk-through of ticket to merged PRs), workflows/, templates/slice.md and scripts/validate-ai-setup.sh.', { links: 'A code repo\'s CLAUDE.md names it: Everything starts at $AI_LAYER/code/AI.md.' }),
   'r-vault': W('vault', 'ai-layer/vault/', 'Everything an Obsidian vault needs: AI.md (write allowlist + workflow routing), README.md (workflows by scenario), STYLE.md, OBSIDIAN-CLI.md, workflows/ and scripts/.', { links: 'A vault\'s CLAUDE.md names it: Everything starts at $AI_LAYER/vault/AI.md.' }),
   'r-shared': W('shared', 'ai-layer/shared/', 'Context-free workflows (grill-me, readback, rubber-duck, greenhouse, validate-ai-setup), snippets/ that workflows include (questions, surmise, learnings, related, piece-folder, wiki-write-steps, cross-workflow-check), and the machine config.', { links: 'Read by every install as $AI_LAYER/shared/.' }),
-  'r-docs': W('docs', 'ai-layer/docs/', 'Design-time docs: RULES.md (the rules of construction and the patterns to reuse). Plus user docs for the writing workflows under writing/ (a page per workflow and per concept).', { links: 'Read by every install as $AI_LAYER/docs/.' }),
+  'r-docs': W('docs', 'ai-layer/docs/', 'Design-time docs: RULES.md (the rules of construction and the patterns to reuse) and VOCABULARY.md (the words that describe any vault). Plus user docs for the writing workflows under writing/ (a page per workflow and per concept).', { links: 'Read by every install as $AI_LAYER/docs/.' }),
   'r-scripts': W('script', 'ai-layer/scripts/', 'install-target.sh --code|--vault checks AI_LAYER and AI_PREFERENCES are set, creates _AI/ and writes the boot line into a new CLAUDE.md. install-skills.sh writes a ~/.claude/skills stub for every workflow and errors if a name exists in both code/ and vault/. check-docs.py reports drift in docs/writing/.'),
   'r-tests': W('script', 'ai-layer/tests/', 'Fixture vaults with expected outputs for sweep.py and jira-snapshot.py.'),
   'r-dog': W('file', 'ai-layer/_AI/', 'This repo is installed into itself as a code repo: its CLAUDE.md boots into $AI_LAYER/code/AI.md, its own OVERVIEW.md and VALIDATION.md, and _AI/delivery → the personal-projects/ai-layer/delivery folder in the work vault. Gitignored.'),
@@ -255,7 +255,7 @@ const INFO = {
   'b-wf': W('file', '$AI_LAYER/<half>/workflows/*.md · $AI_LAYER/shared/workflows/*.md', 'Front matter (name, description), then numbered steps. The description is what requests route on. ⚠ workflows check the session has no plan or implementation work in it before starting.'),
   'b-snip': W('shared', '$AI_LAYER/shared/snippets/', 'Reusable rule blocks that several workflows include: questions.md (question notes), surmise.md, learnings.md, piece-folder.md, wiki-write-steps.md, cross-workflow-check.md.'),
   'b-scripts': W('script', '$AI_LAYER/vault/scripts/', 'Deterministic helpers called by workflows: sweep.py, jira-snapshot.py, lint-kb.py, list-questions.py, write-coverage.py, trace-logs.py, scan-frontmatter.py, sensitivity-scan.sh, fetch-read/write.py and more.'),
-  'b-docs': W('docs', '$AI_LAYER/docs/', 'RULES.md: the rules every workflow must keep, and the patterns to reuse. AI.md says check against it when writing or revising a workflow.'),
+  'b-docs': W('docs', '$AI_LAYER/docs/', 'RULES.md: the rules every workflow must keep, and the patterns to reuse. VOCABULARY.md: the words that describe any vault. AI.md says check against it when writing or revising a workflow.'),
   // code delivery
   'd-jira': W('ext', 'Jira', 'A ticket someone else owns. Optional: personal work often has no ticket.'),
   'd-ticket': W('you', 'delivery/tickets/<KEY>.md', 'Your snapshot of the ticket (gigs only). A [[KEY]] in a work folder resolves here. Claude never writes here.'),
@@ -447,7 +447,7 @@ draw('d-install', {
     N('r-code', 'code', 40, 55, 210, 58, 'code/', 'AI.md · README · workflows/ · templates/slice.md'),
     N('r-vault', 'vault', 40, 125, 210, 70, 'vault/', 'AI.md · README · STYLE · workflows/ · scripts/'),
     N('r-shared', 'shared', 40, 207, 210, 58, 'shared/', 'workflows/ · snippets/ · config.yml'),
-    N('r-docs', 'docs', 40, 277, 210, 58, 'docs/', 'RULES · writing/'),
+    N('r-docs', 'docs', 40, 277, 210, 58, 'docs/', 'RULES · VOCABULARY · writing/'),
     N('r-scripts', 'script', 40, 360, 210, 70, 'scripts/', 'install-target.sh · install-skills.sh · check-docs.py'),
     N('r-tests', 'script', 40, 442, 210, 58, 'tests/', 'fixture vaults: sweep, jira-snapshot'),
     N('r-dog', 'file', 40, 520, 210, 58, '_AI/ (dogfood)', 'this repo is installed into itself as a code repo'),
@@ -490,7 +490,7 @@ draw('d-boot', {
     N('k-skills', 'ext', 220, 160, 165, 58, 'skill stub', 'Read and follow <path>'),
     N('b-ctx', 'file', 435, 160, 215, 70, 'project context', 'code: OVERVIEW\nvault: GOALS · CONVENTIONS\nboth: $AI_PREFERENCES'),
     N('b-snip', 'shared', 720, 160, 205, 58, 'shared/snippets', 'questions · surmise · learnings · related'),
-    N('b-docs', 'docs', 980, 160, 200, 70, 'design-time docs', 'RULES'),
+    N('b-docs', 'docs', 980, 160, 200, 70, 'design-time docs', 'RULES · VOCABULARY'),
   ],
   edges: [
     { a: 'b-you', b: 'c-boot' },
