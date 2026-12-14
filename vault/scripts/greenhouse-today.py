@@ -5,13 +5,13 @@ Usage (from anywhere):
     python3 greenhouse-today.py <vault> [--now YYYY-MM-DD] [--config PATH]
     python3 greenhouse-today.py keep|important|drop <entry> [--now YYYY-MM-DD]
 
-heartbeat runs it at the end of its report, so one parked idea a day comes back
+A sweep runs it at the end of its report, so one parked idea a day comes back
 into view and the owner can rank it with one word, or ignore it.
 
 Entries
   Every .md file in the vault's own _greenhouse/ and in the _greenhouse/ of
-  each code base in its heartbeat entry's `repos:` (folder names looked up in
-  `places:`; see heartbeat.py). An entry with `status: resolved` is never
+  each code base in its sweep entry's `repos:` (folder names looked up in
+  `places:`; see sweep.py). An entry with `status: resolved` is never
   picked. The entry fields are defined once, in greenhouse.md's Note format.
 
 State, in each entry's frontmatter
@@ -41,7 +41,7 @@ Picking
 import argparse, datetime as dt, re, subprocess, sys
 from pathlib import Path
 
-from heartbeat import DEFAULT_CONFIG, repo_paths, vault_entry
+from sweep import DEFAULT_CONFIG, repo_paths, vault_entry
 from vaultyaml import read_note, set_field, split_frontmatter
 
 FOLDER = "_greenhouse"
@@ -131,7 +131,7 @@ def answer(today, word, name):
     fm = read_note(path)[0]
     if word == "drop":
         text = set_field(path.read_text(encoding="utf-8"), "status", RESOLVED)
-        text = text.rstrip("\n") + "\n\n## Resolved\n\nDropped in heartbeat on %s.\n" % today
+        text = text.rstrip("\n") + "\n\n## Resolved\n\nDropped in sweep on %s.\n" % today
         path.write_text(text, encoding="utf-8")
         return "Dropped: %s is resolved." % path
     if word == "important":

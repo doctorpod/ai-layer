@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Do the mechanical parts of a vault's heartbeat: list what's owed, stamp notes, commit. No AI involved.
+"""Do the mechanical parts of a vault's sweep: list what's owed, stamp notes, commit. No AI involved.
 
 Usage (from anywhere):
-    python3 heartbeat.py <vault> [--now YYYY-MM-DD] [--config PATH]
-    python3 heartbeat.py mark <vault> <note>... [--config PATH]
-    python3 heartbeat.py migrate <vault> [--apply] [--config PATH]
-    python3 heartbeat.py finish <vault> --swept <note>... [--files <file>...] [--config PATH]
-    python3 heartbeat.py --check-config [--config PATH]
+    python3 sweep.py <vault> [--now YYYY-MM-DD] [--config PATH]
+    python3 sweep.py mark <vault> <note>... [--config PATH]
+    python3 sweep.py migrate <vault> [--apply] [--config PATH]
+    python3 sweep.py finish <vault> --swept <note>... [--files <file>...] [--config PATH]
+    python3 sweep.py --check-config [--config PATH]
 
 Input notes are what a vault takes in day to day: log notes, or daily journal
-notes. A vault that uses this has an entry under `heartbeat:` in the layer's
+notes. A vault that uses this has an entry under `sweep:` in the layer's
 shared/config.yml, keyed by its root folder:
 
-    heartbeat:
+    sweep:
       ~/path/to/vault:
         inputs: "YYYY-MM-DD *.md"
         cutoff: 2026-11-10
-        steps: [propagate, sweep-tasks]
+        steps: [propagate, enrich-tasks]
 
-A step is `propagate` (heartbeat's own) or the name of a vault workflow. It
-can't be `minute`: that's a shortcut that runs heartbeat on one note.
+A step is `propagate` (the sweep's own) or the name of a vault workflow. It
+can't be `minute`: that's a shortcut that sweeps one note.
 
 An entry may also list `repos`: the code bases that belong to the vault, each
 by its folder name, looked up in the config's `places:` (so each path is written
@@ -50,7 +50,7 @@ Skipped folders
   Everything else is searched, including notes tagged ai-generated.
 
 Swept
-  `swept: <hash>` in a note's frontmatter says heartbeat has looked at the note
+  `swept: <hash>` in a note's frontmatter says a sweep has looked at the note
   as it stands: the hash is the first 12 hex digits of the sha256 of its body
   (everything below the frontmatter), with CRLF read as LF, leading and trailing
   whitespace ignored, and every wikilink, embed and relative markdown link target
@@ -96,11 +96,11 @@ migrate
 
 finish
   Stamps the --swept notes, then, in a git repo, stages by name the --swept
-  notes and the --files, and commits only those as "heartbeat: N notes, M files". Hooks run; if one blocks the commit, the
+  notes and the --files, and commits only those as "sweep: N notes, M files". Hooks run; if one blocks the commit, the
   files are left staged and the exit status is 1. With nothing to commit, there
   is no commit.
 
---check-config prints one line per problem in the config's `heartbeat:`
+--check-config prints one line per problem in the config's `sweep:`
 entries (an unusable entry, or a step that isn't `propagate` or a vault
 workflow) and always exits 0.
 """
@@ -115,9 +115,9 @@ DEFAULT_CONFIG = HERE.parent.parent / "shared" / "config.yml"
 WORKFLOWS = HERE.parent / "workflows"
 SKIP_DIRS = {"wiki", "_AI", ".obsidian", "templates", ".git", ".trash"}
 DATE_TOKEN = "YYYY-MM-DD"
-COMMIT_PREFIX = "heartbeat:"
-OWN_STEP = "propagate"  # heartbeat's own step; every other step is a vault workflow
-SHORTCUT = "minute"  # runs heartbeat on one note, so it can't be one of heartbeat's steps
+COMMIT_PREFIX = "sweep:"
+OWN_STEP = "propagate"  # the sweep's own step; every other step is a vault workflow
+SHORTCUT = "minute"  # sweeps one note, so it can't be one of a sweep's steps
 STAMP, DEBRIEF = "swept", "needs-debrief"
 LONG, CONTEXT, HEAD = 80, 3, 40  # a note over LONG lines shows only its changes
 HISTORY_DEPTH = 100  # commits of a note searched for its swept version
@@ -227,8 +227,8 @@ def is_input(vault_root, path, entry):
 
 
 def config_entry_for(vault_root, config):
-    """The `heartbeat:` entry for this vault, or None if the config has none."""
-    section = (config or {}).get("heartbeat")
+    """The `sweep:` entry for this vault, or None if the config has none."""
+    section = (config or {}).get("sweep")
     if not isinstance(section, dict):
         return None
     root = Path(vault_root).expanduser().resolve()
@@ -612,12 +612,12 @@ def render(root, entry, problems, notes, git, dirty, files):
 
 # ---- config check --------------------------------------------------------------
 def config_problems(config, workflows=WORKFLOWS, vault=None):
-    """One line per problem in the config's heartbeat: entries (only this vault's, if one is given)."""
-    section = (config or {}).get("heartbeat")
+    """One line per problem in the config's sweep: entries (only this vault's, if one is given)."""
+    section = (config or {}).get("sweep")
     if section is None:
         return []
     if not isinstance(section, dict):
-        return ["heartbeat: should map each vault's root to its entry"]
+        return ["sweep: should map each vault's root to its entry"]
     known = {p.stem for p in Path(workflows).glob("*.md")} - {SHORTCUT} | {OWN_STEP}
     out = []
     for key in sorted(section, key=str):
@@ -627,16 +627,16 @@ def config_problems(config, workflows=WORKFLOWS, vault=None):
             continue
         problem = entry_problem(entry)
         if problem:
-            out.append("heartbeat: %s: %s" % (key, problem))
-        out += ["heartbeat: %s: %s" % (key, p) for p in repo_paths(config, entry)[1]]
+            out.append("sweep: %s: %s" % (key, problem))
+        out += ["sweep: %s: %s" % (key, p) for p in repo_paths(config, entry)[1]]
         if isinstance(entry, dict):
             steps = entry.get("steps")
             for step in steps if isinstance(steps, list) else [steps] if steps else []:
                 if str(step) == SHORTCUT:
-                    out.append("heartbeat: %s: step '%s' is a shortcut that runs heartbeat, so it can't be one of "
-                               "heartbeat's steps (use %s)" % (key, step, OWN_STEP))
+                    out.append("sweep: %s: step '%s' is a shortcut that runs sweep, so it can't be one of "
+                               "sweep's steps (use %s)" % (key, step, OWN_STEP))
                 elif str(step) not in known:
-                    out.append("heartbeat: %s: step '%s' isn't a vault workflow" % (key, step))
+                    out.append("sweep: %s: step '%s' isn't a vault workflow" % (key, step))
     return out
 
 
@@ -676,7 +676,7 @@ def input_paths(root, entry, names):
         else:
             paths.append(p)
     if bad:
-        sys.exit("heartbeat: nothing done.\n" + "\n".join("- " + b for b in bad))
+        sys.exit("sweep: nothing done.\n" + "\n".join("- " + b for b in bad))
     return sorted(set(paths))
 
 
@@ -727,7 +727,7 @@ def finish(root, entry, swept, files):
         if p is None and not Path(name).is_absolute():
             p = (root / name).resolve()  # a deleted file still gets staged
         if p is None or relative(root, p) is None:
-            sys.exit("heartbeat: nothing done. %s isn't in the vault." % name)
+            sys.exit("sweep: nothing done. %s isn't in the vault." % name)
         others.append(p)
     for p in notes:
         print("- %s · swept: %s" % (relative(root, p), stamp(p)))
@@ -765,16 +765,16 @@ def vault_entry(vault, config_path):
     """(root, config, entry), or exit saying what's missing."""
     root = Path(vault).expanduser().resolve()
     if not root.is_dir():
-        sys.exit("heartbeat: %s is not a folder" % vault)
+        sys.exit("sweep: %s is not a folder" % vault)
     config = load_config(config_path)
     if config is None:
-        sys.exit("heartbeat: no config at %s to read heartbeat: from" % config_path)
+        sys.exit("sweep: no config at %s to read sweep: from" % config_path)
     entry = config_entry_for(root, config)
     if entry is None:
-        sys.exit("heartbeat: no heartbeat: entry for %s in %s" % (root, config_path))
+        sys.exit("sweep: no sweep: entry for %s in %s" % (root, config_path))
     problem = entry_problem(entry)
     if problem:
-        sys.exit("heartbeat: the heartbeat: entry for %s in %s: %s" % (root, config_path, problem))
+        sys.exit("sweep: the sweep: entry for %s in %s: %s" % (root, config_path, problem))
     return root, config, entry
 
 
@@ -782,7 +782,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     summary = __doc__.split("\n\n")[0]
     if argv and argv[0] in ("mark", "migrate", "finish"):
-        ap = argparse.ArgumentParser(prog="heartbeat.py " + argv[0], description=summary)
+        ap = argparse.ArgumentParser(prog="sweep.py " + argv[0], description=summary)
         ap.add_argument("vault", help="the vault's root folder")
         ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help=argparse.SUPPRESS)
         if argv[0] == "mark":
@@ -804,7 +804,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=summary)
     ap.add_argument("vault", nargs="?", help="the vault's root folder")
     ap.add_argument("--now", help="pretend today is this date, YYYY-MM-DD (for testing)")
-    ap.add_argument("--check-config", action="store_true", help="report problems in the heartbeat: config entries")
+    ap.add_argument("--check-config", action="store_true", help="report problems in the sweep: config entries")
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.check_config:

@@ -29,7 +29,7 @@ Each entry is its own file (the "One file per thing" pattern in `docs/RULES.md`)
   ---
   ```
 - `status:` has two values:
-  - `parked`: the idea waits. This is the default. heartbeat's `greenhouse-today.py` shows parked entries in turn, and Review lists them.
+  - `parked`: the idea waits. This is the default. `sweep` runs `greenhouse-today.py`, which shows parked entries in turn, and Review lists them.
   - `resolved`: the idea was acted on, charted or dropped. Nothing picks it again. Resolve mode sets it.
 - `surfaced:`, `due:` and `rating:` belong to `$AI_LAYER/vault/scripts/greenhouse-today.py`. Only that script writes them.
 - A title heading, optionally prefixed (`# Backlog: <title>`, `# Parked: <title>`, or just `# <title>`)
@@ -50,7 +50,7 @@ Use when an idea comes up that's worth keeping but not worth acting on right now
 
 Use when the user asks to review the greenhouse, or as a closing step of a broader review.
 
-`heartbeat` also shows one entry a day, from the vault's greenhouse and those of its code bases, and records the owner's drop, keep or important (its Step 5). Review is the whole-folder pass.
+`sweep` also shows one entry a day, from the vault's greenhouse and those of its code bases, and records the owner's drop, keep or important (its Step 5). Review is the whole-folder pass.
 
 1. Read the entries in `_greenhouse/` with `status: parked`.
 2. Summarize in chat: title + one-line gist per entry. Flag any that look resolved by since-completed work, or stale enough to be worth pruning.

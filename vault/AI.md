@@ -36,8 +36,8 @@ The `obsidian` CLI is available when the Obsidian app is running with this vault
 	- `flows/`: `trace` only
 	- `guide/`: the gatherers (`sync-guide`, `interview`); its `coverage` field: `gap-check` only
 	- In a piece-folder: `triaged.md` and `timeline.md` (their owning workflows), and the Beats block in `output.md` (`beats` only)
-	- Task lines in any note: `sweep-tasks` only, after the owner confirms; a Question's chase task: the workflow closing it
-	- Heartbeat input notes: their `status:` (`heartbeat` and `debrief`) and `swept:` (`heartbeat.py` only); the end-of-run commit (`heartbeat.py finish` only)
+	- Task lines in any note: `enrich-tasks` only, after the owner confirms; a Question's chase task: the workflow closing it
+	- Input notes of a sweep: their `status:` (`sweep` and `debrief`) and `swept:` (`sweep.py` only); the end-of-run commit (`sweep.py finish` only)
 	- The vault-root `standards/` folder: only when the owner explicitly asks (hand-owned rubrics)
 	- The vault-root `inbox/`: web-stub files only (`ingest`)
 	- Moving files into any folder named `curated/`

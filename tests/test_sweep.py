@@ -1,4 +1,4 @@
-"""Tests for heartbeat.py against a fixture vault, built into a temporary git repo per test.
+"""Tests for sweep.py against a fixture vault, built into a temporary git repo per test.
 
 Run from the repo root: python3 -m unittest discover tests
 """
@@ -12,13 +12,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent / "vault" / "scripts"
-SCRIPT = SCRIPTS / "heartbeat.py"
-FIXTURE = HERE / "heartbeat" / "vault"
-EXPECTED = HERE / "heartbeat" / "expected" / "log-vault.md"
+SCRIPT = SCRIPTS / "sweep.py"
+FIXTURE = HERE / "sweep" / "vault"
+EXPECTED = HERE / "sweep" / "expected" / "log-vault.md"
 NOW = "2026-11-20"
 
 sys.path.insert(0, str(SCRIPTS))
-import heartbeat  # noqa: E402
+import sweep  # noqa: E402
 import vaultyaml  # noqa: E402
 
 # Keep the owner's git config (signing, hooks, default branch) out of the test repos.
@@ -26,15 +26,15 @@ GIT_ENV = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1"
                GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.com",
                GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.com")
 
-LOG_ENTRY = '    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n    steps: [propagate, sweep-tasks]\n'
-JOURNAL_ENTRY = '    inputs: "journal/YYYY-MM-DD.md"\n    cutoff: 2026-11-10\n    steps: [sweep-tasks]\n'
+LOG_ENTRY = '    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n    steps: [propagate, enrich-tasks]\n'
+JOURNAL_ENTRY = '    inputs: "journal/YYYY-MM-DD.md"\n    cutoff: 2026-11-10\n    steps: [enrich-tasks]\n'
 KICKOFF = "gig/lib/2026/2026-11-10 kickoff call.md"
 DEBRIEF_NOTE = "gig/lib/2026/2026-11-11 owes debrief.md"
 ALL_DONE = "gig/lib/2026/2026-11-12 all done.md"
 
 
 class Vault(unittest.TestCase):
-    """A fresh copy of the fixture vault, committed once with a non-heartbeat message."""
+    """A fresh copy of the fixture vault, committed once with a non-sweep message."""
 
     entry = LOG_ENTRY
     use_git = True
@@ -56,7 +56,7 @@ class Vault(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def write_config(self, entry, extra=""):
-        self.config.write_text("heartbeat:\n  %s:\n%s%s"
+        self.config.write_text("sweep:\n  %s:\n%s%s"
                                % (self.vault, entry, extra), encoding="utf-8")
 
     def git(self, *args):
@@ -115,7 +115,7 @@ class Vault(unittest.TestCase):
 
 # ---- the stamp -----------------------------------------------------------------
 class BodyHash(unittest.TestCase):
-    h = staticmethod(heartbeat.body_hash)
+    h = staticmethod(sweep.body_hash)
 
     def test_is_twelve_hex_digits(self):
         self.assertRegex(self.h("Hello"), r"\A[0-9a-f]{12}\Z")
@@ -198,13 +198,13 @@ class LogVault(Vault):
         self.assertNotIn("all done", out)
 
     def test_output_starts_with_the_steps(self):
-        self.assertTrue(self.output().startswith("Steps: propagate, sweep-tasks\n\n## Owes a debrief\n"))
+        self.assertTrue(self.output().startswith("Steps: propagate, enrich-tasks\n\n## Owes a debrief\n"))
 
     def test_config_problems_for_this_vault_follow_the_steps(self):
-        self.write_config(LOG_ENTRY.replace("sweep-tasks", "sweep_tasks"),
+        self.write_config(LOG_ENTRY.replace("enrich-tasks", "enrich_tasks"),
                           '  /some/other/vault:\n    inputs: "x"\n')
         out = self.output()
-        self.assertTrue(out.startswith("Steps: propagate, sweep_tasks\nConfig: heartbeat: %s: step 'sweep_tasks' "
+        self.assertTrue(out.startswith("Steps: propagate, enrich_tasks\nConfig: sweep: %s: step 'enrich_tasks' "
                                        "isn't a vault workflow\n\n" % self.vault), out)
         self.assertNotIn("other/vault", out)
 
@@ -212,6 +212,13 @@ class LogVault(Vault):
         self.assertIn(KICKOFF, self.listed(self.output()))
         self.mark(KICKOFF)
         self.assertNotIn(KICKOFF, self.listed(self.output()))
+
+    def test_a_stamp_from_an_earlier_version_still_counts(self):
+        """The hash is a literal, so a change to how stamps are worked out can't relist every note."""
+        rel = "gig/lib/2026/2026-11-17 old stamp.md"
+        self.write_note(rel, "---\nswept: 4ffa1c88b362\n---\nCalled the [[gig/people/supplier|supplier]].\n\n"
+                             "- [ ] Send the [plan](../../docs/plan.md)\n")
+        self.assertNotIn(rel, self.listed(self.output()))
 
     def test_frontmatter_is_not_part_of_the_stamp(self):
         self.mark(KICKOFF)
@@ -222,7 +229,7 @@ class LogVault(Vault):
         self.write_note("gig/lib/2026/2026-11-17 moved.md",
                         "Feeds [[gig/_wayfinder/launch/vendor quote|the quote]] and [map](../../_wayfinder/launch/map.md).\n")
         self.mark("gig/lib/2026/2026-11-17 moved.md")
-        self.commit("heartbeat: 1 note, 1 file")
+        self.commit("sweep: 1 note, 1 file")
         self.git("mv", "gig/lib/2026/2026-11-17 moved.md", "gig/curated/2026-11-17 moved.md")
         self.replace("gig/curated/2026-11-17 moved.md", "[[gig/_wayfinder/launch/vendor quote|", "[[launch/vendor quote|")
         self.replace("gig/curated/2026-11-17 moved.md", "(../../_wayfinder", "(../_wayfinder")
@@ -231,7 +238,7 @@ class LogVault(Vault):
 
     def test_body_edit_relists_with_changes_marked(self):
         self.mark(KICKOFF)
-        self.commit("heartbeat: 1 note, 1 file")
+        self.commit("sweep: 1 note, 1 file")
         self.append(KICKOFF, "Something added later.\n")
         out = self.output()
         self.assertIn("- 2026-11-10 · %s · content · uncommitted" % KICKOFF, self.section(out, "To process"))
@@ -239,7 +246,7 @@ class LogVault(Vault):
 
     def test_edit_committed_by_something_else_still_compares_with_the_swept_version(self):
         self.mark(KICKOFF)
-        self.commit("heartbeat: 1 note, 1 file")
+        self.commit("sweep: 1 note, 1 file")
         self.replace(KICKOFF, "Kickoff with the client.", "Kickoff with the new client.")
         self.commit("save: fix")
         out = self.output()
@@ -248,7 +255,7 @@ class LogVault(Vault):
 
     def test_tick_is_labelled_tasks_ticked(self):
         self.mark(KICKOFF)
-        self.commit("heartbeat: 1 note, 1 file")
+        self.commit("sweep: 1 note, 1 file")
         self.replace(KICKOFF, "- [ ] Send the agenda", "- [x] Send the agenda")
         self.commit("save: ticked")
         out = self.output()
@@ -294,7 +301,7 @@ class LogVault(Vault):
         self.assertIn("  line 40\n\n", out)
         self.assertNotIn("line 41\n", out)
         self.mark(rel)
-        self.commit("heartbeat: 1 note, 1 file")
+        self.commit("sweep: 1 note, 1 file")
         self.replace(rel, "line 50\n", "line 50 changed\n")
         out = self.output()
         self.assertIn("Long note (100 lines): showing the changed lines with 3 lines around them.", out)
@@ -343,7 +350,7 @@ class Surfaces(Vault):
                       self.output())
 
     def test_map_links_resolve_by_path_suffix_to_the_nearest_match(self):
-        links = heartbeat.Links(["gig/_wayfinder/launch/map.md", "other/_wayfinder/launch/map.md",
+        links = sweep.Links(["gig/_wayfinder/launch/map.md", "other/_wayfinder/launch/map.md",
                                  "gig/lib/note.md"])
         self.assertEqual(links.resolve("gig/_wayfinder/launch/map", "x.md"), "gig/_wayfinder/launch/map.md")
         self.assertEqual(links.resolve("launch/map.md", "other/lib/x.md"), "other/_wayfinder/launch/map.md")
@@ -362,10 +369,10 @@ class Surfaces(Vault):
 
 class Errors(Vault):
     def test_missing_entry_exits_with_message(self):
-        self.config.write_text("heartbeat:\n  /some/other/vault:\n%s" % LOG_ENTRY, encoding="utf-8")
+        self.config.write_text("sweep:\n  /some/other/vault:\n%s" % LOG_ENTRY, encoding="utf-8")
         r = self.run_script()
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("no heartbeat: entry", r.stderr)
+        self.assertIn("no sweep: entry", r.stderr)
         self.assertIn(str(self.vault), r.stderr)
 
     def test_missing_config_exits_with_message(self):
@@ -375,7 +382,7 @@ class Errors(Vault):
         self.assertIn("no config", r.stderr)
 
     def test_entry_without_inputs_exits_with_message(self):
-        self.config.write_text("heartbeat:\n  %s:\n    cutoff: 2026-11-10\n" % self.vault, encoding="utf-8")
+        self.config.write_text("sweep:\n  %s:\n    cutoff: 2026-11-10\n" % self.vault, encoding="utf-8")
         r = self.run_script()
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("inputs", r.stderr)
@@ -386,7 +393,7 @@ class Mark(Vault):
     def test_writes_the_stamp_and_nothing_else(self):
         before = self.text(KICKOFF)
         out = self.mark(KICKOFF)
-        h = heartbeat.body_hash(vaultyaml.split_frontmatter(before)[1])
+        h = sweep.body_hash(vaultyaml.split_frontmatter(before)[1])
         self.assertEqual(out, "- %s · swept: %s\n" % (KICKOFF, h))
         self.assertEqual(self.text(KICKOFF), before.replace('\n---\n', '\nswept: %s\n---\n' % h, 1))
 
@@ -394,13 +401,13 @@ class Mark(Vault):
         rel = "gig/notes/2026-11-13 stray log.md"
         self.mark(rel)
         self.assertEqual(self.text(rel), "---\nswept: %s\n---\nA log note filed outside the log folder.\n"
-                         % heartbeat.body_hash("A log note filed outside the log folder."))
+                         % sweep.body_hash("A log note filed outside the log folder."))
 
     def test_updates_an_old_stamp(self):
         self.append(DEBRIEF_NOTE, "More.\n")
         self.mark(str(self.note(DEBRIEF_NOTE)))  # an absolute path works too
         fm, body = vaultyaml.read_note(self.note(DEBRIEF_NOTE))
-        self.assertEqual(fm["swept"], heartbeat.body_hash(body))
+        self.assertEqual(fm["swept"], sweep.body_hash(body))
         self.assertEqual(fm["status"], "needs-debrief")
         self.assertEqual(self.text(DEBRIEF_NOTE).count("swept:"), 1)
 
@@ -436,7 +443,7 @@ class Migrate(Vault):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(r.stdout.endswith("Changed 3 notes.\n"))
         self.assertEqual(self.text(ALL_DONE), "---\nswept: %s\n---\nNothing left to do here.\n"
-                         % heartbeat.body_hash("Nothing left to do here."))
+                         % sweep.body_hash("Nothing left to do here."))
         out = self.output()
         self.assertEqual(self.section(out, "Owes a debrief"), ["- 2026-11-11 · %s · uncommitted" % DEBRIEF_NOTE])
         self.assertIn("- 2026-11-12 · gig/lib/2026/2026-11-12 half done.md · new · uncommitted",
@@ -454,7 +461,7 @@ class Migrate(Vault):
         }
         for rel, body in notes.values():
             self.write_note(rel, "---\nstatus: done\n---\n" + body)
-        self.commit("heartbeat: 4 notes, 4 files")
+        self.commit("sweep: 4 notes, 4 files")
         self.git("mv", notes["move"][0], "gig/curated/2026-11-17 move.md")
         self.replace("gig/curated/2026-11-17 move.md", "[[gig/_wayfinder/launch/map|", "[[_wayfinder/launch/map|")
         self.replace(notes["links"][0], "[[gig/_wayfinder/launch/vendor quote]]", "[[launch/vendor quote]]")
@@ -463,7 +470,7 @@ class Migrate(Vault):
         self.commit("save: tidy")
         self.assertEqual(self.listed(self.output()).count("2026-11-17 · "), 4)
         self.assertEqual(self.run_command("migrate", "--apply").returncode, 0)
-        self.commit("heartbeat: migrate")
+        self.commit("sweep: migrate")
         self.assertNotIn("2026-11-17", self.output())
         self.append(notes["added"][0], "Something new.\n")
         self.assertIn("2026-11-17 added.md · content", self.listed(self.output()))
@@ -482,7 +489,7 @@ class Finish(Vault):
         self.append("gig/lib/Undated note.md", "The owner's own edit.\n")
         r = self.finish("--swept", KICKOFF, "--files", "gig/_wayfinder/launch/vendor quote.md")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(self.committed(), ["heartbeat: 1 note, 2 files", "gig/_wayfinder/launch/vendor quote.md",
+        self.assertEqual(self.committed(), ["sweep: 1 note, 2 files", "gig/_wayfinder/launch/vendor quote.md",
                                             KICKOFF])
         self.assertIn("swept:", self.git("show", "HEAD:" + KICKOFF))
         status = self.git("status", "--porcelain")
@@ -527,7 +534,7 @@ class NoGit(Vault):
 
     def test_listing_works_and_says_so(self):
         out = self.output()
-        self.assertTrue(out.startswith("Steps: propagate, sweep-tasks\nGit: not a git repo, so changed lines "
+        self.assertTrue(out.startswith("Steps: propagate, enrich-tasks\nGit: not a git repo, so changed lines "
                                        "aren't marked and finish won't commit.\n\n"))
         self.assertIn("- 2026-11-10 · %s · new" % KICKOFF, self.section(out, "To process"))
         self.assertNotIn("uncommitted", out)
@@ -618,57 +625,57 @@ class IsInput(unittest.TestCase):
     def test_a_list_matches_any_of_its_patterns(self):
         root = Path("/v")
         entry = {"inputs": ["YYYY-MM-DD *.md", "a/jira/YYYY-MM-DD*.md"], "cutoff": "2026-11-10"}
-        self.assertTrue(heartbeat.is_input(root, root / "b/2026-11-10 call.md", entry))
-        self.assertTrue(heartbeat.is_input(root, root / "a/jira/2026-11-10.md", entry))
-        self.assertTrue(heartbeat.is_input(root, root / "a/jira/2026-11-10-2.md", entry))
-        self.assertFalse(heartbeat.is_input(root, root / "b/jira/2026-11-10.md", entry))
+        self.assertTrue(sweep.is_input(root, root / "b/2026-11-10 call.md", entry))
+        self.assertTrue(sweep.is_input(root, root / "a/jira/2026-11-10.md", entry))
+        self.assertTrue(sweep.is_input(root, root / "a/jira/2026-11-10-2.md", entry))
+        self.assertFalse(sweep.is_input(root, root / "b/jira/2026-11-10.md", entry))
 
     def test_matches(self):
         root = Path("/v")
-        self.assertTrue(heartbeat.is_input(root, root / "a/b/2026-11-10 call.md", self.entry))
-        self.assertFalse(heartbeat.is_input(root, root / "a/wiki/2026-11-10 call.md", self.entry))
-        self.assertFalse(heartbeat.is_input(root, root / "a/2026-11-09 call.md", self.entry))
-        self.assertFalse(heartbeat.is_input(root, root / "a/Call.md", self.entry))
-        self.assertFalse(heartbeat.is_input(root, Path("/elsewhere/2026-11-10 call.md"), self.entry))
+        self.assertTrue(sweep.is_input(root, root / "a/b/2026-11-10 call.md", self.entry))
+        self.assertFalse(sweep.is_input(root, root / "a/wiki/2026-11-10 call.md", self.entry))
+        self.assertFalse(sweep.is_input(root, root / "a/2026-11-09 call.md", self.entry))
+        self.assertFalse(sweep.is_input(root, root / "a/Call.md", self.entry))
+        self.assertFalse(sweep.is_input(root, Path("/elsewhere/2026-11-10 call.md"), self.entry))
 
     def test_config_entry_for(self):
-        config = {"heartbeat": {"/v": self.entry}}
-        self.assertEqual(heartbeat.config_entry_for(Path("/v"), config), self.entry)
-        self.assertIsNone(heartbeat.config_entry_for(Path("/w"), config))
-        self.assertIsNone(heartbeat.config_entry_for(Path("/v"), None))
+        config = {"sweep": {"/v": self.entry}}
+        self.assertEqual(sweep.config_entry_for(Path("/v"), config), self.entry)
+        self.assertIsNone(sweep.config_entry_for(Path("/w"), config))
+        self.assertIsNone(sweep.config_entry_for(Path("/v"), None))
 
 
 class CheckConfig(unittest.TestCase):
     def test_reports_unknown_steps(self):
-        config = {"heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
-                                       "steps": ["propagate", "sweep-tasks"]},
+        config = {"sweep": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
+                                       "steps": ["propagate", "enrich-tasks"]},
                                 "/w": {"inputs": "journal/YYYY-MM-DD.md", "cutoff": "2026-11-10",
-                                       "steps": ["sweep_tasks"]}}}
-        self.assertEqual(heartbeat.config_problems(config), [
-            "heartbeat: /w: step 'sweep_tasks' isn't a vault workflow"])
-        self.assertEqual(heartbeat.config_problems(config, vault=Path("/v")), [])
+                                       "steps": ["enrich_tasks"]}}}
+        self.assertEqual(sweep.config_problems(config), [
+            "sweep: /w: step 'enrich_tasks' isn't a vault workflow"])
+        self.assertEqual(sweep.config_problems(config, vault=Path("/v")), [])
 
     def test_propagate_is_a_step_and_minute_is_not(self):
-        config = {"heartbeat": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
+        config = {"sweep": {"/v": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
                                        "steps": ["propagate", "minute"]}}}
-        self.assertEqual(heartbeat.config_problems(config), [
-            "heartbeat: /v: step 'minute' is a shortcut that runs heartbeat, so it can't be one of "
-            "heartbeat's steps (use propagate)"])
+        self.assertEqual(sweep.config_problems(config), [
+            "sweep: /v: step 'minute' is a shortcut that runs sweep, so it can't be one of "
+            "sweep's steps (use propagate)"])
 
     def test_reports_unusable_entry(self):
-        config = {"heartbeat": {"/v": {"inputs": "*.md"}}}
-        problems = heartbeat.config_problems(config)
+        config = {"sweep": {"/v": {"inputs": "*.md"}}}
+        problems = sweep.config_problems(config)
         self.assertEqual(len(problems), 1)
         self.assertIn("YYYY-MM-DD", problems[0])
 
-    def test_no_heartbeat_section_is_fine(self):
-        self.assertEqual(heartbeat.config_problems({"compass": {"file": "~/Compass.md"}}), [])
-        self.assertEqual(heartbeat.config_problems(None), [])
+    def test_no_sweep_section_is_fine(self):
+        self.assertEqual(sweep.config_problems({"compass": {"file": "~/Compass.md"}}), [])
+        self.assertEqual(sweep.config_problems(None), [])
 
     def test_command_line(self):
         with tempfile.TemporaryDirectory() as d:
             cfg = Path(d) / "config.yml"
-            cfg.write_text('heartbeat:\n  /w:\n    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n'
+            cfg.write_text('sweep:\n  /w:\n    inputs: "YYYY-MM-DD *.md"\n    cutoff: 2026-11-10\n'
                            '    steps: [propagate]\n', encoding="utf-8")
             r = subprocess.run([sys.executable, str(SCRIPT), "--check-config", "--config", str(cfg)],
                                capture_output=True, text=True, encoding="utf-8")
@@ -681,13 +688,13 @@ class FallbackYaml(unittest.TestCase):
 
     def test_config_shape(self):
         raw = ("# comment\ncompass:\n  file: ~/Compass.md\nexample:\n  folders:\n    - ~/a\n    - ~/b\n"
-               "heartbeat:\n  ~/vault:\n    inputs: \"YYYY-MM-DD *.md\"  \n    cutoff: 2026-11-10  # day one\n"
-               "    steps: [propagate, sweep-tasks]\n")
+               "sweep:\n  ~/vault:\n    inputs: \"YYYY-MM-DD *.md\"  \n    cutoff: 2026-11-10  # day one\n"
+               "    steps: [propagate, enrich-tasks]\n")
         self.assertEqual(vaultyaml.parse_fallback(raw), {
             "compass": {"file": "~/Compass.md"},
             "example": {"folders": ["~/a", "~/b"]},
-            "heartbeat": {"~/vault": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
-                                      "steps": ["propagate", "sweep-tasks"]}}})
+            "sweep": {"~/vault": {"inputs": "YYYY-MM-DD *.md", "cutoff": "2026-11-10",
+                                      "steps": ["propagate", "enrich-tasks"]}}})
 
     def test_frontmatter_shape(self):
         raw = 'date: "[[2026-11-10]]"\ntime: "10:30"\ntags:\n- ai-generated\nstatus: needs-debrief\nswept: "012345678901"\nempty:\n'

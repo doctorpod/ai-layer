@@ -53,10 +53,10 @@ Drop the `vault/` layer into any Obsidian vault and get:
 
 **Tracking and planning**
 - **Capture log note** — file content as a dated log note in the right gig log folder
-- **Minute** — log a change and run heartbeat on it straight away
-- **Heartbeat** — sweep every new log or journal note: run its steps, record what's still owed, and commit; then show one parked greenhouse idea to drop, keep or mark important
+- **Minute** — log a change and sweep it straight away
+- **Sweep** — deal with every new log or journal note, or one you name: run its steps, record what's still owed, and commit; then show one parked greenhouse idea to drop, keep or mark important
 - **Wayfinder** — map a too-big project into a destination and small decisions worked through across sessions
-- **Sweep tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
+- **Enrich tasks** — tidy a note's dangling tasks with a thread link and plain-word fields, writing only what you confirm
 
 **Reflection**
 - **Reflect** — surface patterns, observations, and open loops across a scope of notes
@@ -74,7 +74,7 @@ Both contexts also include (from `shared/`):
 - **Grill me** — relentless interrogation that captures decisions into a durable ADR-style record
 - **Rubber duck** — talk a problem through with honest, brief pushback
 - **Readback** — check your own explanation against the evidence until it's right
-- **Greenhouse** — park early-stage ideas for later review (heartbeat brings one back each day)
+- **Greenhouse** — park early-stage ideas for later review (a sweep brings one back each day)
 - **Validate AI setup** — check the AI layer is correctly installed
 
 ---
@@ -82,6 +82,8 @@ Both contexts also include (from `shared/`):
 ## Rules of construction
 
 `docs/RULES.md` holds the rules every workflow, script and surface must keep, and the patterns to reuse: simple and elegant first, the owner decides, everything written has a reader, derive rather than store, layer rather than widen, and so on. It's checked when something is designed or revised, not walked at runtime. It stays near ten rules, and `post-mortem` sharpens it when something goes wrong.
+
+[`docs/VOCABULARY.md`](docs/VOCABULARY.md) holds the five words that describe any vault (capture, pile, reminder, log, reference), and the three rules that go with them.
 
 `docs/workflow-spec.md` is the shape a workflow takes: an outcome, inputs, an output contract, must-nots, known gotchas and a done check, rather than a recipe of steps. Rules that several workflows share live in `shared/snippets/`: for example, `wiki-page.md` is the KB wiki page contract that `ingest`, `debrief` and `normalise` all follow.
 
@@ -167,10 +169,10 @@ Some workflows need values specific to this machine, such as paths to notes outs
 cp "$AI_LAYER/shared/config.example.yml" "$AI_LAYER/shared/config.yml"
 ```
 
-`shared/config.yml` is git-ignored. Every install reads it at `$AI_LAYER/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `heartbeat:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
+`shared/config.yml` is git-ignored. Every install reads it at `$AI_LAYER/shared/config.yml`. Each top-level key is named after the workflow or script it configures (`compass:`, `sweep:`), with its settings nested underneath. A workflow that needs a value that isn't set stops and asks; it never guesses.
 
 One key serves every session:
-- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test). Other keys name a place by its folder name alone, such as `repos:` in a `heartbeat:` entry, so each path is written once.
+- `places:` lists every vault and repo on this machine with one line on what each holds, so a session knows where to look beyond its own target. `install-target.sh` adds a line for each new target, unless given `--no-places` (for throwaway installs such as a smoke test). Other keys name a place by its folder name alone, such as `repos:` in a `sweep:` entry, so each path is written once.
 
 ---
 

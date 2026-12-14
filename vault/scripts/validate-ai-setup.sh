@@ -107,13 +107,13 @@ if [ -f "$CONFIG" ]; then
   warn "This target is listed in places:" "$r" "Add '  $here: <what it holds>' under places: in $CONFIG"
 fi
 
-# heartbeat config (only when this machine has a config)
+# sweep config (only when this machine has a config)
 if [ -f "$CONFIG" ]; then
   while IFS= read -r problem; do
     [ -n "$problem" ] || continue
-    warn "heartbeat config — $problem" "problem" "Fix the heartbeat: entry in $CONFIG (example in $LAYER/shared/config.example.yml)"
+    warn "sweep config — $problem" "problem" "Fix the sweep: entry in $CONFIG (example in $LAYER/shared/config.example.yml)"
   done <<EOF
-$(python3 "$LAYER/vault/scripts/heartbeat.py" --check-config --config "$CONFIG" 2>&1)
+$(python3 "$LAYER/vault/scripts/sweep.py" --check-config --config "$CONFIG" 2>&1)
 EOF
 fi
 

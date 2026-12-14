@@ -1,4 +1,4 @@
-Steps: propagate, sweep-tasks
+Steps: propagate, enrich-tasks
 
 ## Owes a debrief
 

@@ -102,8 +102,8 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 
 .grp.sel .g-box { stroke: var(--sel); opacity: 1; stroke-dasharray: none; }
 svg.dimmed .grp:not(.sel) { opacity: .5; }
 .g-box.spine { stroke: var(--sel); stroke-dasharray: none; stroke-width: 1.6; opacity: .8; }
-.node.k-file[data-id=log] rect.b, .node[data-id=heartbeat] rect.b, .node[data-id=next] rect.b { stroke-width: 2.8; }
-.node[data-id=log] .l, .node[data-id=heartbeat] .l, .node[data-id=next] .l { font-size: 17px; }
+.node.k-file[data-id=log] rect.b, .node[data-id=sweep] rect.b, .node[data-id=next] rect.b { stroke-width: 2.8; }
+.node[data-id=log] .l, .node[data-id=sweep] .l, .node[data-id=next] .l { font-size: 17px; }
 .badge circle { fill: var(--ink); }
 .badge text { fill: var(--bg); font-size: 9.5px; font-weight: 700; }
 .g-box.home { stroke: var(--ink); stroke-dasharray: none; stroke-width: 1.6; stroke-opacity: .55; fill: color-mix(in srgb, var(--ink) 4%, transparent); }
@@ -130,7 +130,7 @@ aside#info blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid
 <main>
 <section class="panel" id="map">
   <h2>The nouns and how they fit <span class="n">work/doing-machine · destination paragraph</span></h2>
-  <p class="cap">Across the top, the spine: one door in (a log note), one engine (heartbeat), one place to look (Tasks queries). Below it, everything you act on is a task, inside a thread, inside a home. The numbered badges are the paragraph lines each noun comes from. Click a noun, or a line below.</p>
+  <p class="cap">Across the top, the spine: one door in (a log note), one engine (sweep), one place to look (Tasks queries). Below it, everything you act on is a task, inside a thread, inside a home. The numbered badges are the paragraph lines each noun comes from. Click a noun, or a line below.</p>
   <div class="scroll"><svg id="d-dm"></svg></div>
 </section>
 <section class="panel" id="para">
@@ -147,21 +147,21 @@ const LABEL = { home: 'home', thread: 'thread', item: 'item' };
 const N = (id, k, x, y, w, h, l, s, ln) => ({ id, k, x, y, w, h, l, s, ln });
 const LINES = [
   'Everything that happens becomes a dated **log note**, written by me or by Claude. That\'s the only way in.',
-  '**Heartbeat** applies each new log note everywhere it matters, tasks included, then stamps it swept. "**Minute this**" means write it and run heartbeat on it now.',
+  '**Sweep** applies each new log note everywhere it matters, tasks included, then stamps it swept. "**Minute this**" means write it and sweep it now.',
   'A log note can change an **item**, and the only kind is a **task**. Every item belongs to a **thread**.',
   'Every thread I chart is a **map**. It starts as my own **seed** (in the greenhouse) or as someone else\'s **ask** (a ticket, a client want). Charting it means refining it until what done means is agreed: by me for a seed, by them for an ask. A **single ticket** comes with its own thread, its work folder or checklist, and needs no map.',
   'Threads live in a **home**: a gig or a project folder.',
   '**Tasks queries** in Obsidian are the one place I look to know what to do. They read the task lines straight from the notes, waypoints and checklists included, so there\'s no list to rebuild.',
-  'If a log note changes what\'s true about a subject, heartbeat flags it for a **debrief**. Debrief is the only way into the **wiki**. Its open questions are tasks, and its flag opens every heartbeat run until it\'s done.',
+  'If a log note changes what\'s true about a subject, the sweep flags it for a **debrief**. Debrief is the only way into the **wiki**. Its open questions are tasks, and its flag opens every sweep until it\'s done.',
 ];
-const NOUNS = ['log', 'heartbeat', 'task', 'map', 'seed', 'ask', 'home', 'next', 'debrief'];
+const NOUNS = ['log', 'sweep', 'task', 'map', 'seed', 'ask', 'home', 'next', 'debrief'];
 const KIND = { you: 'who', file: 'noun', vault: 'workflow', script: 'derived', shared: 'origin', docs: 'thread', ext: 'outside' };
 const W = (k, p, d) => ({ k, p, d });
 const INFO = {
   who: W('you', '', 'You or Claude. Authorship is recorded by the ai-generated tag; it doesn\'t change where the note goes.'),
-  minute: W('vault', '"minute this"', 'A shortcut, not a workflow with its own rules: capture the note, then run heartbeat on just that note.'),
-  log: W('file', 'dated log note', 'The one door in. Anything that changes the machine enters as one. heartbeat stamps it swept: once dealt with; an edit makes it due again. status: needs-debrief marks one that owes a debrief.'),
-  heartbeat: W('vault', 'vault/workflows/heartbeat.md', 'The deep module. Holds every processing rule: propagation, threading tasks, what a note owes. Its script does the mechanics; anything that changes what\'s true is flagged for debrief instead.'),
+  minute: W('vault', '"minute this"', 'A shortcut, not a workflow with its own rules: capture the note, then sweep just that note.'),
+  log: W('file', 'dated log note', 'The one door in. Anything that changes the machine enters as one. A sweep stamps it swept: once dealt with; an edit makes it due again. status: needs-debrief marks one that owes a debrief.'),
+  sweep: W('vault', 'vault/workflows/sweep.md', 'The deep module. Holds every processing rule: propagation, threading tasks, what a note owes. Its script does the mechanics; anything that changes what\'s true is flagged for debrief instead.'),
   home: W('file', 'a gig or a project folder', 'Where threads live. A home outlives any one thread, so it holds many maps. "Project" now only ever means a home.'),
   thread: W('docs', 'one line of work', 'Every item belongs to one. Two shapes: a map you chart, or a single ticket that brings its own work folder or checklist.'),
   map: W('docs', '<home>/_wayfinder/<slug>/map.md', 'The only thread shape you make. A destination and its waypoints. Charting means refining until what done means is agreed. A quick chart exists for clear, linear jobs.'),
@@ -174,7 +174,7 @@ const INFO = {
   debrief: W('vault', 'vault/workflows/debrief.md', 'The gate for truth. Takes flagged log notes as sources, writes the wiki, and clears the flag. Its open questions become chase tasks.'),
   wiki: W('ext', '<kb>/wiki/  ·  questions/', 'The knowing machine, out of scope here. It meets the doing machine at exactly two points: debrief going in, and its questions coming back as tasks.'),
 };
-const LN = { who: [1], minute: [2], log: [1, 2, 3, 7], heartbeat: [2, 7], item: [3], task: [3, 6, 7], thread: [3, 4, 5, 6], map: [4, 6], seed: [4], ask: [4], ticket: [4, 6], home: [5], next: [6], debrief: [7], wiki: [7] };
+const LN = { who: [1], minute: [2], log: [1, 2, 3, 7], sweep: [2, 7], item: [3], task: [3, 6, 7], thread: [3, 4, 5, 6], map: [4, 6], seed: [4], ask: [4], ticket: [4, 6], home: [5], next: [6], debrief: [7], wiki: [7] };
 
 const SPEC = {
   w: 1200, h: 680,
@@ -186,9 +186,9 @@ const SPEC = {
   ],
   nodes: [
     N('who', 'you', 40, 18, 160, 52, 'me or Claude', 'whoever writes it'),
-    N('minute', 'vault', 230, 18, 175, 52, '"minute this"', 'write it, heartbeat it now'),
+    N('minute', 'vault', 230, 18, 175, 52, '"minute this"', 'write it, sweep it now'),
     N('log', 'file', 40, 112, 250, 90, 'log note', 'dated · the only way in'),
-    N('heartbeat', 'vault', 400, 112, 260, 90, 'heartbeat', 'applies each new note everywhere, then stamps it swept'),
+    N('sweep', 'vault', 400, 112, 260, 90, 'sweep', 'applies each new note everywhere, then stamps it swept'),
     N('next', 'script', 930, 112, 240, 90, 'Tasks queries', 'the one place I look · read live, never built'),
     N('task', 'file', 455, 385, 125, 64, 'task', 'something to do'),
     N('map', 'docs', 700, 330, 200, 76, 'map', 'charted thread · _wayfinder/<slug>/'),
@@ -201,10 +201,10 @@ const SPEC = {
   edges: [
     { a: 'who', b: 'log', as: 'b', bs: 't', bo: [-45, 0] },
     { a: 'minute', b: 'log', as: 'b', bs: 't', bo: [60, 0] },
-    { a: 'minute', b: 'heartbeat', as: 'r', bs: 't', dash: true, l: 'runs it now' },
-    { a: 'log', b: 'heartbeat', k: 'vault', l: 'each new one' },
-    { a: 'heartbeat', b: 'task', as: 'b', bs: 't', ao: [-12, 0], via: [[518, 300]], k: 'vault', l: 'changes a task', lo: [0, -60] },
-    { a: 'heartbeat', b: 'debrief', as: 'b', bs: 't', ao: [-110, 0], via: [[420, 236], [155, 236]], k: 'vault', l: 'flags it if it changes what\'s true' },
+    { a: 'minute', b: 'sweep', as: 'r', bs: 't', dash: true, l: 'runs it now' },
+    { a: 'log', b: 'sweep', k: 'vault', l: 'each new one' },
+    { a: 'sweep', b: 'task', as: 'b', bs: 't', ao: [-12, 0], via: [[518, 300]], k: 'vault', l: 'changes a task', lo: [0, -60] },
+    { a: 'sweep', b: 'debrief', as: 'b', bs: 't', ao: [-110, 0], via: [[420, 236], [155, 236]], k: 'vault', l: 'flags it if it changes what\'s true' },
     { a: 'debrief', b: 'wiki', l: 'the only way in' },
     { a: 'debrief', b: 'task', as: 'r', bs: 'l', ao: [0, -12], bo: [0, 6], k: 'vault', l: 'questions → tasks', lo: [0, -14] },
     { a: 'task', b: 'next', as: 'r', bs: 'b', bo: [-85, 0], via: [[680, 417], [680, 226], [970, 226]], dash: true, k: 'script', l: 'read live' },
