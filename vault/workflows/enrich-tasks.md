@@ -1,11 +1,11 @@
 ---
 name: enrich-tasks
-description: Enrich a note's dangling tasks (usually a meeting or stand-up note) by proposing a thread link and plain-word fields for each, then writing only what the user confirms. Run by heartbeat as part of processing a note, or by hand.
+description: Enrich a note's dangling tasks (usually a meeting or stand-up note) by proposing a thread link and plain-word fields for each, then writing only what the user confirms. Run by `sweep` as part of processing a note, or by hand.
 ---
 
 # Enrich tasks
 
-Triggered by: "enrich the tasks", "enrich tasks", "tidy the tasks", "enrich" + a note's tasks. `heartbeat` runs it on each note it processes (including through "minute this").
+Triggered by: "enrich the tasks", "enrich tasks", "tidy the tasks", "enrich" + a note's tasks. `sweep` runs it on each note it processes (including through "minute this").
 
 > [!warning] Must not
 > Never edit a note without the user's confirmation of the proposal table in this session. That holds when this workflow is run by another workflow: a change agreed there doesn't cover the edits proposed here.
@@ -27,7 +27,7 @@ A note's `status:` means **parked** when it's `inactive`, `backlog`, `parked` or
 ## Step 1: Find the dangling tasks
 
 - **Scope:** the note the user named. Read the note itself.
-- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map, a ticket or a project note). Skip notes whose tasks are out of play: a parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder (`delivery/work/`), whose checkboxes are internal. A heartbeat input note is never skipped for its `status:`, which there records what heartbeat still owes the note.
+- **Dangling:** an open task (`- [ ]` or `- [/]`) with no link to a thread note (a wayfinder map, a ticket or a project note). Skip notes whose tasks are out of play: a parked or done `status:`, `ignore_tasks: true`, templates, and notes inside a work folder (`delivery/work/`), whose checkboxes are internal. One of `sweep`'s input notes is never skipped for its `status:`, which there records what the note is still owed.
 - None found: say so in one line and stop.
 
 ## Step 2: Know the threads

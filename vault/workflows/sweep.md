@@ -1,19 +1,19 @@
 ---
-name: heartbeat
-description: Sweep every new input note in the vault (log notes, or journal notes), deal with each one completely, record what's still owed in its status, and commit.
+name: sweep
+description: Sweep every new input note in the vault (log notes, or journal notes), or one named note. Deals with each one completely, records what's still owed in its status, and commits.
 ---
 
-# Heartbeat
+# Sweep
 
-Triggered by: "heartbeat", "run the heartbeat", "sweep the logs"
+Triggered by: "sweep", "run a sweep", "sweep the logs", "sweep this note", "sweep" + a note. The last two run single-note mode.
 
-Input notes are what makes things change in a vault: log notes, or journal notes in a vault that keeps a journal. heartbeat makes sure every new or edited one is dealt with completely: tracking surfaces updated, tasks threaded, any debrief it owes kept in view. It's run by hand several times a day, or on one note straight after it's written ("minute this" runs it in single-note mode).
+Input notes are what makes things change in a vault: log notes, or journal notes in a vault that keeps a journal. A sweep makes sure every new or edited one is dealt with completely: tracking surfaces updated, tasks threaded, any debrief it owes kept in view. It's run by hand several times a day, or on one note straight after it's written ("minute this" runs it in single-note mode).
 
 Every rule for processing an input note lives here. Other workflows point here and keep no copy.
 
-**Quiet by default.** heartbeat does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4), followed by one greenhouse line (Step 5). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
+**Quiet by default.** A sweep does its bookkeeping without narrating it. It speaks only to ask for a decision that's the owner's (a confirmation a step needs, a question about a note), and at the end to report what changed about what to do next (Step 4), followed by one greenhouse line (Step 5). No per-note announcements, no lists of files touched, no commit line unless the commit failed.
 
-heartbeat runs a vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `$AI_LAYER/vault/scripts/heartbeat.py`; spend effort only on judgement.
+A sweep runs the vault's `steps` on each note: `propagate` (below) or a vault workflow, followed in full with its own confirmations. Everything mechanical is done by `$AI_LAYER/vault/scripts/sweep.py`; spend effort only on judgement.
 
 ## States
 
@@ -21,14 +21,14 @@ Two frontmatter fields on an input note, both defined here and nowhere else:
 
 | Field | Means | Written by | Cleared by |
 |---|---|---|---|
-| `swept: <hash>` | heartbeat has looked at the note as it stands. A hash of its body, ignoring link paths, so moves don't count but any edit (a ticked task included) does. No stamp, or one that no longer matches, puts the note in "To process". | `heartbeat.py` only (`finish` or `mark`) | an edit to the body, which makes it stop matching |
-| `status: needs-debrief` | It changes what's true about a subject, so it owes a debrief. The only value `status:` takes. | heartbeat, when `propagate` stops for a debrief | `debrief`, which removes `status:` once it has taken the note as a source |
+| `swept: <hash>` | A sweep has looked at the note as it stands. A hash of its body, ignoring link paths, so moves don't count but any edit (a ticked task included) does. No stamp, or one that no longer matches, puts the note in "To process". | `sweep.py` only (`finish` or `mark`) | an edit to the body, which makes it stop matching |
+| `status: needs-debrief` | It changes what's true about a subject, so it owes a debrief. The only value `status:` takes. | sweep, when `propagate` stops for a debrief | `debrief`, which removes `status:` once it has taken the note as a source |
 
 A note with a matching stamp and no `status:` owes nothing. A skipped or stopped note gets no stamp, so it stays listed. Neither field describes the note's tasks.
 
 ## Step 1: Open with what's owed
 
-Run `python3 $AI_LAYER/vault/scripts/heartbeat.py .` from the vault root. Its output is everything this run needs:
+Run `python3 $AI_LAYER/vault/scripts/sweep.py .` from the vault root. Its output is everything this run needs:
 
 - **`Steps:`** the vault's steps, then any `Config:` problems. If it exits saying there's no config or no entry for this vault, stop (in single-note mode, take its fallback) and tell the owner to add one from the commented example in `$AI_LAYER/shared/config.example.yml`.
 - **Owes a debrief** and **To process**, each note with why it's listed: `new`, `content` or `tasks ticked` (changed lines marked `+` and `-`), `edited` (changes unknown), or a status as written.
@@ -59,7 +59,7 @@ Whenever the owner is asked about a note, they can answer with:
 - **"nothing needed":** the note is swept without running the steps.
 - **"stop":** end the loop here and go to Step 3 with what's done so far.
 
-Keep two running lists: the notes swept, and every other file heartbeat or its steps touched.
+Keep two running lists: the notes swept, and every other file the sweep or its steps touched.
 
 ### The `propagate` step
 
@@ -76,15 +76,15 @@ Work out where else the note belongs, and apply it there.
 
 ## Single-note mode
 
-Given one note ("minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4. Skip Step 5.
+Given one note ("sweep this note", "minute this", or the owner pointing at a note), run Step 1 without its opening report and take only that note's block, then Step 2 on that note alone, then Steps 3 and 4. Skip Step 5.
 
-If the vault has no `heartbeat:` entry, or the note isn't one of its input notes, run `propagate` and then `enrich-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
+If the vault has no `sweep:` entry, or the note isn't one of its input notes, run `propagate` and then `enrich-tasks` on it (if it has dangling tasks), set no `status:`, and finish with Step 4. Nothing is stamped or committed, so if there's nothing to report, the one line is `Applied <note>; nothing changes what's next.`
 
 ## Step 3: Finish
 
 If any file in either list was flagged `uncommitted` or listed under Uncommitted elsewhere in Step 1, list those and ask before including them. Leave out any the owner says no to. Then run, from the vault root:
 
-`python3 $AI_LAYER/vault/scripts/heartbeat.py finish . --swept <note> ... --files <file> ...`
+`python3 $AI_LAYER/vault/scripts/sweep.py finish . --swept <note> ... --files <file> ...`
 
 It stamps the swept notes, then commits only the named files. Run it whenever there was something to process, even if every note was skipped (no `--swept`). Say nothing about a commit that went through. If the commit is blocked, say why in Step 4; the files stay staged.
 

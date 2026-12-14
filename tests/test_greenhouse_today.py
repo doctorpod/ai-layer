@@ -15,7 +15,7 @@ SCRIPTS = HERE.parent / "vault" / "scripts"
 SCRIPT = SCRIPTS / "greenhouse-today.py"
 
 sys.path.insert(0, str(SCRIPTS))
-import heartbeat  # noqa: E402
+import sweep  # noqa: E402
 import vaultyaml  # noqa: E402
 
 # Keep the owner's git config out of the test repos.
@@ -50,7 +50,7 @@ class Greenhouse(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def write_config(self, repos):
-        self.config.write_text('heartbeat:\n  %s:\n%s    repos: %s\nplaces:\n  %s: "A vault."\n'
+        self.config.write_text('sweep:\n  %s:\n%s    repos: %s\nplaces:\n  %s: "A vault."\n'
                                '  %s: "A repo."\n  %s: "Another."\n'
                                % (self.vault, ENTRY, repos, self.vault, self.plain, self.other), encoding="utf-8")
 
@@ -155,7 +155,7 @@ class Answer(Greenhouse):
         self.assertEqual(self.run_script("drop", str(self.old)), "Dropped: %s is resolved.\n" % self.old)
         self.assertEqual(self.old.read_text(encoding="utf-8"),
                          "---\nsurfaced: 2026-12-08\ndue: 2027-01-19\nstatus: resolved\n---\n# Parked: Old idea\n\n"
-                         "What it is.\n\n## Resolved\n\nDropped in heartbeat on 2026-12-08.\n")
+                         "What it is.\n\n## Resolved\n\nDropped in sweep on 2026-12-08.\n")
         for day in ("2027-02-01", "2027-02-02", "2027-02-03"):
             self.assertNotIn(str(self.old), self.run_script(now=day))
 
@@ -163,7 +163,7 @@ class Answer(Greenhouse):
         self.run_script("drop", str(self.newer))
         self.assertEqual(self.newer.read_text(encoding="utf-8"),
                          "---\ntags: [x]\nstatus: resolved\n---\n# Newer idea\n\n"
-                         "## Resolved\n\nDropped in heartbeat on 2026-12-08.\n")
+                         "## Resolved\n\nDropped in sweep on 2026-12-08.\n")
 
     def test_entry_outside_a_greenhouse_is_refused(self):
         r = subprocess.run([sys.executable, str(SCRIPT), "keep", str(self.config)], capture_output=True, text=True)
@@ -174,16 +174,16 @@ class Answer(Greenhouse):
 class Repos(Greenhouse):
     def test_names_are_looked_up_in_places(self):
         config = vaultyaml.load_config(self.config)
-        entry = heartbeat.config_entry_for(self.vault, config)
-        self.assertEqual(heartbeat.repo_paths(config, entry), ([self.plain], []))
+        entry = sweep.config_entry_for(self.vault, config)
+        self.assertEqual(sweep.repo_paths(config, entry), ([self.plain], []))
 
     def test_unknown_and_ambiguous_names_are_config_problems(self):
         (self.tmp / "dup" / "plain").mkdir(parents=True)
         self.write_config("[plain, nope]")
         self.config.write_text(self.config.read_text() + '  %s: "Same name."\n' % (self.tmp / "dup" / "plain"))
-        problems = heartbeat.config_problems(vaultyaml.load_config(self.config))
-        self.assertEqual(problems, ["heartbeat: %s: repo 'plain' matches more than one place" % self.vault,
-                                    "heartbeat: %s: repo 'nope' isn't in places:" % self.vault])
+        problems = sweep.config_problems(vaultyaml.load_config(self.config))
+        self.assertEqual(problems, ["sweep: %s: repo 'plain' matches more than one place" % self.vault,
+                                    "sweep: %s: repo 'nope' isn't in places:" % self.vault])
 
 
 if __name__ == "__main__":

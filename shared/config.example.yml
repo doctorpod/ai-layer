@@ -19,7 +19,7 @@ compass:
   # Full path to the owner's vocation compass note.
   file: ~/path/to/Compass.md
 
-# The heartbeat workflow: one entry per vault it sweeps, keyed by the vault's root.
+# The sweep workflow: one entry per vault it sweeps, keyed by the vault's root.
 #   inputs  which notes are the vault's input notes. YYYY-MM-DD stands for the
 #           date, * for any run of characters. With no "/" it matches a filename
 #           anywhere in the vault; with a "/" it matches a path from the vault
@@ -28,13 +28,13 @@ compass:
 #           more than one shape of note: a note is an input if any pattern
 #           matches it, and the daily rule applies only to the pattern that matched.
 #   cutoff  notes dated before this are never swept.
-#   steps   what runs on each note, in order: `propagate` (heartbeat's own step,
+#   steps   what runs on each note, in order: `propagate` (the sweep's own step,
 #           which updates the tracking surfaces) or a vault workflow's exact name.
 #   repos   optional: the code bases that belong to this vault, by folder name.
 #           Each must match exactly one entry in places: below, which holds
-#           the path. heartbeat shows parked ideas from their _greenhouse/ too.
+#           the path. A sweep shows parked ideas from their _greenhouse/ too.
 #
-# heartbeat:
+# sweep:
 #   ~/path/to/log-vault:
 #     inputs:
 #       - "YYYY-MM-DD *.md"

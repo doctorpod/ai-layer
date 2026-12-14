@@ -39,7 +39,7 @@ tags:
 ```
 
 - Substitute real values for date and time
-- Never add a `status:` or `swept:` field. In a vault that heartbeat sweeps, a log note with no `swept:` stamp is one heartbeat hasn't looked at yet, so it picks it up (or minute runs it at once).
+- Never add a `status:` or `swept:` field. In a vault that gets swept, a log note with no `swept:` stamp hasn't been looked at yet, so the next `sweep` picks it up (or minute sweeps it at once).
 - Preserve the content faithfully — do not summarise or rewrite unless the user asks
 - Wikilink any names, concepts, or entities that are likely to have pages in this vault
 

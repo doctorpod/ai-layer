@@ -11,7 +11,7 @@ Use this workflow when the user has first-hand material to process — a site vi
 
 Check the single `inbox/` at the vault root for any notes, field notes, or transcripts the user has dropped in for *this* debrief. The inbox is shared across every KB and may hold unrelated items, so don't assume everything in it is in scope — match by filename, content, or the user pointing you at a specific file. Read the relevant ones fully before proceeding.
 
-In a vault with a `heartbeat:` entry in `$AI_LAYER/shared/config.yml`, also run `python3 $AI_LAYER/vault/scripts/heartbeat.py .` from the vault root and offer the notes under its **Owes a debrief** list as sources. These are log notes heartbeat flagged because they change what's true about a subject.
+In a vault with a `sweep:` entry in `$AI_LAYER/shared/config.yml`, also run `python3 $AI_LAYER/vault/scripts/sweep.py .` from the vault root and offer the notes under its **Owes a debrief** list as sources. These are log notes that `sweep` flagged because they change what's true about a subject.
 
 If nothing in `inbox/` is relevant and no flagged note is chosen, proceed with a chat-based debrief — the user will tell you directly.
 
@@ -73,7 +73,7 @@ The multi-source trigger in `wiki-page.md` applies here too: if this debrief is 
 
 ## Step 9b: Clear the flag
 
-If a note debriefed here has `status: needs-debrief`, remove its `status:` field (the exit named in `$AI_LAYER/vault/workflows/heartbeat.md`). Change no other frontmatter.
+If a note debriefed here has `status: needs-debrief`, remove its `status:` field (the exit named in `$AI_LAYER/vault/workflows/sweep.md`). Change no other frontmatter.
 
 ## Step 10: Learnings
 

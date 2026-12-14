@@ -2,7 +2,7 @@
 sources:
   - vault/workflows
   - shared/workflows
-checked: 2026-12-11
+checked: 2026-12-14
 ---
 
 # Vault Workflows
@@ -22,10 +22,10 @@ Grouped by what you're trying to do, this is your map of the AI workflows availa
 | **Debrief** | You have first-hand material — a site visit, a conversation, a memory, a thought you've worked out. Accuracy is paramount; the source is you. |
 | **Ingest** | You've dropped something external into the vault-root `inbox/` — an article, transcript, YouTube video, book extract, or web-stub. Ingest routes it to the right KB. |
 | **Capture log note** | You just want something logged to today's dated note — no wiki processing, no classification, just written down. |
-| **Heartbeat** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, and commits only what the run touched. It works quietly: it speaks to ask you something, then reports only what changed about what to do next. Last, it shows one parked greenhouse idea, from the vault or one of the code bases listed in its `repos:`, picked so every entry comes round in turn. Answer drop, keep or important, or ignore it: important ones come back sooner, kept ones later. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `heartbeat:` in `$AI_LAYER/shared/config.yml`. |
-| **Minute** | A logistics or status change — "John moved the meeting to Wednesday" — that you want applied now. A shortcut: captures a log note, then runs heartbeat on just that note. |
+| **Sweep** | Run several times a day to make sure every new log note (or journal note) has been dealt with. Opens with the notes still owing a debrief, then works through each new or edited note one at a time, propagating it to questions, wayfinder and greenhouse and threading its tasks, with the usual confirmations. Holds every rule for processing a note. A script does the mechanics: it shows each note with what changed and where it might belong, stamps each finished note `swept:`, and commits only what the run touched. It works quietly: it speaks to ask you something, then reports only what changed about what to do next. Last, it shows one parked greenhouse idea, from the vault or one of the code bases listed in its `repos:`, picked so every entry comes round in turn. Answer drop, keep or important, or ignore it: important ones come back sooner, kept ones later. A note owing a debrief gets `status: needs-debrief`. Set up per vault under `sweep:` in `$AI_LAYER/shared/config.yml`. |
+| **Minute** | A logistics or status change — "John moved the meeting to Wednesday" — that you want applied now. A shortcut: captures a log note, then sweeps just that note. |
 
-Debrief vs. capture-log-note is a judgment call: first-hand material you want fully processed into wiki pages goes through debrief; a quick note-to-self goes through capture-log-note. `minute` captures through capture-log-note, then has heartbeat propagate the change across the tracking surfaces — which stops at the wiki, which stays debrief-only.
+Debrief vs. capture-log-note is a judgment call: first-hand material you want fully processed into wiki pages goes through debrief; a quick note-to-self goes through capture-log-note. `minute` captures through capture-log-note, then has `sweep` propagate the change across the tracking surfaces — which stops at the wiki, which stays debrief-only.
 
 ---
 
@@ -62,7 +62,7 @@ Full docs — the lifecycle of a piece, a page per workflow, and the concepts th
 | **Greenhouse** | A concrete idea you like and want to do — deliberately not now. |
 | **Wayfinder** | A project too woolly or too big to just start — unknown order, several open decisions, more than one session. Maps it into a destination plus small decisions (waypoints) you resolve one at a time. Distinct from greenhouse (understood, parked), and post-mortem (already went wrong). |
 | **Compass** | Is this idea, offer or commitment *towards* or *away* from my vocation? Checks it line by line against my compass (in the personal vault) and names which part of it is mine. Greenhouse and wayfinder run a one-line version automatically. |
-| **Enrich tasks** | A meeting note left tasks with no thread. Proposes a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅) for each in one table, and writes only what you confirm. Heartbeat runs it as part of processing a note. |
+| **Enrich tasks** | A meeting note left tasks with no thread. Proposes a thread link and plain-word fields (`Expected by:`, `Waiting on:`, `Blocked by:`, 📅) for each in one table, and writes only what you confirm. `sweep` runs it as part of processing a note. |
 | **Post-mortem** | Something went wrong; investigate why and propose a specific fix. (Greenhouse is one *possible outcome* of a post-mortem, not a substitute for it.) |
 
 ---
