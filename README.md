@@ -5,7 +5,7 @@ sources:
   - shared/workflows
   - scripts
   - shared/config.example.yml
-checked: 2026-12-11
+checked: 2026-12-14
 ---
 
 A portable AI workflow layer that any project finds through one environment variable, `AI_LAYER`. It gives your AI assistant a structured set of workflows for two contexts: **coding repos** and **Obsidian vaults**.
@@ -48,6 +48,7 @@ Drop the `vault/` layer into any Obsidian vault and get:
 - **Gap-check** — check a draft against its guide (or any reference) and report what's missing
 - **Sanity** — flag contradictions and non-sequiturs in your own writing, without editing it
 - **Polish** — light copy-edit of your own prose: spelling, punctuation, structure only
+- **Tighten** — polish for dictated text: also asks you about garbled words and splits run-on sentences
 - **Scribe** — carry out an inline `% scribe` instruction and write the response back in place
 
 **Tracking and planning**
